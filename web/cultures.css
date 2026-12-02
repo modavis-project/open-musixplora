@@ -1,0 +1,173 @@
+/* Collection essay, shared by the research catalogue and the Portable edition. */
+.culture-profile {
+  --accent: #155e57;
+  --rule: #aabdb6;
+  --soft-rule: #cdd9d3;
+  --paper-panel: #eff4ef;
+  width: min(100%, 58rem);
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: clamp(.8rem, 3vw, 2rem) 0 clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.65;
+}
+.culture-profile .profile-intro {
+  padding: clamp(1rem, 2.7vw, 2rem) 0 0;
+  border: 0;
+  border-top: 3px solid var(--accent);
+  background: none;
+}
+.culture-profile .profile-author {
+  margin: .4rem 0 1rem;
+  font-size: .94rem;
+  color: var(--muted);
+}
+.culture-profile .source-entry small {
+  margin: 0;
+  color: var(--accent);
+  font-size: .91rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.culture-profile h1 {
+  max-width: 22ch;
+  margin: .27em 0 .4em;
+  font: 500 clamp(2.3rem, 5.1vw, 4.2rem)/1.03 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.culture-profile .profile-lead {
+  max-width: 62ch;
+  margin: .4rem 0 1.65rem;
+  font: 400 clamp(1.16rem, 1.7vw, 1.42rem)/1.5 var(--serif);
+}
+.culture-profile .profile-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1.35rem;
+  padding: .7rem 0;
+  border-block: 1px solid var(--rule);
+}
+.culture-profile .profile-nav a {
+  padding-block: .2rem;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.culture-profile .profile-section {
+  margin-top: clamp(2.6rem, 5vw, 4rem);
+  scroll-margin-top: 1.2rem;
+}
+.culture-profile .profile-section h2 {
+  max-width: 34ch;
+  margin: 0 0 .7rem;
+  font: 500 clamp(1.65rem, 3vw, 2.4rem)/1.15 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.culture-profile p,
+.culture-profile ul { max-width: 75ch; }
+.culture-profile li + li { margin-top: .45em; }
+.culture-profile a {
+  color: #075c54;
+  text-decoration-line: underline;
+  text-decoration-thickness: .07em;
+  text-underline-offset: .19em;
+}
+.culture-profile a:hover { text-decoration-thickness: .13em; }
+.culture-profile :is(a, summary):focus-visible {
+  outline: 3px solid #a34d10;
+  outline-offset: 3px;
+}
+.culture-profile .source-pair {
+  margin: 1.5rem 0 .8rem;
+  padding: clamp(.85rem, 2.8vw, 1.55rem);
+  background: var(--paper-panel);
+  border-block: 1px solid var(--soft-rule);
+}
+.culture-profile .source-pair figcaption {
+  margin-bottom: .85rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+.culture-profile .source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 1.25rem;
+}
+.culture-profile .source-entry {
+  display: grid;
+  align-content: start;
+  gap: .27rem;
+  min-width: 0;
+  padding-left: .9rem;
+  border-left: 2px solid var(--rule);
+}
+.culture-profile .source-entry strong {
+  font: 500 clamp(1.2rem, 2vw, 1.45rem)/1.3 var(--serif);
+  overflow-wrap: anywhere;
+}
+.culture-profile .source-entry p { margin: .1rem 0 .3rem; }
+.culture-profile .source-entry audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  margin: .3rem 0;
+}
+.culture-profile .source-entry audio:focus-visible {
+  outline: 3px solid #a34d10;
+  outline-offset: 2px;
+}
+.culture-profile .source-entry a { width: fit-content; font-size: .94rem; }
+.culture-profile :is(.source-reading, .register-choice) {
+  max-width: 75ch;
+  padding: .1rem 0;
+  border-bottom: 1px solid var(--soft-rule);
+}
+.culture-profile summary {
+  display: list-item;
+  padding: .6rem .2rem;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+.culture-profile summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.culture-profile details p { margin: .2rem 0 .9rem; }
+.culture-profile .profile-credit,
+.culture-profile .profile-footer {
+  color: var(--muted);
+  font-size: .95rem;
+}
+.culture-profile .profile-footer {
+  margin-top: 2.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+}
+@media (max-width: 36rem) {
+  .culture-profile .profile-nav { gap: .1rem 1rem; }
+  .culture-profile .profile-section { margin-top: 2.45rem; }
+  .culture-profile ul { padding-inline-start: 1.3rem; }
+}
+@media print {
+  .culture-profile {
+    width: auto;
+    max-width: none;
+    padding: 0;
+    color: #000;
+    font-size: 10pt;
+  }
+  .culture-profile .profile-nav, .culture-profile audio { display: none; }
+  .culture-profile .profile-section { margin-top: 1.25rem; }
+  .culture-profile h1 { font-size: 26pt; }
+  .culture-profile .profile-section h2 { font-size: 16pt; break-after: avoid; }
+  .culture-profile .source-pair { break-inside: avoid; background: none; }
+  .culture-profile .source-entry { break-inside: avoid; }
+  .culture-profile details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  .culture-profile summary { color: #000; }
+}

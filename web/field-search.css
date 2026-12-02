@@ -1,0 +1,92 @@
+.field-search {
+  max-width: 57rem;
+  margin: clamp(1.65rem, 4vw, 3rem) auto 0;
+}
+
+.field-search > p {
+  margin: .65rem 0;
+}
+
+.field-query {
+  margin-block: 1.35rem;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  background: #edf4f2;
+  border-block: 1px solid #c9d7d4;
+}
+
+.field-condition {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: .85rem;
+  align-items: end;
+  margin-bottom: .75rem;
+}
+
+.field-first label:first-child {
+  grid-column: 1 / 3;
+}
+
+.field-condition label {
+  color: #344f51;
+  font-size: .9rem;
+  min-width: 0;
+}
+
+.field-condition :is(select, input) {
+  display: block;
+  min-height: 2.6rem;
+  margin-top: .2rem;
+}
+
+.field-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+}
+
+.field-items {
+  padding: 0;
+  list-style: none;
+}
+
+.field-items > li {
+  border-block-start: 1px solid #c9d7d4;
+  padding: .8rem 0 .9rem;
+}
+
+.field-items h3,
+.field-items p {
+  margin: 0;
+}
+
+.field-assertions {
+  margin-top: .5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.field-assertions li + li {
+  margin-top: .35rem;
+}
+
+.field-assertions > li > span {
+  display: block;
+  color: #516266;
+  font-size: .85rem;
+}
+
+.field-back {
+  padding-top: 1rem;
+}
+
+@media (max-width: 650px) {
+  .field-condition {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    gap: .4rem .65rem;
+    padding-bottom: .7rem;
+    border-block-end: 1px solid #c9d7d4;
+  }
+  .field-condition label:last-child {
+    grid-column: 1 / -1;
+  }
+}

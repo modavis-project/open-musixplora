@@ -1,0 +1,56 @@
+.evidence-map {
+  margin: .85rem 0 0;
+  min-width: 0;
+}
+.evidence-map svg {
+  display: block;
+  width: 100%;
+  background: #eaf4f8;
+  border: 1px solid #c2d3d9;
+  border-radius: .5rem;
+}
+.evidence-map-land {
+  fill: #f0f0e3;
+  stroke: #a8b8b6;
+  stroke-width: .75;
+}
+.evidence-map-grid {
+  stroke: #9caeb0;
+  opacity: .36;
+  stroke-width: .65;
+}
+.evidence-map-marker {
+  fill: #07645f;
+  stroke: #fff;
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+.evidence-map-marker.is-selected {
+  fill: #164778;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.evidence-map-marker text {
+  fill: #fff;
+  stroke: none;
+  font: 700 11px sans-serif;
+  pointer-events: none;
+}
+.evidence-map-controls {
+  margin-top: .75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: baseline;
+}
+.evidence-map-controls > label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: baseline;
+  min-width: 0;
+  font-weight: 600;
+}
+.evidence-map-controls select { max-width: 100%; font: inherit; }
+.evidence-map-selection { margin: 0; overflow-wrap: anywhere; }
+.evidence-map figcaption { margin-top: .35rem; font-size: .875rem; }

@@ -1,0 +1,39 @@
+name: open-musixplora
+services:
+  server:
+    build: .
+    init: true
+    read_only: true
+    restart: unless-stopped
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${OPENMXP_PORT:-5487}:8080"
+    environment:
+      OPENMXP_ARCHIVES: /data/editions
+      OPENMXP_NAVIGATOR_LINKS: /data/navigator-links
+      OPENMXP_VISUALIZATION_DATA: /data/visualization-data
+      OPENMXP_REQUIRE_EDITION_ONE: "1"
+    volumes:
+      - type: bind
+        source: ${OPENMXP_DATA_DIR:?Set OPENMXP_DATA_DIR to the prepared server data directory}
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["python", "-u", "server.py", "--host", "0.0.0.0", "--port", "8080", "--release", "/data/editions/ed-3d4263b7e07af35d2133"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; r=json.load(urllib.request.urlopen('http://127.0.0.1:8080/version/1/api/v1/navigator-links',timeout=6)); assert r['version']=='nl-5d29b6614a613e13fed8'"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 30s
+    pids_limit: 256
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    logging:
+      driver: json-file
+      options:
+        max-size: "8m"
+        max-file: "2"

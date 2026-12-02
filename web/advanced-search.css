@@ -1,0 +1,60 @@
+.advanced-search {
+  border: 1px solid #c9d9d4;
+  border-radius: .4rem;
+  margin-block: .75rem;
+  padding: .58rem .8rem;
+}
+.advanced-search > summary { font-weight: 650; }
+.advanced-search[open] { background: #f0f6f3; }
+.advanced-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: .85rem;
+  margin-block: .9rem .72rem;
+}
+.advanced-fields fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  border: 1px solid #c8d9d3;
+  border-radius: .35rem;
+  padding: .5rem .65rem .65rem;
+  min-width: 0;
+}
+.advanced-fields legend { font-weight: 650; padding-inline: .24rem; }
+.advanced-fields fieldset > label, .advanced-range, .advanced-concept { display: block; margin-block-end: .42rem; }
+.advanced-fields :is(select,input[type="number"],input[type="search"]) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: .43rem .5rem;
+  margin-block-start: .13rem;
+  border: 1px solid #87a39a;
+  border-radius: .3rem;
+  font: inherit;
+  color: #18332e;
+  background: #fff;
+}
+.advanced-fields :is(select,input):disabled { background: #eaf0ed; color: #4d615c; }
+.advanced-range {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .48rem;
+}
+.advanced-checks { display: grid; gap: .15rem; }
+.advanced-checks label { display: flex; align-items: center; gap: .35rem; }
+.advanced-checks input { width: 1rem; height: 1rem; flex: 0 0 auto; margin: 0; accent-color: #11635f; }
+.advanced-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
+.advanced-concept ul { list-style: none; padding: 0; margin: .2rem 0; }
+.advanced-concept li button {
+  font: inherit; text-align: start; padding: .35rem .45rem; width: 100%;
+  color: #153d34; background: #fff; border: 1px solid #c8d9d3; border-radius: .22rem;
+}
+.advanced-concept li button:hover { background: #e4efea; }
+.advanced-concept li + li { margin-top: .2rem; }
+.search-record-status {
+  display: inline-block;
+  color: #344e47;
+  background: #eaf0ed;
+  border-radius: .22rem;
+  padding-inline: .3rem;
+}

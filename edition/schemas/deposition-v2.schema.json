@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tag:modavis.org,2026:openmusixplora/schema/edition-deposition/2",
+  "title": "openMusiXplora edition-wide Zenodo file inventory, version 2",
+  "description": "A version-specific inventory. File hashes cover the downloaded bytes, before decompression. The inventory excludes itself and the HDM root to avoid circular hashes. Both are pinned independently by the edition software.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "record_id", "version_doi", "edition", "navigator_link_revision", "source_edition_files", "navigator_and_portable_files", "preservation_files", "excluded_from_inventory", "file_access", "record_access", "inventory_scope"],
+  "properties": {
+    "format": {"const": "openMusiXplora-edition-deposition/2"},
+    "record_id": {"type": "integer", "minimum": 1},
+    "version_doi": {"type": "string", "pattern": "^10\\.5281/zenodo\\.[1-9][0-9]*$"},
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "id", "issued"],
+      "properties": {
+        "number": {"type": "integer", "minimum": 1},
+        "id": {"type": "string", "pattern": "^ed-[a-f0-9]+$"},
+        "issued": {"type": "string", "format": "date"}
+      }
+    },
+    "navigator_link_revision": {"type": "string", "pattern": "^nl-[a-f0-9]+$"},
+    "source_edition_files": {"$ref": "#/$defs/files"},
+    "navigator_and_portable_files": {"$ref": "#/$defs/files"},
+    "preservation_files": {"$ref": "#/$defs/files"},
+    "excluded_from_inventory": {"const": ["EDITION-1-FILES.json", "ro-crate-metadata.json"]},
+    "file_access": {"type": "string", "minLength": 1},
+    "record_access": {"type": "string", "minLength": 1},
+    "inventory_scope": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "files": {"type": "array", "items": {"$ref": "#/$defs/file"}, "uniqueItems": true},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "bytes", "sha256", "checksum"],
+      "properties": {
+        "filename": {"type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "checksum": {"type": "string", "pattern": "^md5:[a-f0-9]{32}$"}
+      }
+    }
+  }
+}

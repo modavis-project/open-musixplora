@@ -1,0 +1,40 @@
+{
+  "version": "ps-885349133a6d72f3bcab",
+  "catalogue_release": "mxp-ccf2f87a37d1fe24",
+  "retrieved_at": "2026-07-13T01:41:49.426306+00:00",
+  "counts": {
+    "ancestor_pairs": 119,
+    "authority_matches": 63,
+    "distinct_member_ids": 14178,
+    "distinct_place_member_pairs": 20961,
+    "distinct_role_memberships": 24673,
+    "duplicate_pairs_across_roles": 3712,
+    "duplicate_role_memberships": 0,
+    "empty_coordinate_rows": 3,
+    "following_place_pairs": 247,
+    "hierarchy_paths": 24,
+    "language_tagged_names": 38,
+    "link_occurrences": 218,
+    "link_placeholders": 26,
+    "name_assignments": 95,
+    "places": 24,
+    "populated_coordinates": 21,
+    "role_memberships": 24673,
+    "supplementary_authorities": 2,
+    "unresolved_member_ids": 962
+  },
+  "files": [
+    {
+      "name": "place-snapshot.json",
+      "bytes": 3553139,
+      "sha256": "df1e381d47a81d76dd282e9d128c1f6563e6bdda73b4fa1e61bf96cb45f2e6e2",
+      "url": "/downloads/place-snapshot.json"
+    },
+    {
+      "name": "place-snapshot.zip",
+      "bytes": 3543142,
+      "sha256": "91f6422bc0096137fafe3d17b43db57a4f2c5317e05c0bac1f90a1933f8f17ef",
+      "url": "/downloads/place-snapshot.zip"
+    }
+  ]
+}

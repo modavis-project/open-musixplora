@@ -1,0 +1,90 @@
+"""Rehearse public URL resolution offline against the full final Portable transport."""
+
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
+
+from ops import edition_download, prepare_pages
+
+
+@unittest.skipUnless(os.environ.get("OPENMXP_TEST_PORTABLE_ZIP") and os.environ.get("OPENMXP_TEST_HDM_DIR"),
+                     "set OPENMXP_TEST_PORTABLE_ZIP and OPENMXP_TEST_HDM_DIR for the full edition")
+class FrozenPortableTests(unittest.TestCase):
+    def test_native_zip_members_and_deposited_graph_bundle(self):
+        release = json.loads(prepare_pages.INVENTORY.read_bytes())
+        entries = edition_download.inventory()
+        original = prepare_pages.DEPOSIT_SNAPSHOT.read_bytes()
+        snapshot = json.loads(original)
+        bundle = snapshot["componentBundle"]["path"]
+        counts = {"json": 0, "graph": 0}
+        with TemporaryDirectory() as work, ZipFile(os.environ["OPENMXP_TEST_PORTABLE_ZIP"]) as packaged:
+            local = packaged.read("version/1/edition-snapshot.json")
+            self.assertNotEqual(hashlib.sha256(local).hexdigest(), entries["edition-snapshot.json"]["sha256"])
+            self.assertNotEqual(json.loads(local)["componentBundle"]["path"], bundle)
+            catalogue = {"EDITION-1-FILES.json": prepare_pages.INVENTORY.read_bytes(),
+                         "edition-snapshot.json": original, "index.json": packaged.read("version/1/index.json"),
+                         "native-manifest.json": packaged.read("version/1/native/native-manifest.json")}
+            hdm_dir = Path(os.environ["OPENMXP_TEST_HDM_DIR"])
+            for name in ("hdm-collection-index.jsonl.gz", "START-HERE.md", "ro-crate-metadata.json"):
+                catalogue[name] = (hdm_dir / name).read_bytes()
+            metadata = {"status": "published", "doi": release["version_doi"], "id": release["record_id"],
+                        "files": [{"key": name, "size": row["bytes"]} for name, row in entries.items()]
+                        + [{"key": name, "size": len(catalogue[name])} for name in ("EDITION-1-FILES.json", "ro-crate-metadata.json") if name not in entries]}
+
+            def serve(url):
+                """Resolve only the documented Zenodo API and archive routes; read exact distribution bytes."""
+                address = urlsplit(url)
+                self.assertEqual(address.netloc, "zenodo.org")
+                path = unquote(address.path)
+                if path == "/api/records/24567547":
+                    return io.BytesIO(json.dumps(metadata).encode())
+                if path.startswith("/api/records/24567547/files/") and path.endswith("/content"):
+                    name = path.split("/")[5]
+                    if name in catalogue:
+                        return io.BytesIO(catalogue[name])
+                    return packaged.open("version/1/native/" + name)
+                prefix = "/records/24567547/files/"
+                self.assertTrue(path.startswith(prefix))
+                name, member = path[len(prefix):].split("/container/", 1)
+                if name == bundle:
+                    archive = packaged.read("version/1/" + bundle)
+                    self.assertEqual(hashlib.sha256(archive).hexdigest(), entries[bundle]["sha256"])
+                    counts["graph"] += 1
+                else:
+                    archive = packaged.read("version/1/native/" + name)
+                    counts["json"] += 1
+                with ZipFile(io.BytesIO(archive)) as nested:
+                    return io.BytesIO(nested.read(member))
+
+            site = Path(work) / "site"
+            with patch.object(prepare_pages.zenodo_binding, "get", side_effect=serve):
+                result = prepare_pages.stage(site, Path(packaged.filename), public_links=True)
+            self.assertEqual(counts, {"json": 31, "graph": 2})
+            self.assertEqual((site / "version/1/edition-snapshot.json").read_bytes(), local)
+            current = json.loads((site / "version/1/edition-description-current.json").read_bytes())
+            self.assertEqual(current["version_doi"], release["version_doi"])
+            self.assertEqual(len(current["responsibilities"]["source_catalogue"]["people"]), 12)
+            self.assertEqual((site / "version/1/edition-description.json").read_bytes(), packaged.read("version/1/edition-description.json"))
+            viewer = (site / "version/1/record.html").read_text()
+            footer = viewer.split('<details id="offline">')[1].split('</details>')[0]
+            self.assertNotIn('href="records.zip"', footer)
+            self.assertNotIn('href="portable-SHA256SUMS"', footer)
+            self.assertIn('href="guides/en/offline-data.html"', footer)
+            for relative in ("de/handbuch.html", "de/archive.html", "en/handbook.html", "en/archives.html"):
+                handbook = (site / "version/1/documentation" / relative).read_text()
+                self.assertIn('href="https://doi.org/10.5281/zenodo.24567547"', handbook)
+                self.assertNotIn("Until publication", handbook)
+            status = json.loads((site / "version/1/publication.json").read_bytes())
+            self.assertEqual(status["version_doi"], release["version_doi"])
+            self.assertTrue(status["hdm_root"].endswith("/ro-crate-metadata.json/content"))
+            settings = json.loads((site / "version/1/site.json").read_bytes())
+            self.assertTrue(result["zenodo_member_links"])
+            self.assertEqual(settings["zenodo"]["recordId"], "24567547")
+            self.assertIn(bundle + "/container/data/cidoc-crm/4013925.ttl", settings["downloads"][-2]["href"])

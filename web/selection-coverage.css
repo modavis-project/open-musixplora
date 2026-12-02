@@ -1,0 +1,86 @@
+.selection-coverage {
+  border: 1px solid #c9d9d4;
+  border-radius: .4rem;
+  margin-block: .75rem;
+  padding: .58rem .8rem;
+}
+.selection-coverage > summary { font-weight: 650; }
+.selection-coverage-groups, .activity-form {
+  display: grid;
+  gap: .6rem .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
+}
+.selection-coverage-groups h3 { font-size: 1rem; margin: .2rem 0 .3rem; }
+.selection-coverage-groups dl, .activity-counts { margin: 0; }
+.selection-coverage-groups dl > div, .activity-counts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  border-block-end: 1px solid #dbe5e1;
+  padding-block: .18rem;
+}
+.selection-coverage-groups dd, .activity-counts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.activity-form {
+  background: #f0f6f3;
+  border: 1px solid #c9d9d4;
+  border-radius: .4rem;
+  padding: .85rem;
+  align-items: end;
+}
+.activity-form label { min-width: 0; }
+.activity-form :is(select, input) {
+  display: block;
+  width: 100%;
+  min-height: 2.6rem;
+  margin-top: .2rem;
+  padding: .4rem .5rem;
+  border: 1px solid #87a39a;
+  border-radius: .3rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.activity-coverage { margin-block: 1.3rem .85rem; }
+.activity-counts {
+  display: grid;
+  gap: .3rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  margin-block: .6rem;
+}
+.activity-table {
+  overflow-x: auto;
+  margin-top: .85rem;
+}
+.activity-table table { width: 100%; border-collapse: collapse; }
+.activity-table :is(th,td) {
+  padding: .55rem .6rem;
+  border-block-end: 1px solid #c9d9d4;
+  text-align: start;
+  vertical-align: top;
+}
+.activity-table th { background: #f0f6f3; }
+.activity-table small { display: block; color: #435953; }
+.activity-table details { margin-top: .3rem; font-size: .9rem; }
+
+.geo-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
+  gap: 1rem;
+}
+.geo-panel {
+  min-width: 0;
+  border-block-start: 1px solid var(--line, #c9d9d4);
+  padding-block-start: .35rem;
+}
+.geo-legend span::before {
+  content: "";
+  display: inline-block;
+  inline-size: .72em;
+  block-size: .72em;
+  margin-inline-end: .28em;
+  border-radius: 50%;
+  background: #435657;
+}
+.geo-legend [data-role="1."]::before { background: #236379; }
+.geo-legend [data-role="3."]::before { background: #675797; }
+.geo-legend [data-role="3.1."]::before { background: #936625; }

@@ -1,0 +1,47 @@
+.record-timeline {
+  --timeline-label: clamp(11rem, 32%, 17rem);
+  margin-block: 2rem;
+  padding: clamp(0.85rem, 2.5vw, 1.5rem);
+  border: 1px solid #c9d7de;
+  border-radius: 0.55rem;
+  background: #f6fafb;
+  color: #162c38;
+}
+.record-timeline h2 { margin: 0; }
+.record-timeline .timeline-note { margin: 0.35rem 0 0.9rem; }
+.record-timeline .timeline-axis {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-inline-start: calc(var(--timeline-label) + 1rem);
+  color: #354f5c;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.record-timeline .timeline-rows { margin: 0; padding: 0; list-style: none; }
+.record-timeline li {
+  display: grid;
+  grid-template-columns: var(--timeline-label) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.65rem;
+  padding-block: 0.3rem;
+  border-top: 1px solid #e0e8ec;
+}
+.record-timeline .timeline-label { display: flex; flex-wrap: wrap; gap: 0 0.55rem; }
+.record-timeline .timeline-label small { flex-basis: 100%; color: #354f5c; }
+.record-timeline .timeline-plot { width: 100%; height: 1.5rem; overflow: visible; }
+.record-timeline line { vector-effect: non-scaling-stroke; }
+.record-timeline .timeline-guide { stroke: #a9bcc4; stroke-width: 1; }
+.record-timeline .timeline-point { stroke: #125a78; stroke-width: 8; stroke-linecap: round; }
+.record-timeline .timeline-range { stroke: #125a78; stroke-width: 4; stroke-linecap: square; }
+@media (max-width: 34rem) {
+  .record-timeline .timeline-axis { margin-inline-start: 0; }
+  .record-timeline li { grid-template-columns: 1fr; gap: 0; }
+  .record-timeline .timeline-plot { height: 1.15rem; }
+}
+@media (forced-colors: active) {
+  .record-timeline .timeline-guide { stroke: GrayText; }
+  .record-timeline .timeline-point, .record-timeline .timeline-range { stroke: CanvasText; }
+}

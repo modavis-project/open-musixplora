@@ -1,0 +1,45 @@
+.bar .brand { flex-shrink: 0; white-space: nowrap; }
+.person-evidence { padding-bottom: 1rem; overflow-wrap: anywhere; }
+.person-evidence > h1 { max-width: 28ch; }
+.pe-form { align-items: end; margin-block: 1.5rem .6rem; }
+.pe-form label { max-width: 21rem; }
+.pe-form button { white-space: normal; }
+.pe-examples { margin: .65rem 0 1.1rem; font-size: .94rem; }
+.pe-finder, .pe-method { border-block-start: 1px solid var(--line); padding: .75rem 0; }
+.pe-finder .form { margin-top: .85rem; max-width: 42rem; }
+.person-evidence details > summary { cursor: pointer; font-weight: 650; }
+.pe-match-list { list-style: none; padding-inline-start: 0; }
+.pe-match { display: grid; gap: .45rem; padding: .7rem 0; border-block-start: 1px solid var(--line); }
+.pe-match > a { width: fit-content; font-weight: 650; }
+.pe-match p { margin: 0; }
+.pe-match p > span { display: block; }
+.pe-match-actions { display: flex; flex-wrap: wrap; gap: .4rem .75rem; }
+.pe-match ul { margin-block: 0; padding-inline-start: 1.15rem; }
+.pe-match details { padding-block: .2rem; border: 0; font-size: .92rem; }
+.pe-match button, .pe-more { background: white; color: var(--tea); border-color: var(--line); padding: .2rem .55rem; min-height: 2rem; font-size: .9rem; }
+.pe-toolbar { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: baseline; margin-block: 1rem; }
+.pe-toolbar p { margin: 0; }
+.pe-records { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr)); }
+.pe-record { padding: 1.1rem 1.2rem; background: white; border: 1px solid var(--line); min-width: 0; }
+.pe-record h2 { margin: .2rem 0 .35rem; }
+.pe-record details, .pe-overlap details { border-block-start: 1px solid var(--line); padding: .55rem 0; }
+.pe-record li details, .pe-overlap li details { border: 0; padding: .25rem 0 0; font-size: .91rem; }
+.pe-record ul, .pe-overlap ul { padding-inline-start: 1.2rem; }
+.pe-record .pe-match-list { padding-inline-start: 0; }
+.pe-record li + li, .pe-overlap li + li, .pe-match-list li + li { margin-top: .45rem; }
+.pe-meta { color: var(--muted); font-size: .9rem; }
+.pe-dates { margin-block: 0 .8rem; }
+.pe-source-api { display: inline-block; margin: .35rem .5rem .2rem 0; }
+.pe-record-links { display: flex; flex-wrap: wrap; gap: .25rem .8rem; margin-bottom: .8rem; }
+.pe-overlap { margin-bottom: 1.35rem; }
+.pe-chart { overflow-x: auto; margin-block: 0 1rem; }
+.pe-chart table { width: 100%; border-collapse: collapse; background: white; }
+.pe-chart th, .pe-chart td { text-align: start; padding: .4rem .55rem; border-block-start: 1px solid var(--line); }
+.pe-chart td meter { display: block; inline-size: min(100%, 12rem); block-size: .55rem; margin: .2rem 0; }
+.pe-chart td meter::-webkit-meter-optimum-value { background: var(--tea); }
+.pe-chart td meter::-moz-meter-bar { background: var(--tea); }
+.pe-chart caption { text-align: start; color: var(--muted); margin-bottom: .45rem; }
+@media (max-width: 38rem) {
+  .pe-record { padding-inline: .85rem; }
+  .pe-chart th, .pe-chart td { padding-inline: .3rem; }
+}

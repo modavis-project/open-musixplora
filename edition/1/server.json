@@ -1,0 +1,28 @@
+{
+  "database": {
+    "bytes": 2436947968,
+    "sha256": "d0b5ac0844635524709c4bd5adf18534aa3d85fe0ee69d12dc5e92bab16aeb93"
+  },
+  "register": {
+    "schema": 1,
+    "current": "ed-3d4263b7e07af35d2133",
+    "component_aliases": {
+      "mxp-ccf2f87a37d1fe24": "ed-3d4263b7e07af35d2133",
+      "ps-885349133a6d72f3bcab": "ed-3d4263b7e07af35d2133"
+    },
+    "editions": {
+      "ed-3d4263b7e07af35d2133": {
+        "issued": "2026-11-20",
+        "number": 1,
+        "original_ids": 221004,
+        "semantic_id": "sc1-c3c1e19352a65b6ecce7c90a43fc28586d8cd5cbe6836ef9401e6232ff0a903e",
+        "note": {
+          "de": "Bei 22 Personeneinträgen sind Geburtsangaben ausgeblendet.",
+          "en": "Birth information is withheld in 22 person records."
+        },
+        "package_revisions": []
+      }
+    },
+    "reviews": []
+  }
+}

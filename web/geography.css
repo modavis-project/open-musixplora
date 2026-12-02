@@ -1,0 +1,156 @@
+.geography-intro {
+  margin-block: clamp(1.5rem, 4vw, 3rem) 1.15rem;
+}
+.geography-intro .crumb {
+  margin: 0 0 .45rem;
+}
+.geography-intro > p:last-child {
+  margin-block: .55rem 0;
+  color: var(--muted);
+}
+.geography-examples {
+  gap: .35rem 1.15rem;
+  margin-block: 1rem 1.35rem;
+  font-size: .94rem;
+}
+.geography-examples > span {
+  font-weight: 650;
+}
+.geography-form {
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+}
+.geography-form > h2,
+.geography-results-heading h2 {
+  margin: 0 0 .8rem;
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+}
+.geography-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .8rem 1rem;
+  align-items: end;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.geography-fields label {
+  grid-column: span 2;
+  min-width: 0;
+  font-size: .94rem;
+}
+.geography-form > .geography-fields label:nth-of-type(-n+2) {
+  grid-column: span 3;
+}
+.geography-fields :is(input, select) {
+  display: block;
+  min-height: 2.75rem;
+  margin-block-start: .25rem;
+}
+.geography-filter-group {
+  margin-block-start: .8rem;
+  padding: .05rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .38rem;
+  background: var(--pale);
+}
+.geography-filter-group:first-of-type {
+  margin-block-start: 1.15rem;
+}
+.geography-filter-group > summary {
+  min-height: 2.75rem;
+  padding-block: .58rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.geography-filter-group .meta {
+  margin-block: 0 .6rem;
+}
+.geography-filter-group .geography-fields {
+  padding-block-end: .85rem;
+}
+.geography-actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-block-start: 1.1rem;
+}
+.geography-results {
+  margin-block-start: clamp(1.6rem, 4vw, 2.7rem);
+}
+.geography-results-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+  margin-block-end: .7rem;
+}
+.geography-results-heading h2 {
+  margin-block-end: .35rem;
+}
+.geography-results-heading .meta {
+  margin: .2rem 0;
+}
+.geography-results-heading .meta strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.geography-exports {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 650;
+}
+.geography .geo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding: 0;
+  margin-block: .85rem 1.2rem;
+  list-style: none;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.geography .geo-panel {
+  padding: .85rem clamp(.75rem, 2vw, 1.15rem) .65rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--white);
+}
+.geo-panel > h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.geo-panel > .meta {
+  margin: .3rem 0 .6rem;
+}
+.geo-panel > details > summary {
+  width: fit-content;
+  padding-block: .35rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (max-width: 52rem) {
+  .geography-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .geography-fields label,
+  .geography-form > .geography-fields label:nth-of-type(-n+2) {
+    grid-column: auto;
+  }
+}
+@media (max-width: 35rem) {
+  nav.geography-examples,
+  .geography-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .geography-actions {
+    align-items: center;
+  }
+}

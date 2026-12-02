@@ -1,0 +1,22 @@
+{
+  "attributed_to": "https://musixplora.modavis.org/en/about",
+  "attribution_label": "openMusiXplora",
+  "evidence": [
+    "/version/1/api/v1/evidence/00e909f6e4b010e0fdee2f0f-164010",
+    "/version/1/api/v1/evidence/00e909f6e4b010e0fdee2f0f-164013",
+    "/version/1/api/v1/evidence/d80b9317f24bf9aa08f50d60-138766",
+    "/version/1/api/v1/evidence/d80b9317f24bf9aa08f50d60-78521"
+  ],
+  "id": "https://musixplora.modavis.org/version/1/api/v1/annotations/2026-11-22-hupfeld-9020",
+  "issued": "2026-11-22",
+  "kind": "editorial_interpretation",
+  "labels": {
+    "de": "Der als „Scan der Rückseite“ bezeichnete Eintrag 5429020 lässt sich der Notenrolle 4039020 zuordnen. Dafür sprechen das Sigel „MIMUL Vorspann 4039020“ und der gemeinsame Inventareintrag 5020359. Ein unmittelbarer Verweis zwischen 5429020 und der Notenrolle ist im erhaltenen Export nicht belegt.",
+    "en": "The entry described as “Scan der Rückseite” (scan of the reverse), 5429020, can be associated with piano roll 4039020 through the shelfmark “MIMUL Vorspann 4039020” and inventory record 5020359. The surviving export records no direct link between 5429020 and the roll."
+  },
+  "object": "4039020",
+  "source_edition": 1,
+  "source_fingerprint": "ed-3d4263b7e07af35d2133",
+  "subject": "5429020",
+  "via": "5020359"
+}

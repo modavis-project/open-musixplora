@@ -1,0 +1,1176 @@
+{
+  "source_files": 110,
+  "source_rows": 3957446,
+  "rows_by_disposition": {
+    "empty_or_auxiliary_source_preserved": 94,
+    "historical_crawl_configuration_or_log": 12671,
+    "incomplete_export_header": 0,
+    "legacy_search_index_rebuilt_from_public_records": 922260,
+    "public_dictionary_or_link_configuration": 3719,
+    "public_projection": 2385841,
+    "restricted_administration_test_or_log": 618055,
+    "unlinked_file_register_and_visibility_flags": 8126,
+    "unlinked_working_inventory_and_storage_records": 6680
+  },
+  "sources": [
+    {
+      "source": "BEACON_Katalog",
+      "rows": 401,
+      "sha256": "2bc0f2564b28df58e800adbf850ac2b84f375b6253a610c9defdaf9b972ee760",
+      "disposition": "historical_crawl_configuration_or_log"
+    },
+    {
+      "source": "EditorKonfiguration",
+      "rows": 30,
+      "sha256": "6125ef0d1b24e34a5039ce95fe1db880676db991c332cc6bf68c663876743cc1",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "TASTEN_Box_Rolle",
+      "rows": 55,
+      "sha256": "b44ea5b6735e95c9721a15555920d860058380d8ac45e3a93c782500b06adadb",
+      "disposition": "unlinked_working_inventory_and_storage_records"
+    },
+    {
+      "source": "TASTEN_Log",
+      "rows": 24933,
+      "sha256": "c1368c9e8df3251ef83b413efaf28d15d6d210333d8f90ef2ae6ff3df5e0beae",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "TASTEN_Log_Nutzer",
+      "rows": 1630,
+      "sha256": "166ce154601e38bf4fedbe0469a9eec097a1af6d706bab6edd1e709a5cee17aa",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "TASTEN_Nutzer",
+      "rows": 22,
+      "sha256": "b2c4e1cc53a0c087eccc561ad316cb5267a2c083af440c73482a4a4b2baac7a6",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "TASTEN_Objekt",
+      "rows": 3310,
+      "sha256": "8b2996b0797222b8ed2db165f8405b6dafd476ad30033922e0725629c33c3f68",
+      "disposition": "unlinked_working_inventory_and_storage_records"
+    },
+    {
+      "source": "TASTEN_Restaurierung",
+      "rows": 6,
+      "sha256": "07e9b143d947378429eb7e605b5e0ad205b60ae70b3011925477f66731762823",
+      "disposition": "unlinked_working_inventory_and_storage_records"
+    },
+    {
+      "source": "TASTEN_Standort",
+      "rows": 3309,
+      "sha256": "748fde33383a1ef88c0fbd3c5388670b25793b0ef75e0864d5dc777ef0ff0d1c",
+      "disposition": "unlinked_working_inventory_and_storage_records"
+    },
+    {
+      "source": "artikel",
+      "rows": 1124,
+      "sha256": "8b243c54890f11b50ab27e4773c20d42c09e29854eaa9689c83432c67ced6a98",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "F71"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "F71A"
+      ]
+    },
+    {
+      "source": "autor",
+      "rows": 0,
+      "sha256": "5e14e0c29cc0839802ecb57e4fdb32000962a92410e5d2eaaa0d9bbfa33ff63e",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "baccae_bilder",
+      "rows": 8126,
+      "sha256": "303eda8f112b28d06ce68301b35d069a67155667b7c5a2822c186257c6c6379d",
+      "disposition": "unlinked_file_register_and_visibility_flags"
+    },
+    {
+      "source": "baccae_definition",
+      "rows": 3,
+      "sha256": "78dc0d01306c179baec77c5a1204682b313d926709583ceab39d3ebf10c5abe1",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Beschreibung",
+        "F41",
+        "Quelle"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "NC"
+      ]
+    },
+    {
+      "source": "baccae_master",
+      "rows": 14044,
+      "sha256": "57656e6422d8fcb340e981e7357c5d8e5a9666507684daeffffc73cce78bcac6",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "Werkform",
+        "Zustand"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F39",
+        "F40"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "F43"
+      ]
+    },
+    {
+      "source": "baccae_titel",
+      "rows": 31927,
+      "sha256": "e8783e966161f48d4321469e973686c0516f6e1f703fcf36bd71ed429a721a00",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F21",
+        "F21A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "bearbeiter",
+      "rows": 52,
+      "sha256": "b3cf59092c349d96037dae4ded9a189d3eb2275e58a86d58a0cd32f233c792fd",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "berufhis",
+      "rows": 26743,
+      "sha256": "851ab86992558dc3bc9fc1c99475f607a13ef8488acd74a34e306b22eec5bf2a",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F34",
+        "F34A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "berufnmu",
+      "rows": 18767,
+      "sha256": "c8e5ad7b4356c13db8b9ff320644fe5b98f148a94ab2fe6efd7293c286297485",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F36",
+        "F36A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "berufswd",
+      "rows": 79244,
+      "sha256": "69555b24028f26332c3bf7a8e73b6a8da7583a4230754747402259e62b0e3407",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F35",
+        "F35A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "beziehung",
+      "rows": 52652,
+      "sha256": "a7a97eec38655ff5f9ed4ef6a455a4c09d0758d2563de2adfe7a891c21b2bae1",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41X",
+        "F41Y",
+        "G",
+        "R"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "bibtex",
+      "rows": 266,
+      "sha256": "9ad2473a2b8fc7d92b0d4d232eb3c3a8c2d4df612109b49240d90a23cadefa3d",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Bibtex",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "bild",
+      "rows": 5752,
+      "sha256": "7bbbbd13444134739056ecb5d0510dde01f38c48d1029af1fee2e2345f3ee794",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Credits",
+        "F41",
+        "Link",
+        "Nutzerlevel"
+      ],
+      "operations_or_path_fields_omitted": [
+        "Source",
+        "last_check"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "NC"
+      ]
+    },
+    {
+      "source": "bilderVerwaltung",
+      "rows": 0,
+      "sha256": "e198310d62525f9a934bd4c30c40f16bf6210881321cc2ca17a8a5e237750886",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "casae_definition",
+      "rows": 11,
+      "sha256": "f20263826cf6a7c5d992acb8cce3dba4faa3eac344a24ad4f7983a41ff695fc3",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Beschreibung",
+        "F41",
+        "Quelle"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "NC"
+      ]
+    },
+    {
+      "source": "casae_gewerbenmu",
+      "rows": 65,
+      "sha256": "bf23e063731e5f6989be083a6d87fa36f499e118ffcf501ffa82ffc0721c0e40",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F36",
+        "F36A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "casae_gewerbeswd",
+      "rows": 4896,
+      "sha256": "b9d056c88ff69c0b8fcbce2a0d6ef3c5b4dcb741769df70425d5f57d58b9e0b1",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F35",
+        "F35A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "casae_master",
+      "rows": 3004,
+      "sha256": "46d6ee3d1d1f12b008ac64883d24e7d173977874b4edbc9c5583bbb80fc9f95f",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F13",
+        "F13A",
+        "F13B",
+        "F14",
+        "F14A",
+        "F14B",
+        "F17",
+        "F17A",
+        "F17B",
+        "F18",
+        "F18A",
+        "F18B",
+        "F41",
+        "F41Z",
+        "F520",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F61",
+        "F88"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F39",
+        "F40",
+        "F99A",
+        "changed_on"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "F101",
+        "F102",
+        "F21",
+        "F25",
+        "F252",
+        "F255",
+        "F43",
+        "F48",
+        "F49",
+        "F71",
+        "F83",
+        "F87",
+        "F89"
+      ]
+    },
+    {
+      "source": "casae_name",
+      "rows": 6215,
+      "sha256": "b9df66ec24cc41fb26167f8aed5f1f07016e65055901e91fad94d525ce6a7fdf",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F11",
+        "F11A",
+        "F11Y",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "casae_quelle",
+      "rows": 79,
+      "sha256": "4b37e963e6a69fc8042308ade82563516e23cd6645d512b61aea27639f84d3d3",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "F51"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "F51A"
+      ]
+    },
+    {
+      "source": "casae_synbezeichnung",
+      "rows": 5,
+      "sha256": "94c9001b92e1a061c33abdfe5623d88478ed1f175c3005f02dda8b67e246be69",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "casae_synbezirk",
+      "rows": 28,
+      "sha256": "c849da27479f878b86d4244f5d978da92bf3e575606e03a687fa8d01482a12b0",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "catalogus_definition",
+      "rows": 191,
+      "sha256": "8630d8daced9e3499e7fe12f3975ec5e2bd429e57925a48955569d14a5f9f4ae",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Beschreibung",
+        "F41",
+        "Quelle"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "NC"
+      ]
+    },
+    {
+      "source": "catalogus_master",
+      "rows": 36676,
+      "sha256": "a234b80c80eda3fc302e0196659c1dd4bc8d4841131c97a8f9d5b9eebc1c914a",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Erschließungsgrad",
+        "F41",
+        "Medienformat"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F39",
+        "F40"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "F43"
+      ]
+    },
+    {
+      "source": "catalogus_opac",
+      "rows": 0,
+      "sha256": "882e51423e472e76c6a770045bb2091369b08a056961cecc8ec247c5fcae3d31",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "catalogus_syn",
+      "rows": 10,
+      "sha256": "49a37091fc2190ebe1b45b7abcca43432cdc8bd9bb5986ee526aff0285747049",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "catalogus_titel",
+      "rows": 178588,
+      "sha256": "95f3e23cb11e6adca8143578c13af1e06cf2b6b247c011cedd0ec8b178918aaf",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Art",
+        "F41",
+        "NC",
+        "Titel"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "ereignis",
+      "rows": 34413,
+      "sha256": "f5b9e5b0f692bf2ca78421069d7d072e4934bf2eb4c75470831392421affd7c8",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Art",
+        "F17",
+        "F17A",
+        "F17B",
+        "F18",
+        "F18A",
+        "F18B",
+        "F41",
+        "Level",
+        "Ort"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F39",
+        "F40"
+      ],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "eventa_definition",
+      "rows": 756,
+      "sha256": "00f33661df64d94bacfe8e4d4274e4f3c9f8aea2e2acc9bad6ccc2caaa5f4c9c",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Beschreibung",
+        "F41",
+        "Quelle"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "NC"
+      ]
+    },
+    {
+      "source": "fehlanzeige",
+      "rows": 54912,
+      "sha256": "2ce57040eeb42ad8b763e5fd5fffdfcaa24bbec015d42644025b8176478134f0",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "Fehlanzeige"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "geteilteDaten",
+      "rows": 293,
+      "sha256": "3cd81962cfd8246292762d7f8c0481ef13453635f1d29761ab080bfec0f084da",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "maior",
+        "minor"
+      ],
+      "operations_or_path_fields_omitted": [
+        "Pfad"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "Typ"
+      ]
+    },
+    {
+      "source": "karteireiter",
+      "rows": 8,
+      "sha256": "020dcdd4c4ba48687210009e337987dd8589e67c6e797e4953edc210be7c37bf",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "konfession",
+      "rows": 10647,
+      "sha256": "a1bc50515d03adfd92147e4e81162600403e6d0d31d370c2e2ef83b41802cd94",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F23",
+        "F23A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "konkordanz",
+      "rows": 455573,
+      "sha256": "7f9e229e102b2fefc92304174f9ac0bd69336551c4aaf555b3e767b7d803967e",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "F45",
+        "Referenz",
+        "Status"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "konkordanzBMLO",
+      "rows": 200434,
+      "sha256": "68b24931f955aa14d10bca8381e4ff65a25247058d2d5b244b293570c36238a8",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "F45",
+        "Referenz",
+        "Status"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "loci_master",
+      "rows": 77049,
+      "sha256": "effc1dedc32c56121c01c260924b8e865e07945ca8e36d35a44eef3d060718b9",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "F510",
+        "F520",
+        "F530",
+        "F540",
+        "F550",
+        "F560",
+        "F72",
+        "F79",
+        "F81",
+        "F84",
+        "F887",
+        "F889"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F73",
+        "F74",
+        "F74A",
+        "changed_by",
+        "changed_on"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "F41Z",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F75",
+        "F87"
+      ]
+    },
+    {
+      "source": "loci_name",
+      "rows": 147692,
+      "sha256": "26159f88170ebee326d5eddfd37c907d013d60c1d88bbe0aaaa3f5309dbbba8c",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F32",
+        "F32A",
+        "F32B",
+        "F32V",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "loci_synbezeichnung",
+      "rows": 11,
+      "sha256": "8d7f5ee4f6fdb15989af278e6758edc0d55ff4e9be359b9bfc3cb1064f9495f1",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "log_kaputte_links",
+      "rows": 205,
+      "sha256": "b31558f1c455f184f3a11fa2553a4119e908a8db13c25b950ddb8a9b0d378856",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "log_login_error",
+      "rows": 241,
+      "sha256": "65ebbddfff9ec868ba75cb19ebae0cc4f462627b34f78eb0f498a2fb56ea7675",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "log_netzwerk",
+      "rows": 474,
+      "sha256": "ce5a8891484e0ab2e334dd1a2c97cb448dc10ff7fc453ffa7e6dadb945cad7e8",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "log_nutzung",
+      "rows": 374966,
+      "sha256": "427e520e3ff9e7889386cf3dc71e642d289e2f7353d8b0c5d2b7ed57f618ae03",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "log_redaktion",
+      "rows": 115153,
+      "sha256": "69f1cb187d288dddb2f0eab2a77f571c22073070987dce3da26ae8cfbffeedeb",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "log_seitenaufrufe",
+      "rows": 2203,
+      "sha256": "464f28f7406e89b9d1b7021b0dc20acde5e5d6ea71354d3a13f8557b00944c54",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "log_zugriffe",
+      "rows": 20536,
+      "sha256": "3f36a5bbf61ea69f6c89397477d814bf5b4b81fff4b75e4cccf4a2841def5ef9",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "mim_database",
+      "rows": 0,
+      "sha256": "3f2b32370a6a8bf3954c331317a6c27557aa10962fdd2a777fd109befc858ba9",
+      "disposition": "incomplete_export_header"
+    },
+    {
+      "source": "module",
+      "rows": 29,
+      "sha256": "edef382dd82a72522a8fef1aedfff1617917c7446b036e9dff55e4272357d304",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "name",
+      "rows": 58657,
+      "sha256": "c91665153a24747a5c6ebd5a8138dcdc228fac2b0b2a6acc65c6c9ddccd7d26e",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F11",
+        "F11A",
+        "F11B",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "F11C"
+      ]
+    },
+    {
+      "source": "nation",
+      "rows": 892,
+      "sha256": "30a3e2fee2f8a7d9be05753c0eb3e269fd937a37dcc40296577c9ec2d96a7450",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F22",
+        "F22A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "nutzer",
+      "rows": 27,
+      "sha256": "f2f8d63f1f91adc9ae43a28bbe8f9736c70bd61c5f4c5b873a8833d78e8ce503",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "ort",
+      "rows": 197796,
+      "sha256": "e7106ea15b39269d1d84fd5eebe51992e596b4b13f9217a6c327b4060e9cabd1",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "C",
+        "F32",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "person",
+      "rows": 41733,
+      "sha256": "812e23870944854fb613d5877fdc57aed41b1acff8f1a91108ab1c657224b84c",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F13",
+        "F13A",
+        "F13B",
+        "F13M",
+        "F14",
+        "F14A",
+        "F14B",
+        "F14M",
+        "F17",
+        "F17A",
+        "F17B",
+        "F18",
+        "F18A",
+        "F18B",
+        "F24",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F39",
+        "F40",
+        "F40A",
+        "changed_on"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "F43",
+        "F44",
+        "F49"
+      ]
+    },
+    {
+      "source": "personTest",
+      "rows": 38699,
+      "sha256": "aec73cbc203ae6dc339168c7ffa271e2ca8b6b61cd022acd2a17b002beacfa70",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "properties",
+      "rows": 49857,
+      "sha256": "f6dfd145f4c073d563e369b668ed2cfeb2db419c28fc0a2ff653abf7531169da",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "BACCAE",
+        "EVENTA",
+        "NC",
+        "Property",
+        "Unit",
+        "Value"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "quelle",
+      "rows": 34435,
+      "sha256": "065f8ccb6eaea143e1bce5a5f16a0455a4c95b0c0d54446b38c107514f96066b",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "F51"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "F51A"
+      ]
+    },
+    {
+      "source": "relation",
+      "rows": 291130,
+      "sha256": "93ad39fa72099fe45129d27f420894e89c3fe3be590c027ad71def0d0ade5905",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Art",
+        "maior",
+        "minor"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "res_definition",
+      "rows": 825,
+      "sha256": "001e1daa11f38720cf21e1ff9a4db3c0bef36da868ea459927bc593c68c7dd1a",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "Beschreibung",
+        "F41",
+        "Quelle"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "NC"
+      ]
+    },
+    {
+      "source": "res_master",
+      "rows": 1611,
+      "sha256": "732a4b6e99ca0d31a01a83823a9cf4e6849b8db30e4edc5068922fab33d44693",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [
+        "F39",
+        "F40"
+      ],
+      "preserved_without_full_public_interpretation": [
+        "F43"
+      ]
+    },
+    {
+      "source": "res_titel",
+      "rows": 4360,
+      "sha256": "3580806e1dc03892b3bdbc25a8b907066bedbe49df7f6fd21d123634d9c48514",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F21",
+        "F21A",
+        "F21B",
+        "F21C",
+        "F21D",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "resolver",
+      "rows": 1558,
+      "sha256": "5225b045d822e95476c4d10e9674e6e86883eabce3306a1c83d906a72c931343",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "redirectTarget"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "cleaned"
+      ]
+    },
+    {
+      "source": "sonus_comment",
+      "rows": 1712,
+      "sha256": "0291adcb25e69797fffcccbf6f61c0916a3759fb1cb84a62c7d28135fd935d21",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "comment",
+        "version_hash"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "sonus_master",
+      "rows": 5488,
+      "sha256": "5a8fafe07588148bfd14967050de39245b1c66c40ac66503e250fff56a5f14a5",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "midi_nn",
+        "midi_velocity",
+        "ton_id",
+        "variant_definition",
+        "variant_primary",
+        "variant_secondary",
+        "variant_tertiary"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "sonus_modulatoren",
+      "rows": 5534,
+      "sha256": "986d6f3074e5129888ca4a1d87c127f0577055bac4aebeb7cde2ce5a9a893023",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "modulator",
+        "order"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "sonus_version",
+      "rows": 5278,
+      "sha256": "26dc0c58f8574d35bd8301c15f67f1846af33d6293e66ed485bbf6fb9ea3551f",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "bitdepth",
+        "cent_to_equal",
+        "channels",
+        "duration",
+        "f0",
+        "file_hash",
+        "format",
+        "license",
+        "license_giver",
+        "loudness",
+        "peak",
+        "protocol_id_analysis",
+        "protocol_id_processing",
+        "protocol_id_recording",
+        "recording_date",
+        "rms",
+        "samplerate",
+        "sonus_id",
+        "status",
+        "type",
+        "version_count"
+      ],
+      "operations_or_path_fields_omitted": [
+        "filepath"
+      ],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "sparte",
+      "rows": 84511,
+      "sha256": "81e7cc32585f9587d2cf8cf3581fcd201205b4f0b7bdaf4d0ce6ee7c6dd30fdc",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F33",
+        "F33A",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "sprache",
+      "rows": 0,
+      "sha256": "5fbec14883e6d7ed34ce3c07738f5ee25a3e13b58619585e54d3338778719b4b",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": []
+    },
+    {
+      "source": "synanteil",
+      "rows": 128,
+      "sha256": "0792028621ee4891ceed997ab08dd80c434d55abcdda48b943ee5dda46cc8e3d",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synberufnmu",
+      "rows": 112,
+      "sha256": "e29235203ed10c3cfb45d473090fab5e9292f8a0a4e262b8138a38e09f9f1b5d",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synberufswd",
+      "rows": 146,
+      "sha256": "5e64131386f0a77ec3fe36b4a682e85266d62e4aef83ebebe64b3cd09757afc2",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synbeziehung",
+      "rows": 36,
+      "sha256": "719eb2fd2308dd594750bdb1a447cb93a8adc6e86409ddbea7094952ef18bc2f",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synerschließung",
+      "rows": 5,
+      "sha256": "5e18798438df4e63182995ac47313080a93e6c8bfb028bbc68adc7af8f778a42",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "syngeschlecht",
+      "rows": 5,
+      "sha256": "f41c69cea1f0ca9fb2650edc7198d7e9aea74009129ba13df82c571186f64777",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synkonfession",
+      "rows": 18,
+      "sha256": "99ec6b9865dccde22508868153d823bfa96583fbea5f0166c6d6042475e26d57",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synmedienformat",
+      "rows": 41,
+      "sha256": "5dd15cd60e0357deb56097d8e1f9f301ff8a9d4e0281f0783164d40cb5086403",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synname",
+      "rows": 19,
+      "sha256": "9d9b57bbf8b283d39a09f44d45766543985ef98338832f7ce3b1313f964ce446",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synnation",
+      "rows": 38,
+      "sha256": "b4377bc688ae5abfedadb2a881145c4d15551dda5d61c98e39174a13bc22f3e9",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synort",
+      "rows": 16,
+      "sha256": "5630ddae4d00090ba7d906342cb5fdd81833697ccaf404601eedefb0e39bb88c",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synproperties",
+      "rows": 506,
+      "sha256": "ee72ed1c8bae9722407ae369aab7732cdfeaa9d7f313e2091cceed90fb2aa20e",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synrubriken",
+      "rows": 12,
+      "sha256": "db794022e87bbb4852238b1d04e4d35029e61580f076526d411f49e5a4c59973",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "synsparte",
+      "rows": 88,
+      "sha256": "38f36dfcbf3c5dce8a38e1b1efe55207ac78910b0ea12b8875d489a9ce0ecff3",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synsprache",
+      "rows": 50,
+      "sha256": "b3cf41e3504b8814fdb4bb680e372f72fd712799b31ca6150f5b355fd1f79fd1",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synvarsort",
+      "rows": 18,
+      "sha256": "b435dc0678d4190c636fffe926aa11faf42ba14654845e7e09bc3964028c8cc8",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "synvorname",
+      "rows": 19,
+      "sha256": "69d85f3535f3a20a4803035ef1fda8eae6b97565691e7a976d9c2c5c776900f4",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "synwerkform",
+      "rows": 93,
+      "sha256": "0eb89afd033b5639e6c84394d1fbb13892330830b8b153150e6ff58ace622c9e",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "target",
+      "rows": 1140,
+      "sha256": "0ed05d340e1264325f3d887781d8a999606f3fc2dcf60e688eebf5bc5cc452fe",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "teilmenge_master",
+      "rows": 9,
+      "sha256": "cc99f4bf039d676a025a9853a852538d98017fb3645e7ad6b9971f64d00b336a",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "teilmenge_tabs",
+      "rows": 17,
+      "sha256": "3e9e2eeef0d970cd9530cbbad4c4fd7d52316f07e1c843ad7081b70b54d8b4a5",
+      "disposition": "empty_or_auxiliary_source_preserved"
+    },
+    {
+      "source": "test_bilder",
+      "rows": 0,
+      "sha256": "265f6162de863bbe8586e1f31a5f1dd48e9710f78db07407ed462c165dd60884",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "test_person",
+      "rows": 38842,
+      "sha256": "1d8d58581e5438fbb053dc7071d79e7b876de642fa2f329696fc8e7624099d4b",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "url_shortener",
+      "rows": 5,
+      "sha256": "f2f03cd7d1ef08e40e69927cb1277f2c8893f72bb1ddfe775f50b353b8490429",
+      "disposition": "restricted_administration_test_or_log"
+    },
+    {
+      "source": "verbund",
+      "rows": 1243,
+      "sha256": "70bae8817c628d3ce4b1b647f7fc2d2f61aa333b7143a01e0e73d7db6d1de511",
+      "disposition": "public_dictionary_or_link_configuration"
+    },
+    {
+      "source": "vorname",
+      "rows": 52471,
+      "sha256": "0a62aaac19cef3a340b28005947e68cb1c70c14e999a46d85af661733e995b59",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F12",
+        "F12A",
+        "F12B",
+        "F41"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "F12C"
+      ]
+    },
+    {
+      "source": "wikimedia_crawl",
+      "rows": 12270,
+      "sha256": "c9fa37138c162cc302391a0895338410ab5c0b2b76d18639b9008c1a54d8a8d5",
+      "disposition": "historical_crawl_configuration_or_log"
+    },
+    {
+      "source": "xfast_baccae",
+      "rows": 50366,
+      "sha256": "711722888382c35b7933031cabefa75958add29f9e1336dab022df7faa543ca8",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "xfast_casae",
+      "rows": 15491,
+      "sha256": "fa07fc6cab2ac0515bb8eb049ea45b136fe26024dad9b01d1dd004e0b5739009",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "xfast_catalogus",
+      "rows": 95107,
+      "sha256": "0f4de220cb9774f5b02c31386c4115291edc51e01edbb7124dcdf31d80193c3e",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "xfast_eventa",
+      "rows": 63686,
+      "sha256": "646051f2431702f58c034e013609046deadfa0fce1dd8c136f749c833460e285",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "xfast_loci",
+      "rows": 346063,
+      "sha256": "a698e4a2c2faf939ed63524ca465669fb28a4d28bbd437ff46746699eb09fbc1",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "xfast_musici",
+      "rows": 330127,
+      "sha256": "1634ce1ed088c8e5b32c5ec463a6104cb9ab6fff6166a9f3cf84ca8a2eaed02e",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "xfast_res",
+      "rows": 21420,
+      "sha256": "a0fe74a96d6958385273e52924bfb976827bb0d2da3380c4af8eab0b34210da4",
+      "disposition": "legacy_search_index_rebuilt_from_public_records"
+    },
+    {
+      "source": "ybeacon",
+      "rows": 105977,
+      "sha256": "22e3eae71ef7f03d430489f3e18ccb287296d67d0c1b09bc92cdb953b8d8e54b",
+      "disposition": "public_projection",
+      "interpreted_or_access_control": [
+        "F41",
+        "Katalog",
+        "URL"
+      ],
+      "operations_or_path_fields_omitted": [],
+      "preserved_without_full_public_interpretation": [
+        "Treffer"
+      ]
+    }
+  ]
+}

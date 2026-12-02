@@ -1,0 +1,62 @@
+name: open-musixplora-${DEPLOYMENT_SLOT:?Set DEPLOYMENT_SLOT}
+x-archive: &archive
+  image: open-musixplora:${APP_BUILD_TAG:?Set APP_BUILD_TAG to the verified build identifier}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  user: "10001:10001"
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 256
+  cpus: 1.5
+  mem_limit: 1g
+  memswap_limit: 1g
+  environment:
+    OPENMXP_ARCHIVES: /editions
+    OPENMXP_ZENODO_DOI: ${OPENMXP_ZENODO_DOI:-}
+    OPENMXP_ZENODO_RELEASE: ${OPENMXP_ZENODO_RELEASE:-}
+  volumes:
+    - type: bind
+      source: ${RELEASE_DIR:?Set RELEASE_DIR to the verified absolute release directory}
+      target: /release
+      read_only: true
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ${EDITIONS_DIR:?Set EDITIONS_DIR to the retained public editions}
+      target: /editions
+      read_only: true
+      bind:
+        create_host_path: false
+  tmpfs:
+    - /tmp:size=32m,mode=1777
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; r = urlopen('http://127.0.0.1:8080/healthz', timeout=6); assert r.status == 200"]
+    interval: 30s
+    timeout: 8s
+    retries: 3
+    start_period: 15s
+  logging:
+    driver: json-file
+    options:
+      max-size: "8m"
+      max-file: "2"
+services:
+  primary:
+    <<: *archive
+    networks:
+      edge:
+        aliases:
+          - open-musixplora-${DEPLOYMENT_SLOT}-primary
+  mirror:
+    <<: *archive
+    networks:
+      edge:
+        aliases:
+          - open-musixplora-${DEPLOYMENT_SLOT}-mirror
+networks:
+  edge:
+    external: true
+    name: npm_default

@@ -1,0 +1,52 @@
+.sound-comparison {
+  --recording-rule: #c5d2ce;
+  --recording-ink: #174d44;
+  --recording-fill: #e1f0e9;
+  border: 1px solid var(--recording-rule);
+  border-radius: .65rem;
+  margin-block: 1rem;
+  background: #fff;
+  scroll-margin-top: 1rem;
+}
+.sound-comparison > summary { padding: .65rem .9rem; color: var(--recording-ink); font-weight: 600; }
+.sound-comparison-content { padding: 0 .9rem .9rem; }
+.sound-comparison-help { font-size: .9rem; }
+.sound-comparison :is(p, h3) { margin-block: .25rem .55rem; }
+.sound-comparison-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .9rem; }
+.sound-comparison-controls label { display: grid; gap: .2rem; max-width: min(18rem, 100%); font-weight: 600; }
+.sound-comparison-controls select { width: 100%; font: inherit; min-block-size: 2rem; }
+.sound-comparison-overview { font-size: .875rem; }
+.sound-comparison-viewport { max-width: 100%; overflow: auto; }
+.sound-comparison table { border-collapse: separate; border-spacing: 0; margin: 0; table-layout: fixed; width: 100%; }
+.sound-comparison table caption { font-size: .85rem; text-align: start; margin-block-end: .25rem; }
+.sound-comparison table :is(th, td) { padding: .15rem; font-size: .825rem; text-align: center; }
+.sound-comparison table th:first-child { width: 7.5rem; text-align: start; overflow-wrap: anywhere; }
+.sound-comparison table th small { display: block; font-weight: normal; }
+.sound-comparison table button {
+  width: 100%;
+  min-block-size: 1.8rem;
+  color: var(--recording-ink);
+  background: #fff;
+  border: 1px solid var(--recording-rule);
+  border-radius: .25rem;
+  font: inherit;
+  padding: .15rem;
+}
+.sound-comparison table button[aria-pressed="true"] { color: #fff; background: var(--recording-ink); }
+.sound-comparison table td { background: #f3f4f3; font-variant-numeric: tabular-nums; border: 1px solid #fff; }
+.sound-comparison table td[data-covered="true"] { color: var(--recording-ink); background: var(--recording-fill); font-weight: 600; }
+.sound-comparison table td[data-selected="true"] { border-color: var(--recording-ink); }
+.sound-comparison-detail { margin-block-start: .85rem; border-top: 1px solid var(--recording-rule); padding-top: .7rem; }
+.sound-comparison-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem 1rem; }
+.sound-comparison-lists ul { margin: 0; padding-inline-start: 1.3rem; }
+@media (max-width: 32rem) {
+  .sound-comparison-content { padding-inline: .6rem; }
+}
+@media (pointer: coarse) {
+  .sound-comparison table button, .sound-comparison-controls select { min-block-size: 2.75rem; }
+  .sound-comparison table button { min-inline-size: 2.75rem; }
+}
+@media (forced-colors: active) {
+  .sound-comparison table button[aria-pressed="true"] { color: HighlightText; background: Highlight; }
+  .sound-comparison table td[data-selected="true"] { border-color: Highlight; }
+}

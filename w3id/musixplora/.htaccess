@@ -1,0 +1,66 @@
+# /musixplora/
+# Persistent identifiers for the original musiXplora catalogue and its concepts.
+# GitHub username: modavis-project
+
+RewriteEngine On
+
+RewriteRule ^$ https://musixplora.modavis.org/ [R=302,L,QSD]
+
+# A numbered edition remains fixed. The origin negotiates language, HTML, JSON and JSON-LD.
+RewriteCond %{THE_REQUEST} "\s/+musixplora/version/([1-9][0-9]*)/id/([^/?\s]+)/modon/?(?:\?[^\s]*)?\s"
+RewriteRule ^version/[1-9][0-9]*/id/[^/]+/modon/?$ https://musixplora.modavis.org/version/%1/data/modon/%2.jsonld [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/version/([1-9][0-9]*)/id/([^/?\s]+)/cidoc-crm/?(?:\?[^\s]*)?\s"
+RewriteRule ^version/[1-9][0-9]*/id/[^/]+/cidoc-crm/?$ https://musixplora.modavis.org/version/%1/data/cidoc-crm/%2.ttl [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/modon/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/modon/?$ https://musixplora.modavis.org/data/modon/%1.jsonld [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/cidoc-crm/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/cidoc-crm/?$ https://musixplora.modavis.org/data/cidoc-crm/%1.ttl [R=303,L,NE,QSD]
+
+RewriteCond %{HTTP_ACCEPT} "application/ld\+json" [NC]
+RewriteCond %{THE_REQUEST} "\s/+musixplora/version/([1-9][0-9]*)/id/([^/?\s]+)/json/?(?:\?[^\s]*)?\s"
+RewriteRule ^version/[1-9][0-9]*/id/[^/]+/json/?$ https://musixplora.modavis.org/version/%1/api/v1/entities/%2?format=json [R=303,L,NE]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/version/([1-9][0-9]*)/id/([^/?\s]+)/json/?(?:\?[^\s]*)?\s"
+RewriteRule ^version/[1-9][0-9]*/id/[^/]+/json/?$ https://musixplora.modavis.org/version/%1/api/v1/entities/%2 [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/version/([1-9][0-9]*)/id/([^/?\s]+)/?(?:\?[^\s]*)?\s"
+RewriteRule ^version/[1-9][0-9]*/id/[^/]+/?$ https://musixplora.modavis.org/version/%1/id/%2 [R=303,L,NE,QSD]
+
+RewriteRule ^version/([1-9][0-9]*)/downloads/?$ https://musixplora.modavis.org/version/$1/downloads [R=303,L,QSD]
+
+# Use the original encoded path segment in Location. The RewriteRule path
+# itself is decoded by Apache (including significant whitespace in source IDs).
+RewriteCond %{HTTP_ACCEPT} "application/ld\+json" [NC]
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/json/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/json/?$ https://musixplora.modavis.org/api/v1/entities/%1?format=json [R=303,L,NE]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/json/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/json/?$ https://musixplora.modavis.org/api/v1/entities/%1 [R=303,L,NE,QSD]
+
+RewriteCond %{HTTP_ACCEPT} "^\s*application/ld\+json\s*$" [NC]
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/?$ https://musixplora.modavis.org/api/v1/entities/%1.jsonld [R=303,L,NE,QSD]
+
+RewriteCond %{HTTP_ACCEPT} "^\s*application/json(?:\s*;\s*q=(?:1(?:\.0+)?|0?\.(?=[0-9]*[1-9])[0-9]+))?\s*$" [NC]
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/?$ https://musixplora.modavis.org/api/v1/entities/%1 [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/id/([^/?\s]+)/?(?:\?[^\s]*)?\s"
+RewriteRule ^id/[^/]+/?$ https://musixplora.modavis.org/id/%1 [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/vocab/([^/?\s]+)/([^/?\s]+)/json/?(?:\?[^\s]*)?\s"
+RewriteRule ^vocab/[^/]+/[^/]+/json/?$ https://musixplora.modavis.org/api/v1/vocab/%1/%2 [R=303,L,NE,QSD]
+
+RewriteCond %{HTTP_ACCEPT} "^\s*application/json(?:\s*;\s*q=(?:1(?:\.0+)?|0?\.(?=[0-9]*[1-9])[0-9]+))?\s*$" [NC]
+RewriteCond %{THE_REQUEST} "\s/+musixplora/vocab/([^/?\s]+)/([^/?\s]+)/?(?:\?[^\s]*)?\s"
+RewriteRule ^vocab/[^/]+/[^/]+/?$ https://musixplora.modavis.org/api/v1/vocab/%1/%2 [R=303,L,NE,QSD]
+
+RewriteCond %{THE_REQUEST} "\s/+musixplora/vocab/([^/?\s]+)/([^/?\s]+)/?(?:\?[^\s]*)?\s"
+RewriteRule ^vocab/[^/]+/[^/]+/?$ https://musixplora.modavis.org/vocab/%1/%2 [R=303,L,NE,QSD]
+
+<IfModule mod_headers.c>
+    Header always merge Vary Accept
+</IfModule>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="openMusiXplora Portable – musikhistorischer Forschungskatalog. Personen, Orte, Instrumente, Quellen und ihre Beziehungen."
+    />
+    <title>openMusiXplora Portable</title>
+    <link rel="stylesheet" href="./catalogue.css" />
+    <link rel="stylesheet" href="./landing.css?v=4" />
+    <script type="module" src="./catalogue.mjs"></script>
+  </head>
+  <body>
+    <a id="skip" class="skip" href="#main">Zum Inhalt</a>
+    <div class="location" hidden id="location">
+      <div class="frame location-inner">
+        <span id="preview-state"></span><span id="preview-address"></span>
+      </div>
+    </div>
+    <header class="masthead">
+      <div class="frame mast-inner">
+        <a class="brand" href="./index.html" id="brand"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">openMusiXplora <span class="brand-variant">Portable</span></span></a
+        >
+        <nav id="navigation" aria-label="Navigation"></nav>
+        <a class="language" id="language" href="?lang=en" lang="en">English</a>
+        <details class="portable-menu">
+          <summary id="menu-label">Menü</summary>
+          <nav id="menu-navigation" aria-label="Navigation"></nav>
+        </details>
+      </div>
+    </header>
+    <main class="frame" id="main" tabindex="-1">
+      <p role="status">Katalog wird geladen … / Loading catalogue …</p>
+    </main>
+    <noscript>
+      <div class="frame">
+        <p lang="de">
+          Katalogsuche und Einzelansicht benötigen JavaScript. Alle Datensätze stehen als
+          <a href="./native/index.html">ZIP-Dateien</a> zur Verfügung. Die <a href="./guides/de/index.html">Forschungsanleitungen</a> und die <a href="./documentation/de/index.html">Systemdokumentation</a> sind ohne JavaScript lesbar. Angaben zu Umfang und Herkunft enthält die
+          <a href="./edition-description-de.html">Beschreibung der Datenausgabe</a>. Die <a href="./place-visualization-de.html">Ortsbezüge</a> sind auch ohne JavaScript zugänglich.
+        </p>
+        <p lang="en">
+          Search and record display require JavaScript. All records are available as
+          <a href="./native/index.html">ZIP files</a>. The <a href="./guides/en/index.html">research guides</a> and <a href="./documentation/en/index.html">system documentation</a> can be read without JavaScript. The
+          <a href="./edition-description-en.html">edition description</a> describes its scope and sources. The <a href="./place-visualization-en.html">place comparisons</a> are available without JavaScript.
+        </p>
+      </div>
+    </noscript>
+    <footer class="foot">
+      <div class="frame foot-inner">
+        <a id="foot-brand" href="./index.html">openMusiXplora Portable</a><span id="foot-edition"></span>
+        <nav id="foot-nav" aria-label="Weiterführende Informationen">
+          <a href="./imprint-de.html" lang="de">Impressum</a><a href="./privacy-de.html" lang="de">Datenschutz</a>
+          <a href="./imprint-en.html" lang="en">Legal notice</a><a href="./privacy-en.html" lang="en">Privacy notice</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

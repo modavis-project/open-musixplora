@@ -1,0 +1,2085 @@
+{
+  "PersonMatches": {
+    "type": "object",
+    "required": ["format", "edition", "criteria", "total", "items"],
+    "properties": {
+      "format": {"const": "openMusiXplora-person-matches/1"},
+      "edition": {"type": "string"},
+      "edition_number": {"type": ["integer", "null"]},
+      "dataset_version": {"type": "string"},
+      "criteria": {"type": "object", "additionalProperties": {"type": "string"}},
+      "total": {"type": "integer", "minimum": 0},
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "label", "type", "matches", "dates", "links"],
+          "properties": {
+            "id": {"type": "string"},
+            "label": {"type": "string"},
+            "type": {"const": "Person"},
+            "matches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["kind", "value", "assertions"],
+                "properties": {
+                  "kind": {"enum": ["authority", "catalogue_label", "recorded_name"]},
+                  "scheme": {"type": "string"},
+                  "value": {"type": "string"},
+                  "assertions": {"type": "array", "items": {"type": "object"}},
+                  "anchor_assertions": {"type": "array", "items": {"type": "object"}}
+                }
+              }
+            },
+            "dates": {"type": "array", "items": {"type": "object"}},
+            "date_conflicts": {"type": "array", "items": {"enum": ["birth", "death"]}},
+            "links": {"type": "object", "additionalProperties": {"type": "string", "format": "uri-reference"}}
+          }
+        }
+      },
+      "next": {"type": ["string", "null"], "format": "uri-reference"}
+    }
+  },
+  "SelectionCoverage": {
+    "type": "object",
+    "required": ["schema", "data_edition", "filters", "record_total", "coverage_limit", "coverage"],
+    "properties": {
+      "schema": {"const": "openMusiXplora-catalogue-coverage/1"},
+      "data_edition": {"type": "string"},
+      "filters": {"type": "object"},
+      "record_total": {"type": "integer", "minimum": 0},
+      "coverage_limit": {"type": "integer", "minimum": 1},
+      "coverage": {
+        "type": ["object", "null"],
+        "properties": {
+          "record_statuses": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+          "records_with": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+          "profile_dates": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+        }
+      }
+    }
+  },
+  "ActivitySelection": {
+    "type": "object",
+    "required": ["schema", "data_edition", "links", "filters", "coverage", "items"],
+    "properties": {
+      "schema": {"const": "openMusiXplora-activity-selection/1"},
+      "data_edition": {
+        "type": "object",
+        "required": ["number", "fingerprint"],
+        "properties": {"number": {"type": ["integer", "null"]}, "fingerprint": {"type": "string"}}
+      },
+      "links": {"type": "object", "additionalProperties": {"type": "string", "format": "uri-reference"}},
+      "filters": {"type": "object"},
+      "coverage": {"type": "object"},
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "place_label", "layer", "kind", "date_status", "dates", "evidence", "coordinates"],
+          "properties": {
+            "id": {"type": "string"},
+            "place_label": {"type": "string"},
+            "layer": {"enum": ["catalogue", "july", "events", "editorial"]},
+            "kind": {"type": "string"},
+            "date_status": {"enum": ["bounded", "partial", "undated"]},
+            "dates": {"type": "array", "items": {"type": "object"}},
+            "evidence": {"type": "array", "items": {"type": "string", "format": "uri-reference"}},
+            "coordinates": {"type": "array", "items": {"type": "object"}}
+          }
+        }
+      }
+    }
+  },
+  "Term": {
+    "type": "object",
+    "properties": {
+      "scheme": {
+        "type": "string"
+      },
+      "code": {
+        "type": [
+          "string",
+          "integer",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "label": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "labels": {
+        "type": "object",
+        "properties": {
+          "de": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "source_label": {
+        "type": "string"
+      },
+      "translation_status": {
+        "enum": [
+          "available",
+          "pending"
+        ]
+      }
+    },
+    "required": [
+      "scheme"
+    ]
+  },
+  "EntityReference": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "record_status": {
+        "enum": [
+          "master",
+          "reference_only",
+          "editorial",
+          "snapshot_reference",
+          "historical_notice"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "type",
+      "label"
+    ]
+  },
+  "Identifier": {
+    "type": "object",
+    "properties": {
+      "scheme": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "uri": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri-reference"
+        }
+      }
+    },
+    "required": [
+      "scheme",
+      "value",
+      "evidence"
+    ]
+  },
+  "Statement": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "place_label": {
+        "type": "string",
+        "description": "Place wording recorded in an event statement."
+      },
+      "place": {
+        "$ref": "#/components/schemas/PlaceReference"
+      },
+      "event": {
+        "type": "string",
+        "format": "uri-reference",
+        "description": "API record for the event explicitly associated with a property."
+      },
+      "category": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "value": {},
+      "controlled_term": {
+        "$ref": "#/components/schemas/Term"
+      },
+      "source_role": {
+        "type": "string"
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri-reference"
+        }
+      },
+      "basis": {
+        "$ref": "#/components/schemas/AssertionBasis"
+      }
+    },
+    "required": [
+      "evidence"
+    ]
+  },
+  "PlaceReference": {
+    "type": "object",
+    "description": "A navigation link from recorded place wording to a place record. The binding distinguishes source evidence from an exact name match.",
+    "properties": {
+      "id": {"type": "string"},
+      "type": {"const": "Place"},
+      "label": {"type": "string"},
+      "url": {"type": "string", "format": "uri-reference"},
+      "binding": {"enum": ["source_attested", "catalogue_relationship", "exact_name"]},
+      "evidence": {
+        "type": "array",
+        "items": {"type": "string", "format": "uri-reference"}
+      }
+    },
+    "required": ["id", "type", "label", "url", "binding"]
+  },
+  "Relationship": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string"
+      },
+      "subject": {
+        "$ref": "#/components/schemas/EntityReference"
+      },
+      "object": {
+        "$ref": "#/components/schemas/EntityReference"
+      },
+      "direction": {
+        "type": "string"
+      },
+      "controlled_term": {
+        "$ref": "#/components/schemas/Term"
+      },
+      "source_term": {
+        "type": "object"
+      },
+      "role": {
+        "type": "string"
+      },
+      "role_term": {
+        "$ref": "#/components/schemas/Term"
+      },
+      "term_status": {
+        "enum": [
+          "unmapped",
+          "unspecified"
+        ]
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri-reference"
+        }
+      },
+      "basis": {
+        "$ref": "#/components/schemas/AssertionBasis"
+      }
+    },
+    "required": [
+      "type",
+      "subject",
+      "object",
+      "direction",
+      "evidence"
+    ]
+  },
+  "NavigatorAssignment": {
+    "type": "object",
+    "required": ["source_type", "target_id", "target_label", "relation", "method", "evidence", "navigator_url"],
+    "allOf": [
+      {"if": {"required": ["additional_area_views"]}, "then": {"properties": {
+        "source_type": {"const": "Place"}, "relation": {"const": "geographic-context"},
+        "method": {"const": "place-us-census-verified-area-views"}, "target_id": {"pattern": "^locadmin:[0-9a-f]{48}$"}
+      }}},
+      {"if": {"required": ["person_profile"]}, "then": {"properties": {
+        "source_type": {"const": "Person"}, "relation": {"const": "identity"}, "target_id": {"pattern": "^MDVS:ENTY:"}
+      }}}
+    ],
+    "properties": {
+      "source_type": {"enum": ["Person", "Place"]},
+      "target_id": {"type": "string"},
+      "target_label": {"type": "string"},
+      "relation": {"enum": ["identity", "geographic-context", "enclosing-area"]},
+      "method": {"type": "string"},
+      "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+      "navigator_url": {"type": "string", "format": "uri"},
+      "qualification": {
+        "type": "object",
+        "description": "A documented discrepancy between a biographical date and the linked authority record. The original catalogue identifier establishes the catalogue-to-POD link.",
+        "additionalProperties": false,
+        "required": ["code","event","catalogue_year","authority_year","authority","assessment","note"],
+        "properties": {
+          "code": {"const": "authority-date-discrepancy"},
+          "event": {"enum": ["birth","death"]},
+          "catalogue_year": {"type": "integer"},
+          "authority_year": {"type": "integer"},
+          "authority": {"type": "string","format": "uri"},
+          "assessment": {"type": "string","format": "uri"},
+          "note": {"type": "object","required": ["en","de"],"properties": {"en": {"type":"string"},"de": {"type":"string"}}}
+        }
+      },
+      "authority_qualifications": {
+        "type": "array", "minItems": 1, "maxItems": 16,
+        "description": "Notes on specific external authority references carried by an inherited personal cross-reference.",
+        "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["code","authority","scope","references","note"],
+          "properties": {
+            "code": {"enum": ["authority-reference-scope","authority-reference-chronology"]},
+            "authority": {"type": "string", "format": "uri"},
+            "scope": {"enum": ["family","organization","ensemble","different-person","chronology"]},
+            "references": {"type": "array","minItems": 1,"maxItems": 8,"uniqueItems": true,"items": {"type":"string","format":"uri"}},
+            "note": {"type": "object","additionalProperties": false,"required": ["de","en"],"properties": {"de": {"type":"string","maxLength":600},"en": {"type":"string","maxLength":600}}}
+          }
+        }
+      },
+      "person_profile": {
+        "type": "object", "additionalProperties": false,
+        "description": "Detailed person and organ records in Navigator. A separately numbered actor profile carries its own MODAVIS ID, W3ID and identification evidence. The primary target remains the identifier assigned to the source person.",
+        "required": ["target_id", "target_label", "navigator_url", "w3id", "method", "evidence"],
+        "properties": {
+          "target_id": {"type": "string", "pattern": "^MDVS:ENTY:[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$"},
+          "target_label": {"type": "string", "minLength": 1, "maxLength": 512},
+          "navigator_url": {"type": "string", "format": "uri", "pattern": "^https://navigator[.]modavis[.]org/people/"},
+          "w3id": {"type": "string", "format": "uri", "pattern": "^https://w3id[.]org/modavis/entity/"},
+          "method": {"enum": ["pod-original-identifier", "documented-work-and-biography", "documented-instrument-and-actor"]},
+          "evidence": {"type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 512}}
+        }
+      },
+      "additional_area_views": {
+        "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true,
+        "description": "Additional Navigator pages with independently verified organ records for the same US incorporated city. Each uses the primary city's exact label and a distinct area identifier.",
+        "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["target_id", "target_label", "navigator_url"],
+          "properties": {
+            "target_id": {"type": "string", "pattern": "^locadmin:[0-9a-f]{48}$"},
+            "target_label": {"type": "string", "minLength": 1, "maxLength": 512},
+            "navigator_url": {"type": "string", "format": "uri", "pattern": "^https://navigator\\.modavis\\.org/areas/"}
+          }
+        }
+      },
+      "w3id": {"type": "string", "format": "uri", "description": "Registered MODAVIS PID, when available."}
+    }
+  },
+  "Record": {
+    "type": "object",
+    "properties": {
+      "archived_representations": {
+        "type": "array",
+        "description": "Individual deposited files verified for this original ID in the published edition. Bytes and SHA-256 describe the uncompressed ZIP member.",
+        "items": {
+          "type": "object",
+          "required": ["format", "media_type", "url", "bytes", "sha256"],
+          "properties": {
+            "format": {"enum": ["native-json", "cidoc-crm", "modon"]},
+            "media_type": {"type": "string"},
+            "url": {"type": "string", "format": "uri"},
+            "bytes": {"type": "integer", "minimum": 1},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }
+      },
+      "id": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "record_status": {
+        "enum": [
+          "master",
+          "reference_only",
+          "snapshot_reference",
+          "historical_notice"
+        ]
+      },
+      "dataset_version": {
+        "type": "string",
+        "description": "Version of the source component that supplies the record."
+      },
+      "url": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "links": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "properties": {
+          "citation": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Edition-specific record URL for citation, with HTML, JSON and JSON-LD representations."
+          },
+          "ontology": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Paged, evidence-linked JSON-LD exchange graph for this numbered edition."
+          },
+          "editorial_annotations": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Separately dated interpretations, present for records with annotations."
+          }
+        }
+      },
+      "identifiers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Identifier"
+        }
+      },
+      "navigator_links": {
+        "type": "object",
+        "required": ["version", "items"],
+        "properties": {
+          "version": {"type": "string", "pattern": "^nl-[0-9a-f]{20}$"},
+          "items": {"type": "array", "items": {"$ref": "#/components/schemas/NavigatorAssignment"}}
+        }
+      },
+      "external_concordance": {
+        "type": "object"
+      },
+      "names": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Statement"
+        }
+      },
+      "dates": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Statement"
+        }
+      },
+      "classifications": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Statement"
+        }
+      },
+      "places": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Statement"
+        }
+      },
+      "facts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Statement"
+        }
+      },
+      "relationships_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "statements_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "evidence_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "identifiers_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "place_snapshot_version": {
+        "type": "string"
+      },
+      "catalogue_edition": {
+        "type": "string",
+        "pattern": "^ed-[a-f0-9]{20}$",
+        "description": "Data edition to cite. Its coverage includes the catalogue, place snapshot and vocabulary."
+      },
+      "catalogue_history": {
+        "type": "object",
+        "description": "Editorial notice preserving the original ID after withdrawal or merger.",
+        "required": [
+          "status",
+          "reason",
+          "previous"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "withdrawn",
+              "merged"
+            ]
+          },
+          "reason": {
+            "type": "object",
+            "required": [
+              "de",
+              "en"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              }
+            }
+          },
+          "previous": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "replacement": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        }
+      }
+    },
+    "required": [
+      "id",
+      "type",
+      "label",
+      "record_status",
+      "dataset_version",
+      "links",
+      "catalogue_edition"
+    ]
+  },
+  "EvidenceItem": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "href": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "collection": {
+        "type": "string"
+      },
+      "source_row": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "id",
+      "href"
+    ]
+  },
+  "Evidence": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "source_sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "SHA-256 of the retained source file."
+      },
+      "source_row_sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "SHA-256 of the source row in the archived data."
+      },
+      "source_row": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Zero-based row number in the preserved source file. The first row is numbered 0."
+      },
+      "collection": {
+        "type": "string"
+      },
+      "dataset_version": {
+        "type": "string"
+      },
+      "citation": {
+        "type": "string"
+      },
+      "row_numbering": {
+        "const": "zero_based"
+      }
+    },
+    "required": [
+      "id",
+      "collection",
+      "dataset_version"
+    ]
+  },
+  "Concept": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "scheme": {
+        "type": "string"
+      },
+      "code": {
+        "type": [
+          "string",
+          "integer",
+          "null"
+        ]
+      },
+      "labels": {
+        "type": "object",
+        "properties": {
+          "de": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "aliases": {
+        "type": "object"
+      },
+      "translation_status": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "scheme",
+      "labels"
+    ]
+  },
+  "Release": {
+    "type": "object",
+    "properties": {
+      "system": {
+        "type": "string"
+      },
+      "release": {
+        "type": "string"
+      },
+      "counts": {
+        "type": "object"
+      },
+      "source_snapshot": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "downloads": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "concordance": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "edition": {
+        "$ref": "#/components/schemas/Edition"
+      },
+      "editions": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "distributions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Distribution"
+        }
+      },
+      "edition_description": {
+        "type": "string",
+        "format": "uri-reference",
+        "description": "Composite description with scoped terms of reuse and data coverage."
+      },
+      "record_status": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "api": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "vocabulary": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "citation_base": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "place_snapshot": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "release",
+      "counts",
+      "downloads",
+      "edition",
+      "distributions"
+    ]
+  },
+  "Results": {
+    "type": "object",
+    "properties": {
+      "dataset_version": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EntityReference"
+        }
+      },
+      "total": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Exact number of matching records before pagination"
+      },
+      "facets": {
+        "type": "object",
+        "description": "Counts scoped to the active query, including type, vocabulary, historical wording and sound metadata"
+      },
+      "next": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "dataset_version",
+      "items"
+    ]
+  },
+  "Relationships": {
+    "type": "object",
+    "properties": {
+      "dataset_version": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Relationship"
+        }
+      },
+      "next": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "dataset_version",
+      "items"
+    ]
+  },
+  "Identifiers": {
+    "type": "object",
+    "properties": {
+      "dataset_version": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Identifier"
+        }
+      },
+      "next": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "dataset_version",
+      "items"
+    ]
+  },
+  "Statements": {
+    "type": "object",
+    "properties": {
+      "dataset_version": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Statement"
+        }
+      },
+      "next": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "dataset_version",
+      "items"
+    ]
+  },
+  "Sources": {
+    "type": "object",
+    "properties": {
+      "dataset_version": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EvidenceItem"
+        }
+      },
+      "next": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "dataset_version",
+      "items"
+    ]
+  },
+  "Vocabulary": {
+    "type": "object",
+    "properties": {
+      "dataset_version": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Concept"
+        }
+      },
+      "next": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "dataset_version",
+      "items"
+    ]
+  },
+  "LinkedData": {
+    "type": "object",
+    "properties": {
+      "@context": {},
+      "@id": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "@context",
+      "@id"
+    ]
+  },
+  "Concordance": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "string"
+      },
+      "sources": {
+        "type": "object"
+      },
+      "linked_original_ids": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "downloads": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "version",
+      "sources"
+    ]
+  },
+  "PlaceSnapshot": {
+    "type": "object",
+    "description": "Independent release of the July 2026 Leipzig place responses.",
+    "properties": {
+      "version": {
+        "type": "string"
+      },
+      "places": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri-reference"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "url"
+          ]
+        }
+      },
+      "downloads": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "version",
+      "places",
+      "downloads"
+    ]
+  },
+  "PlaceResponse": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "role_groups": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "source_code": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "members_url": {
+              "type": "string",
+              "format": "uri-reference"
+            }
+          },
+          "required": [
+            "source_code",
+            "count",
+            "members_url"
+          ]
+        }
+      },
+      "hierarchies": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "identifiers": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "label",
+      "version",
+      "role_groups",
+      "hierarchies",
+      "identifiers"
+    ]
+  },
+  "PlaceMember": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "catalogue_status": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "label",
+      "catalogue_status"
+    ]
+  },
+  "PlaceMembers": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "string"
+      },
+      "place": {
+        "type": "string"
+      },
+      "group": {
+        "type": "object"
+      },
+      "total": {
+        "type": "integer"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PlaceMember"
+        }
+      }
+    },
+    "required": [
+      "version",
+      "place",
+      "group",
+      "total",
+      "items"
+    ]
+  },
+  "PlaceAttestations": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "place_id": {
+              "type": "string"
+            },
+            "place_label": {
+              "type": "string"
+            },
+            "place_url": {
+              "type": "string",
+              "format": "uri-reference"
+            },
+            "role": {
+              "type": "object"
+            },
+            "member": {
+              "$ref": "#/components/schemas/PlaceMember"
+            }
+          },
+          "required": [
+            "place_id",
+            "place_label",
+            "place_url",
+            "role",
+            "member"
+          ]
+        }
+      }
+    },
+    "required": [
+      "version",
+      "id",
+      "items"
+    ]
+  },
+  "Edition": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^ed-[a-f0-9]{20}$",
+        "description": "Content-derived edition fingerprint. Previously issued URLs containing this identifier still resolve."
+      },
+      "number": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "description": "Permanently assigned public edition number, used in citation paths such as /version/1/id/a0003. Unregistered standalone data may omit the number."
+      },
+      "issued": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "catalogue": {
+        "type": "string"
+      },
+      "place_snapshot": {
+        "type": "string"
+      },
+      "checksums": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "url": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "html": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PublicationNote"
+          },
+          {
+            "type": "object",
+            "maxProperties": 0
+          }
+        ],
+        "description": "Brief account of the data changes in German and English. An unregistered local preview has an empty note."
+      },
+      "package_revisions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PackageRevision"
+        }
+      },
+      "original_ids": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "Distinct original identifiers retained by the catalogue and July place source."
+      },
+      "semantic_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^sc1-[a-f0-9]{64}$",
+        "description": "SHA-256 of normalized scholarly content, independent of physical file packaging."
+      },
+      "deposit": {
+        "$ref": "#/components/schemas/ZenodoEditionDeposit"
+      }
+    },
+    "required": [
+      "id",
+      "catalogue",
+      "place_snapshot",
+      "checksums",
+      "url",
+      "html",
+      "note",
+      "package_revisions",
+      "original_ids",
+      "semantic_id"
+    ]
+  },
+  "Editions": {
+    "type": "object",
+    "properties": {
+      "current": {
+        "type": "string",
+        "pattern": "^ed-[a-f0-9]{20}$"
+      },
+      "editions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Edition"
+        }
+      },
+      "component_aliases": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^ed-[a-f0-9]{20}$"
+        }
+      },
+      "publication_model": {
+        "type": "string",
+        "enum": [
+          "explicit",
+          "standalone"
+        ],
+        "description": "An explicit publication register or a locally inspected unregistered release."
+      },
+      "reviews": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EditionReview"
+        }
+      }
+    },
+    "required": [
+      "current",
+      "editions",
+      "component_aliases",
+      "publication_model",
+      "reviews"
+    ]
+  },
+  "PublicationNote": {
+    "type": "object",
+    "properties": {
+      "de": {
+        "type": "string",
+        "minLength": 1
+      },
+      "en": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "de",
+      "en"
+    ]
+  },
+  "PackageRevision": {
+    "type": "object",
+    "description": "An additional distribution of this edition with the same scholarly content.",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^ed-[0-9a-f]{20}$"
+      },
+      "issued": {
+        "type": "string",
+        "format": "date"
+      },
+      "note": {
+        "$ref": "#/components/schemas/PublicationNote"
+      },
+      "catalogue": {
+        "type": "string"
+      },
+      "place_snapshot": {
+        "type": "string"
+      },
+      "manifest": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "place_manifest": {
+        "type": "string",
+        "format": "uri-reference"
+      }
+    },
+    "required": [
+      "id",
+      "issued",
+      "note",
+      "manifest",
+      "place_manifest"
+    ]
+  },
+  "EditionReview": {
+    "type": "object",
+    "description": "Completed review of the selected edition on a date when its data were unchanged.",
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date"
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "^ed-[0-9a-f]{20}$"
+      },
+      "result": {
+        "const": "unchanged"
+      },
+      "note": {
+        "$ref": "#/components/schemas/PublicationNote"
+      }
+    },
+    "required": [
+      "date",
+      "edition",
+      "result",
+      "note"
+    ]
+  },
+  "ZenodoVersionFile": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "enum": [
+          "index.json",
+          "records.zip"
+        ]
+      },
+      "url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "bytes": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "file_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name",
+      "url",
+      "sha256",
+      "bytes"
+    ]
+  },
+  "ZenodoEditionDeposit": {
+    "type": "object",
+    "description": "Verified, permanently bound published version on Zenodo. The version DOI identifies the complete edition.",
+    "properties": {
+      "version_doi": {
+        "type": "string",
+        "pattern": "^10\\.5281/zenodo\\.[1-9][0-9]*$"
+      },
+      "record_id": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "record_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "files": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "$ref": "#/components/schemas/ZenodoVersionFile"
+          },
+          "archive": {
+            "$ref": "#/components/schemas/ZenodoVersionFile"
+          }
+        },
+        "required": [
+          "index",
+          "archive"
+        ]
+      }
+    },
+    "required": [
+      "version_doi",
+      "record_id",
+      "record_url",
+      "files"
+    ]
+  },
+  "EditionDescription": {
+    "type": "object",
+    "properties": {
+      "format": {
+        "const": "openMusiXplora-edition-description/1"
+      },
+      "edition": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ed-[a-f0-9]{20}$",
+            "description": "Content-derived edition fingerprint. Previously issued URLs containing this identifier still resolve."
+          },
+          "number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Permanently assigned public edition number, used in citation paths such as /version/1/id/a0003. Unregistered standalone data may omit the number."
+          },
+          "issued": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "catalogue": {
+            "type": "string"
+          },
+          "place_snapshot": {
+            "type": "string"
+          },
+          "checksums": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "original_ids": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Distinct original identifiers retained by the catalogue and July place source."
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "issued",
+          "catalogue",
+          "place_snapshot",
+          "checksums",
+          "original_ids"
+        ]
+      },
+      "coverage": {
+        "$ref": "#/components/schemas/EditionCoverage"
+      },
+      "components": {
+        "$ref": "#/components/schemas/EditionComponents"
+      },
+      "responsibilities": {
+        "$ref": "#/components/schemas/EditionResponsibilities"
+      },
+      "rights_statements": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/BilingualText"
+        }
+      },
+      "distributions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Distribution"
+        }
+      },
+      "url": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "landing_page": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "version_doi": {
+        "type": "string",
+        "description": "Assigned version DOI when the edition has a registered deposit."
+      }
+    },
+    "required": [
+      "format",
+      "edition",
+      "coverage",
+      "components",
+      "responsibilities",
+      "rights_statements",
+      "distributions",
+      "url",
+      "landing_page"
+    ]
+  },
+  "OntologyProfile": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "profile_version": {
+        "type": "string"
+      },
+      "schema_release": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "format": "uri-reference"
+            },
+            "shapes": {
+              "type": "string",
+              "format": "uri-reference"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "commit",
+            "source",
+            "shapes"
+          ]
+        }
+      },
+      "mappings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            },
+            "terms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "input",
+            "terms"
+          ]
+        }
+      },
+      "scope": {
+        "$ref": "#/components/schemas/BilingualText"
+      },
+      "media_type": {
+        "type": "string"
+      },
+      "namespaces": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "label_policy": {
+        "$ref": "#/components/schemas/BilingualText"
+      },
+      "record_api": {
+        "type": "string",
+        "description": "Edition-specific native record URI template."
+      },
+      "graph_api": {
+        "type": "string",
+        "description": "Edition-specific exchange graph URI template."
+      }
+    },
+    "required": [
+      "id",
+      "profile_version",
+      "schema_release",
+      "mappings",
+      "scope"
+    ]
+  },
+  "ExchangeGraph": {
+    "type": "object",
+    "properties": {
+      "@context": {
+        "type": "object"
+      },
+      "@graph": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "@context",
+      "@graph"
+    ]
+  },
+  "EditorialAnnotation": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "kind": {
+        "const": "editorial_interpretation"
+      },
+      "labels": {
+        "$ref": "#/components/schemas/BilingualText"
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri-reference"
+        }
+      },
+      "issued": {
+        "type": "string",
+        "format": "date"
+      },
+      "source_edition": {
+        "type": "integer"
+      },
+      "attributed_to": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "subject": {
+        "type": "string"
+      },
+      "object": {
+        "type": "string"
+      },
+      "source_fingerprint": {
+        "type": "string",
+        "description": "Content-derived identifier for the source data edition."
+      },
+      "attribution_label": {
+        "type": "string"
+      },
+      "via": {
+        "type": "string",
+        "description": "Original identifier of an intermediate record used in the interpretation, where applicable."
+      }
+    },
+    "required": [
+      "id",
+      "kind",
+      "subject",
+      "object",
+      "labels",
+      "evidence",
+      "issued",
+      "source_edition",
+      "attributed_to"
+    ]
+  },
+  "AnnotationCollection": {
+    "type": "object",
+    "properties": {
+      "original_id": {
+        "type": "string"
+      },
+      "edition": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EditorialAnnotation"
+        }
+      }
+    },
+    "required": [
+      "original_id",
+      "edition",
+      "items"
+    ]
+  },
+  "AssertionBasis": {
+    "type": "object",
+    "properties": {
+      "origin": {
+        "enum": [
+          "leipzig_catalogue_export",
+          "leipzig_place_retrieval",
+          "editorial_contribution",
+          "multiple",
+          "undetermined"
+        ]
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "origin"
+    ]
+  },
+  "BilingualText": {
+    "type": "object",
+    "properties": {
+      "de": {
+        "type": "string"
+      },
+      "en": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "de",
+      "en"
+    ]
+  },
+  "Distribution": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "component": {
+        "type": "string"
+      },
+      "bytes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "media_type": {
+        "type": "string",
+        "description": "Media type of the downloaded bytes."
+      },
+      "payload_media_type": {
+        "type": "string",
+        "description": "Media type of the content inside a compressed distribution, where identified."
+      },
+      "rights": {
+        "type": "string",
+        "description": "Key in the edition description’s rights_statements."
+      }
+    },
+    "required": [
+      "name",
+      "component",
+      "bytes",
+      "sha256",
+      "url",
+      "media_type",
+      "rights"
+    ]
+  },
+  "EditionCoverage": {
+    "type": "object",
+    "properties": {
+      "original_ids": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Distinct original identifiers in the combined edition."
+      },
+      "base_ids": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Identifiers in the recovered base catalogue."
+      },
+      "base_record_status": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": "Counts by status within the base catalogue."
+      },
+      "supplement_only_ids": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Original IDs found only in the subsequent place retrieval."
+      },
+      "vocabulary_concepts": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "base_distinct_evidence_rows": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Distinct source rows in the base export, counted once per row."
+      },
+      "base_evidence_occurrences": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Base-export references counted at every occurrence."
+      }
+    },
+    "required": [
+      "original_ids",
+      "base_ids",
+      "base_record_status",
+      "supplement_only_ids",
+      "vocabulary_concepts",
+      "base_distinct_evidence_rows"
+    ]
+  },
+  "EditionComponents": {
+    "type": "object",
+    "properties": {
+      "base_catalogue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "retrieved_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_snapshot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manifest": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "description": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "retrieved_at",
+          "source_snapshot",
+          "manifest"
+        ]
+      },
+      "place_retrieval": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "retrieved_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "manifest": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        },
+        "required": [
+          "id",
+          "retrieved_at",
+          "counts",
+          "manifest"
+        ]
+      },
+      "edition_vocabulary": {
+        "type": "object",
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "concepts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        },
+        "required": [
+          "sha256",
+          "concepts",
+          "url"
+        ]
+      },
+      "external_concordance": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "doi": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string",
+                  "format": "uri-reference"
+                },
+                "creators": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "license": {
+                  "type": "string"
+                },
+                "rights_uri": {
+                  "type": "string",
+                  "format": "uri-reference"
+                },
+                "rights_note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "sources"
+        ]
+      }
+    },
+    "required": [
+      "base_catalogue",
+      "place_retrieval",
+      "edition_vocabulary"
+    ]
+  },
+  "EditionResponsibilities": {
+    "type": "object",
+    "properties": {
+      "source_catalogue": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "institution": {
+            "type": "string"
+          },
+          "team_as_listed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "team_list_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        }
+      },
+      "edition_publisher": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        }
+      },
+      "project_contact": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "orcid": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        }
+      }
+    },
+    "required": [
+      "source_catalogue",
+      "edition_publisher",
+      "project_contact"
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+.data-access {
+  --access-dark: #183d3c;
+  --access-code: #e6f1ee;
+  margin: 0 auto;
+}
+
+.access-intro {
+  padding-block: clamp(1.15rem, 3vw, 2.7rem) 1.5rem;
+}
+
+.access-intro h1 {
+  font-size: clamp(2.35rem, 4.5vw, 3.7rem);
+  margin-block: 0 .35em;
+  text-wrap: balance;
+}
+
+.access-lead {
+  max-width: 43rem;
+  margin-block: .5rem .7rem;
+  font-size: clamp(1.06rem, 1.65vw, 1.24rem);
+  color: #385657;
+}
+
+.access-intro .meta { margin-block: .55rem .85rem; }
+.access-intro .citation { margin-block: 1rem 0; }
+
+.access-api-head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+  align-items: center;
+  gap: clamp(1.1rem, 4vw, 3rem);
+}
+
+.access-request {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: var(--access-dark);
+  color: var(--white);
+  border-radius: .45rem;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+}
+
+.access-request h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.access-request p { margin: .35rem 0 .55rem; }
+.access-request a { color: var(--white); font-weight: 650; align-self: start; }
+
+.access-request .access-request-path {
+  margin-block: .2rem .65rem;
+  padding: .55rem .7rem;
+  border: 1px solid #78aaa2;
+  border-radius: .24rem;
+  color: var(--access-code);
+}
+
+.access-request-path strong {
+  color: var(--white);
+  margin-inline-end: .3rem;
+}
+
+.access-jumps, .access-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  align-items: baseline;
+}
+
+.access-jumps {
+  border-block: 1px solid var(--line);
+  padding-block: .45rem;
+}
+
+.access-jumps a, .access-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.05rem;
+  font-weight: 650;
+}
+
+.access-section { margin-block: 1.75rem 2.4rem; }
+.access-section h2 { margin-block: 0 .6rem; }
+
+.access-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem 1.5rem;
+  margin-block: 0 .55rem;
+}
+
+.access-section-head h2 { margin: 0; }
+.access-section-head .access-links { font-size: .94rem; }
+
+.access-files, .access-endpoints {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.access-files {
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--white);
+}
+
+.access-files li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 35%);
+  gap: .3rem 1rem;
+  align-items: center;
+  padding: .65rem 1rem;
+}
+
+.access-files li + li { border-top: 1px solid var(--line); }
+.access-files a, .access-endpoints a { font-weight: 650; }
+.access-files small, .access-endpoints code { display: block; }
+
+.access-file-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem .8rem;
+  font-size: .9rem;
+  color: var(--muted);
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.access-file-spec span:last-child {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.access-example-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .85rem;
+  align-items: start;
+}
+
+.access-example-groups > section {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+
+.access-example-groups h3 {
+  border-bottom: 1px solid var(--line);
+  border-radius: .3rem .3rem 0 0;
+  margin: 0;
+  padding: .75rem .9rem;
+  background: var(--pale);
+  font: 650 1rem/1.35 "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+.access-endpoints li { padding: .75rem .9rem; }
+.access-endpoints li + li { border-top: 1px solid var(--line); }
+.access-endpoints code { color: var(--muted); font-size: .85rem; }
+
+.access-formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: .85rem;
+  margin: 0;
+}
+
+.access-formats div {
+  border-inline-start: 2px solid var(--tea);
+  padding-inline-start: .7rem;
+}
+
+.access-formats dt { font-weight: 650; }
+.access-formats dd { margin: .2rem 0 0; }
+.access-section .rows p { margin: .3rem 0 0; }
+
+.data-access .facts {
+  grid-template-columns: minmax(0, 1fr) minmax(4rem, auto);
+  max-width: 58rem;
+}
+
+.data-access .facts dd { text-align: end; padding-top: .56rem; border-top: 1px solid var(--line); }
+.data-access .facts dt { padding-bottom: .56rem; }
+
+@media (max-width: 670px) {
+  .access-api-head { grid-template-columns: minmax(0, 1fr); }
+  .access-jumps { gap: .15rem 1rem; }
+  .access-files li { grid-template-columns: minmax(0, 1fr); padding-inline: .8rem; }
+  .access-file-spec { display: flex; flex-wrap: wrap; }
+}

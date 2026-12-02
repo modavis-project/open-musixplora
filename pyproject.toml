@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openmxp-cli"
+version = "0.1.0"
+description = "Browse, download and set up openMusiXplora"
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "Dominik Ukolov"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "RIGHTS.md"]
+
+[project.scripts]
+openmxp-cli = "openmxp_cli.__main__:main"
+
+[tool.setuptools]
+packages = ["openmxp_cli"]
+py-modules = ["portable_records", "static_editions_reader"]

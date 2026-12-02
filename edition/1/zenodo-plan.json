@@ -1,0 +1,15 @@
+{
+  "format": "openMusiXplora-zenodo-plan/1",
+  "edition": {
+    "number": 1,
+    "id": "ed-3d4263b7e07af35d2133"
+  },
+  "record_id": "24567547",
+  "version_doi": "10.5281/zenodo.24567547",
+  "archive_layout": {
+    "mode": "native-zip-members",
+    "portable_index": "index.json",
+    "native_manifest": "native-manifest.json",
+    "archives": "same-names"
+  }
+}

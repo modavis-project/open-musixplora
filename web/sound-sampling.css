@@ -1,0 +1,138 @@
+.sound-sampling {
+  --sound-line: #c5d2ce;
+  --sound-muted: #465f57;
+  --sound-accent: #15554b;
+  --sound-bg: #fff;
+  --sound-soft: #edf5f2;
+  color: #182c27;
+  border: 1px solid var(--sound-line);
+  border-radius: .65rem;
+  margin-block: 1rem;
+  background: var(--sound-bg);
+  scroll-margin-top: 1rem;
+}
+.sound-sampling > summary {
+  padding: .65rem .9rem;
+  color: var(--sound-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+.sound-sampling-content { padding: 0 .9rem .9rem; }
+:is(.sound-sampling-content, .sound-sampling-data) > p { margin-block: .15rem .55rem; }
+.sound-sampling-controls {
+  display: flex;
+  gap: .35rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: .4rem .6rem;
+}
+.sound-sampling-controls label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 600;
+}
+.sound-sampling-controls select { font: inherit; max-width: 100%; }
+.sound-sampling-key {
+  color: var(--sound-muted);
+  font-size: .875rem;
+  white-space: pre-wrap;
+}
+.sound-sampling-detail {
+  background: var(--sound-soft);
+  border-inline-start: .2rem solid var(--sound-accent);
+  margin-block: .45rem .65rem;
+  padding: .5rem .65rem;
+}
+.sound-sampling-detail :is(p, dl) { margin-block: .25rem; }
+.sound-sampling-status { font-weight: 600; }
+.sound-sampling-inspected + .sound-sampling-inspected { margin-top: .8rem; }
+.sound-sampling-inspected dl {
+  display: flex;
+  gap: .15rem .9rem;
+  flex-wrap: wrap;
+  font-size: .9rem;
+}
+.sound-sampling-inspected dl div { display: flex; flex-wrap: wrap; gap: 0 .3rem; }
+.sound-sampling-inspected dt { color: var(--sound-muted); }
+.sound-sampling-inspected dd { margin: 0; }
+.sound-sampling-note { overflow-wrap: anywhere; }
+.sound-sampling-evidence summary { padding: .15rem 0; }
+.sound-sampling-evidence ul { margin: .25rem 0; padding-inline-start: 1.3rem; }
+.sound-sampling-evidence a { padding-inline: .12rem; }
+.sound-sampling-unplotted { margin-top: .6rem; }
+.sound-sampling-viewport {
+  max-width: 100%;
+  overflow: auto;
+  scrollbar-color: var(--sound-line) var(--sound-soft);
+}
+.sound-sampling table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .85rem;
+  line-height: 1.2;
+  margin: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+.sound-sampling table :is(td, th) { padding: .12rem; }
+.sound-sampling table th { font-weight: 600; }
+.sound-sampling table th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--sound-bg);
+  text-align: start;
+  z-index: 1;
+  width: 8.5rem;
+  overflow-wrap: anywhere;
+}
+.sound-sampling table thead th {
+  color: var(--sound-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  padding-block: .28rem;
+  border-bottom: 1px solid var(--sound-line);
+}
+.sound-sampling-total {
+  margin-inline-start: .28rem;
+  color: var(--sound-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sound-sampling table button {
+  display: grid;
+  place-items: center;
+  background: var(--sound-soft);
+  color: var(--sound-accent);
+  border: 1px solid transparent;
+  border-radius: .15rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 1.55rem;
+  height: 1.6rem;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  scroll-margin-inline-start: 10rem;
+}
+.sound-sampling table button[data-mark="absent"] { color: var(--sound-muted); background: #f3f4f3; }
+.sound-sampling table button[data-mark="note"] { color: #753522; background: #faeee8; }
+.sound-sampling table button[aria-pressed="true"] { border-color: currentColor; }
+.sound-sampling table button:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+@media (max-width: 32rem) {
+  .sound-sampling-content { padding-inline: .6rem; }
+}
+@media (pointer: coarse) {
+  .sound-sampling table button { min-width: 2.75rem; height: 2.75rem; }
+}
+@media (forced-colors: active) {
+  .sound-sampling :is(summary, button, th, p) { color: CanvasText; }
+  .sound-sampling table button[data-mark] { background: ButtonFace; color: ButtonText; }
+  .sound-sampling table button[aria-pressed="true"] { border-color: Highlight; }
+  .sound-sampling table button:focus-visible { outline-color: Highlight; }
+}

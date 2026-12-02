@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="openmusixplora-archive-url" content="__ARCHIVE_URL__" />
+    <title>openMusiXplora · Archive</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172b30;
+        --muted: #4e6365;
+        --line: #c9d3ce;
+        --accent: #155858;
+        background: #faf9f5;
+        color: var(--ink);
+        font:
+          1rem/1.52 system-ui,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      header {
+        border-bottom: 2px solid var(--accent);
+      }
+      .wrap {
+        width: min(66rem, 100%);
+        margin: auto;
+        padding: 1rem clamp(1rem, 4vw, 3.5rem);
+      }
+      header .wrap {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .brand {
+        font:
+          bold 1.65rem Georgia,
+          serif;
+      }
+      main {
+        min-height: 75vh;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #173939;
+        line-height: 1.18;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0.6em 0 0.35em;
+      }
+      h2 {
+        font-size: 1.7rem;
+        margin: 0.9em 0 0.25em;
+      }
+      h3 {
+        font-size: 1.07rem;
+      }
+      a {
+        color: #105956;
+        text-underline-offset: 0.17em;
+      }
+      a:focus-visible,
+      summary:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #af5a1b;
+        outline-offset: 3px;
+      }
+      p {
+        max-width: 70ch;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      form {
+        display: flex;
+        gap: 0.65rem;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        margin: 1.3rem 0 0.4rem;
+      }
+      form div.grow {
+        flex: 1;
+        min-width: 13rem;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        border: 1px solid #718785;
+        border-radius: 3px;
+        padding: 0.55rem 0.7rem;
+        min-height: 2.75rem;
+      }
+      input,
+      select {
+        width: 100%;
+        background: #fff;
+        color: var(--ink);
+      }
+      button {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      details {
+        margin: 0.65rem 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      article {
+        margin-top: 1.45rem;
+        border-top: 1px solid var(--line);
+      }
+      article details {
+        border-top: 1px solid var(--line);
+        padding: 0.65rem 0;
+        margin: 0;
+      }
+      article ul {
+        padding-left: 1.3rem;
+      }
+      code,
+      pre {
+        font-family: ui-monospace, monospace;
+      }
+      code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #edf1ed;
+        padding: 0.06rem 0.2rem;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 0.89rem;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: minmax(7rem, auto) 1fr;
+        gap: 0.35rem 1rem;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      li {
+        margin: 0.3rem 0;
+        overflow-wrap: anywhere;
+      }
+      small,
+      #status {
+        color: var(--muted);
+      }
+      #status.error {
+        color: #803712;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 2rem;
+      }
+      footer details {
+        max-width: 70ch;
+      }
+      .actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .external {
+        display: inline-block;
+        margin-left: 0.35em;
+      }
+      a[aria-current] {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      #label {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .record-visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .original-identifier,
+      .verbatim-value {
+        white-space: break-spaces;
+        overflow-wrap: anywhere;
+      }
+      .catalogue-fields {
+        grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+        margin: 0.45rem 0;
+      }
+      .catalogue-fields dt {
+        overflow-wrap: anywhere;
+      }
+      .catalogue-fields .catalogue-fields,
+      .catalogue-fields .catalogue-values {
+        margin-block: 0;
+      }
+      .item-heading,
+      .relationship-path,
+      .relationship-description,
+      .catalogue-statement-value {
+        margin: 0.4rem 0;
+        overflow-wrap: anywhere;
+      }
+      .item-heading {
+        font-weight: 600;
+      }
+      .list-controls:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+      }
+      .list-progress {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      @media (max-width: 550px) {
+        .catalogue-fields {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.15rem;
+        }
+        .catalogue-fields dd {
+          margin-block-end: 0.35rem;
+        }
+      }
+    </style>
+    __STATIC_HEAD__
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="brand">openMusiXplora</span>
+        <nav aria-label="Language / Sprache">
+          <a href="?lang=de" data-lang="de" lang="de">Deutsch</a> ·
+          <a href="?lang=en" data-lang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 id="heading">Archive lookup</h1>
+      <p id="intro"></p>
+      <form method="get" id="lookup">
+        <div>
+          <label for="kind" id="kind-label">Collection</label
+          ><select id="kind">
+            <option value="id">Record</option>
+            <option value="evidence">Source reference</option>
+          </select>
+        </div>
+        <div class="grow">
+          <label for="key" id="key-label">Original identifier</label
+          ><input
+            type="text"
+            id="key"
+            name="id"
+            required
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button id="open">Open</button>
+      </form>
+      <p id="example"></p>
+      <p id="status" role="status" aria-live="polite"></p>
+      <article id="result" hidden aria-labelledby="label"></article>
+      <noscript
+        >Diese Seite benötigt JavaScript. Für die Offline-Abfrage steht
+        portable_records.py bereit. / This viewer requires JavaScript. Use
+        portable_records.py for offline access.</noscript
+      >
+    </main>
+    <footer>
+      <div class="wrap">
+        <details id="offline">
+          <summary id="off-title">Offline access</summary>
+          <p id="off-text"></p>
+          <p class="actions">
+            <a href="index.json">index.json</a
+            ><a id="archive-file" href="records.zip">records.zip</a
+            ><a href="portable_records.py">portable_records.py</a
+            ><a href="portable-SHA256SUMS">SHA-256</a>
+          </p>
+          <pre id="command"></pre>
+        </details>
+        <p class="actions">__LEGAL_LINKS__</p>
+      </div>
+    </footer>
+    <script>
+      "use strict";
+      const PIN = "__INDEX_SHA256__";
+      const params = new URLSearchParams(location.search);
+      const lang =
+        params.get("lang") === "de" ||
+        (params.get("lang") !== "en" && navigator.language.startsWith("de"))
+          ? "de"
+          : "en";
+      const t = (en, de) => (lang === "de" ? de : en);
+      const byId = (id) => document.getElementById(id);
+      const el = (tag, text) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = String(text);
+        return node;
+      };
+      function anchor(text, url) {
+        const node = el("a", text);
+        node.href = url;
+        return node;
+      }
+      function local(kind, key, language = lang) {
+        const url = new URL(location.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("lang", language);
+        url.searchParams.set(kind, key);
+        return url.href;
+      }
+      __RECORD_READER__
+      const archiveMirror = document.querySelector('meta[name="openmusixplora-archive-url"]').content;
+      if (archiveMirror) byId("archive-file").href = archiveMirror;
+      const siteMode = !!document.querySelector('meta[name="openmusixplora-static"]');
+      const extension = siteMode ? import("./record-site.mjs") : null;
+      const reader = createRecordReader({pin: PIN, t, archiveMirror, siteMode});
+      const fieldLabels = __FIELD_LABELS__;
+      const scansWithoutFiles = new Set(__SCANS_WITHOUT_FILES__);
+      const collections = __COLLECTIONS__,
+        labels = {
+          Person: ["Person", "Person"],
+          Place: ["Place", "Ort"],
+          Organization: ["Organisation", "Institution"],
+          Object: ["Object", "Objekt"],
+          Event: ["Event", "Ereignis"],
+          Resource: ["Resource", "Ressource"],
+          Sound: ["Sound recording", "Klangaufnahme"],
+          Entity: ["Catalogue entry", "Katalogeintrag"],
+        };
+      const collectionName = (name) =>
+        lang === "de" ? collections[name] || name : name;
+      const word = (key) => {
+        const pair = fieldLabels[key];
+        if (Array.isArray(pair)) return t(...pair);
+        const label = String(key || "").replaceAll("_", " ");
+        return label.charAt(0).toUpperCase() + label.slice(1);
+      };
+
+      function list(parent, heading, rows, render) {
+        if (!rows?.length) return;
+        const box = el("details"),
+          summary = el("summary", heading + " (" + rows.length + ")"),
+          items = el("ul"),
+          progress = el("span"),
+          more = el("button", t("Show more", "Weitere anzeigen"));
+        box.className = "catalogue-list";
+        progress.className = "list-progress";
+        progress.setAttribute("role", "status");
+        const controls = el("div");
+        controls.className = "list-controls";
+        controls.append(more, progress);
+        controls.hidden = rows.length <= 15;
+        more.type = "button";
+        let position = 0;
+        function append() {
+          const stop = Math.min(position + 15, rows.length);
+          for (; position < stop; position++) {
+            const li = el("li");
+            li.append(render(rows[position]));
+            items.append(li);
+          }
+          if (position === rows.length && document.activeElement === more) {
+            items.lastElementChild.tabIndex = -1;
+            items.lastElementChild.focus();
+          }
+          more.hidden = position === rows.length;
+          progress.textContent = t(position + " of " + rows.length + " shown",
+            position + " von " + rows.length + " angezeigt");
+        }
+        box.addEventListener("toggle", () => {
+          if (box.open && !position) append();
+        });
+        more.addEventListener("click", append);
+        box.append(summary, items, controls);
+        parent.append(box);
+      }
+      function endpoint(value) {
+        const id = value?.id;
+        if (typeof id !== "string") return el("span", value?.label || "");
+        if (value.url) {
+          const entry = anchor(value.label || id, local("id", id));
+          entry.className = "catalogue-endpoint";
+          return entry;
+        }
+        const node = el("span");
+        const code = el("code", id);
+        code.className = "original-identifier";
+        if (value.label && value.label !== id) node.append(value.label, " · ");
+        node.append(code, " · ", el("small", t("Unresolved identifier", "Nicht aufgelöste Kennung")));
+        return node;
+      }
+      function placeValue(row, wording) {
+        const place = row.place;
+        if (place?.type !== "Place" || typeof place.id !== "string" || !place.url)
+          return el("span", wording);
+        const target = endpoint({...place, label: wording});
+        if (place.binding !== "exact_name") return target;
+        const value = el("span");
+        value.append(target, " ", el("small", t("(name match)", "(Namensabgleich)")));
+        return value;
+      }
+      function vocabLink(term) {
+        const id = term.id || term.concept_id;
+        const label = term.labels?.[lang] || term.label || term.source_label || term.labels?.de || term.source_code || term.code || id;
+        if (!siteMode || !id?.startsWith("/vocab/")) return el("span", label);
+        return anchor(label, "index.html?" + new URLSearchParams({lang, view:"vocabulary", concept:id}));
+      }
+      function external(label, href) {
+        try {
+          const address = new URL(href);
+          if (["https:", "http:"].includes(address.protocol) && !address.username && !address.password) {
+            const result = anchor(label || href, address.href);
+            result.rel = "external noreferrer";
+            return result;
+          }
+        } catch { /* A catalogue string can have no usable URL. */ }
+        return el("span", label || href || "");
+      }
+      function publicPath(href, path) {
+        if (typeof href !== "string") return null;
+        const prefix = /^(?:https:\/\/musixplora\.modavis\.org)?(?:\/version\/[A-Za-z0-9-]+)?\/api\/v1\//;
+        if (!prefix.test(href)) return null;
+        const value = href.replace(prefix, "").split(/[?#]/, 1)[0];
+        return value.startsWith(path) && decodePath(value.slice(path.length));
+      }
+      function decodePath(path) {
+        try {
+          return decodeURIComponent(path);
+        } catch {
+          return path;
+        }
+      }
+      function sourceLink(row) {
+        const key = publicPath(row.href, "evidence/");
+        if (key) {
+          const label = row.collection ? collectionName(row.collection) : t("Catalogue source", "Katalogquelle");
+          const position = row.source_row ?? (/^[a-f0-9]+-(\d+)$/.exec(key) || [])[1];
+          return anchor(
+            position === undefined ? row.citation || label + " · " + key : label + " · " + t("Row ", "Zeile ") + position,
+            local("evidence", key),
+          );
+        }
+        const place = publicPath(row.href, "place-snapshot/places/");
+        if (place)
+          return anchor(
+            t("Leipzig place response · ", "Leipziger Ortsabfrage · ") + place,
+            local("id", place) + (siteMode ? "#place-source" : ""),
+          );
+        return el("span", row.id || row.href || "");
+      }
+      function renderValue(value, field) {
+        if (Array.isArray(value)) {
+          const node = el("ul");
+          node.className = "catalogue-values";
+          for (const item of value) {
+            const entry = el("li");
+            entry.append(renderValue(item, field));
+            node.append(entry);
+          }
+          return node;
+        }
+        if (value && typeof value === "object") {
+          if (value.type && typeof value.id === "string" && value.label) return endpoint(value);
+          return renderFields(value);
+        }
+        if (typeof value === "boolean") return el("span", value ? t("Yes", "Ja") : t("No", "Nein"));
+        if (typeof value === "string") {
+          const entity = publicPath(value, "entities/");
+          if (entity && !entity.includes("/")) {
+            const label = field === "event" ? t("Event ", "Ereignis ") + entity : entity;
+            const identifier = anchor(label, local("id", entity));
+            identifier.className = "original-identifier";
+            return identifier;
+          }
+          if (/^https?:\/\//i.test(value)) return external(value, value);
+          if (["catalogue_status", "catalogue_type", "record_status", "precision", "type", "kind", "list"].includes(field) &&
+              Array.isArray(fieldLabels[value])) return el("span", word(value));
+        }
+        const leaf = el("span", value ?? "");
+        leaf.className = "verbatim-value";
+        return leaf;
+      }
+      function renderFields(row, omit = []) {
+        const fields = el("dl");
+        fields.className = "catalogue-fields";
+        for (const [key,value] of Object.entries(row)) {
+          if (value === null || value === "" || (Array.isArray(value) && !value.length) ||
+              omit.includes(key) || key === "evidence") continue;
+          const description = el("dd");
+          description.append(key === "controlled_term" || key === "role_term" ? vocabLink(value)
+            : key === "place_label" ? placeValue(row, value) : renderValue(value, key));
+          fields.append(el("dt",word(key)), description);
+        }
+        return fields;
+      }
+      let blobURL;
+      function show(result, kind, key, index) {
+        const section = byId("result"),
+          { obj, raw } = result;
+        const title =
+          kind === "id"
+            ? obj.profile.label
+            : collectionName(obj.collection) +
+              " · " +
+              t("Row ", "Zeile ") +
+              obj.source_row;
+        const h = el("h2", title);
+        h.id = "label";
+        section.replaceChildren(h);
+        section.hidden = false;
+        const meta = el("p"),
+          type = labels[obj.profile?.type],
+          edition = t("Data edition ", "Datenausgabe ") + index.edition.number;
+        meta.append(
+          type ? t(...type) + " · " : "",
+          el("code", key),
+          " · ",
+          edition +
+            " (" +
+            new Intl.DateTimeFormat(lang, {
+              dateStyle: "long",
+              timeZone: "UTC",
+            }).format(new Date(index.edition.issued + "T00:00:00Z")) +
+            ")",
+        );
+        meta.className = "record-meta";
+        section.append(meta);
+        const links = el("p");
+        links.className = "actions";
+        blobURL = URL.createObjectURL(
+          new Blob([raw], { type: "application/json;charset=utf-8" }),
+        );
+        const rawLink = anchor(t("Open JSON", "JSON öffnen"), blobURL);
+        rawLink.id = "json-open";
+        rawLink.target = "_blank";
+        rawLink.rel = "noopener";
+        const download = anchor(
+          t("Download JSON", "JSON herunterladen"),
+          blobURL,
+        );
+        download.id = "json-download";
+        download.download =
+          "openMusiXplora-" + key.replace(/[^a-zA-Z0-9_-]/g, "_") + ".json";
+        const citation =
+          "https://musixplora.modavis.org/version/" +
+          index.edition.number +
+          "/" +
+          (kind === "id" ? "id" : "evidence") +
+          "/" +
+          encodeURIComponent(key);
+        links.append(
+          rawLink,
+          download,
+          anchor(
+            t("Citable catalogue page", "Zitierbare Katalogseite"),
+            citation,
+          ),
+        );
+        section.append(links);
+        if (kind === "evidence") {
+          section.append(
+            el(
+              "p",
+              t(
+                "The locator identifies a row in the preserved Leipzig export. Row numbering begins at zero.",
+                "Der Nachweis bezeichnet eine Zeile im erhaltenen Leipziger Export. Die Zählung beginnt bei null.",
+              ),
+            ),
+          );
+          const dl = el("dl");
+          for (const [name, v] of [
+            [
+              t("Source file (SHA-256)", "Quelldatei (SHA-256)"),
+              obj.source_file_sha256,
+            ],
+            [
+              t("Source row (SHA-256)", "Quellzeile (SHA-256)"),
+              obj.source_row_sha256,
+            ],
+          ]) {
+            if (!v) continue;
+            const dd = el("dd");
+            dd.append(el("code", v));
+            dl.append(el("dt", name), dd);
+          }
+          section.append(dl);
+          return;
+        }
+        const media = obj.profile.media_availability;
+        if (media?.file_in_release === false || obj.profile.type === "Sound" || scansWithoutFiles.has(key)) {
+          const note = obj.profile.type === "Sound"
+            ? t("The catalogue describes this recording. This edition contains its metadata only.",
+                "Der Katalog beschreibt diese Aufnahme. Die Datenausgabe enthält die zugehörigen Metadaten.")
+            : t("This record describes a piano-roll scan. The image file is missing from the surviving export.",
+                "Der Katalogeintrag beschreibt den Scan einer Notenrolle. Die Bilddatei fehlt im erhaltenen Export.");
+          const entry = el("p",note);
+          entry.className = "record-notice";
+          section.append(entry);
+        }
+        const history = obj.profile.catalogue_history;
+        if (history) {
+          const panel = el("aside");
+          panel.className = "record-notice record-history";
+          const status = history.status === "merged"
+            ? t("Merged catalogue record", "Mit einem anderen Eintrag zusammengeführter Katalogeintrag")
+            : t("Withdrawn catalogue record", "Zurückgezogener Katalogeintrag");
+          panel.append(el("strong",status), el("p",history.reason[lang]));
+          const previous = /^\/version\/([A-Za-z0-9-]+)\/id\/([^/?#]+)$/.exec(history.previous || "");
+          const replacement = /^\/id\/([^/?#]+)$/.exec(history.replacement || "");
+          function historyLink(original, id, label, edition) {
+            if (!siteMode) return external(label, "https://musixplora.modavis.org" + original);
+            const gateway = new URL("../../resolve.html", location.href);
+            gateway.search = new URLSearchParams({lang, id:decodePath(id), ...(edition && {edition})});
+            return anchor(label, gateway.href);
+          }
+          const links = el("p");
+          const addresses = [
+            previous && historyLink(previous[0],previous[2],t("Previous record","Frühere Fassung"),previous[1]),
+            replacement && historyLink(replacement[0],replacement[1],t("Successor record","Nachfolgeeintrag")),
+          ].filter(Boolean);
+          for (const link of addresses) {
+            if (links.childElementCount) links.append(" · ");
+            links.append(link);
+          }
+          if (links.childElementCount) panel.append(links);
+          section.append(panel);
+        }
+        if (obj.profile.record_status === "reference_only")
+          section.append(
+            el(
+              "p",
+              t(
+                "The identifier survives in a reference from another catalogue record.",
+                "Die Kennung ist durch einen Verweis in einem anderen Katalogeintrag überliefert.",
+              ),
+            ),
+          );
+        if (obj.profile.record_status === "snapshot_reference")
+          section.append(
+            el(
+              "p",
+              t(
+                "This identifier is documented in the Leipzig API retrieval of 13 July 2026.",
+                "Diese Kennung ist im Abruf der Leipziger API vom 13. Juli 2026 belegt.",
+              ),
+            ),
+          );
+        const evidence = new Map(
+          (obj.evidence || []).map((row) => [row.href, row]),
+        );
+        function withEvidence(node, row, heading = t("Source references", "Quellennachweise")) {
+          const refs = [...new Set(row.evidence || [])].map(href => evidence.get(href) || {href});
+          if (!refs.length) return node;
+          const wrapper = el("div"),
+            sources = el("details");
+          sources.className = "catalogue-sources";
+          sources.append(
+            el(
+              "summary",
+              heading +
+                " (" +
+                refs.length +
+                ")",
+            ),
+          );
+          const items = el("ul");
+          for (const ref of refs) {
+            const li = el("li");
+            li.append(sourceLink(ref));
+            items.append(li);
+          }
+          sources.append(items);
+          wrapper.append(node, sources);
+          return wrapper;
+        }
+        function relationship(row) {
+          const card = el("div");
+          const path = el("p");
+          path.className = "relationship-path";
+          const arrow = el("span", " → ");
+          arrow.setAttribute("aria-hidden", "true");
+          const to = el("span", t(" to ", " zu "));
+          to.className = "record-visually-hidden";
+          path.append(endpoint(row.subject), arrow, to, endpoint(row.object));
+          card.append(path);
+          const description = el("p");
+          description.className = "relationship-description";
+          if (row.term_status === "unspecified") {
+            description.append(t("Catalogue link · relationship type unspecified", "Katalogverweis · Beziehungsart nicht angegeben"));
+          } else {
+            description.append(row.controlled_term ? vocabLink(row.controlled_term) : word(row.type));
+          }
+          if (row.role_term || row.role) {
+            const bearer = row.role_bearer || (row.direction === "incoming" ? row.subject : row.object);
+            description.append(" · " + t("Role of ", "Rolle von "), endpoint(bearer), " · ",
+              row.role_term ? vocabLink(row.role_term) : row.role);
+          }
+          card.append(description);
+          const source = {...row};
+          if (row.direction === "incoming") source.direction = t("Incoming", "Eingehend");
+          if (row.direction === "outgoing") source.direction = t("Outgoing", "Ausgehend");
+          const omit = ["type", "subject", "object", "controlled_term", "role_term", "role_bearer", "role"];
+          if (row.term_status === "unspecified") omit.push("term_status");
+          const fields = renderFields(source, omit);
+          if (fields.childElementCount) card.append(fields);
+          return withEvidence(card,row);
+        }
+        function statement(row) {
+          const card = el("div");
+          const heading = el("p");
+          heading.className = "item-heading";
+          const type = row.type || row.component || row.category;
+          const isPlace = row.category === "place";
+          const label = row.controlled_term ? vocabLink(row.controlled_term)
+            : el("span", isPlace ? row.source_role || row.role || word("place") : row.label || word(type));
+          heading.append(label);
+          if (type !== "property" && type !== "place" && word(type) && word(type) !== label.textContent) {
+            heading.append(" · ", el("small", word(type)));
+          }
+          card.append(heading);
+          const omit = ["type", "category", "controlled_term", "place"];
+          if (!row.type || row.type === row.component) omit.push("component");
+          if (isPlace && row.label) {
+            const primary = el("div");
+            primary.className = "catalogue-statement-value";
+            primary.append(placeValue(row, row.label));
+            card.append(primary);
+            omit.push("label");
+          }
+          const value = ["value", "source_value", "uri", "code"].find(key => row[key] !== undefined && row[key] !== null);
+          if (value) {
+            const primary = el("div");
+            primary.className = "catalogue-statement-value";
+            primary.append(renderValue(row[value], value));
+            if (row.unit) primary.append(" ", renderValue(row.unit, "unit"));
+            card.append(primary);
+            omit.push(value, "unit");
+            if (value === "value" && row.source_value === row.value) omit.push("source_value");
+          }
+          if (!row.controlled_term || row.label === label.textContent) omit.push("label");
+          const fields = renderFields(row, omit);
+          if (fields.childElementCount) card.append(fields);
+          if (row.place?.evidence?.length) {
+            const heading = t("Place-link evidence", "Nachweis der Ortsverknüpfung");
+            return withEvidence(withEvidence(card, row), row.place, heading);
+          }
+          return withEvidence(card, row);
+        }
+        function identifier(row) {
+          const entry = el("div");
+          const line = el("p");
+          line.className = "item-heading";
+          line.append((row.label || row.scheme || "") + " · ", external(row.value, row.uri));
+          entry.append(line);
+          const omit = ["value", "label", "uri", "source_statuses"];
+          if (row.scheme === row.label) omit.push("scheme");
+          const fields = renderFields(row, omit);
+          if (fields.childElementCount) entry.append(fields);
+          if (row.source_statuses?.length) {
+            list(entry, word("source_statuses"), row.source_statuses, status => withEvidence(renderFields(status), status));
+          }
+          return withEvidence(entry, row);
+        }
+        const collectionViews = [
+          ["relationships", relationship],
+          ["statements", statement],
+          ["identifiers", identifier],
+          ["evidence", sourceLink],
+        ];
+        for (const [name, renderer] of collectionViews) {
+          const rows = obj[name];
+          if (!rows?.length) continue;
+          list(section, word(name), rows, renderer);
+          section.lastElementChild.id = "catalogue-" + name;
+        }
+      }
+      const kind = byId("kind"),
+        input = byId("key"),
+        form = byId("lookup");
+      const shellReady = extension?.then(api => api.shell(lang, params));
+      shellReady?.catch(() => {});
+      function defaults() {
+        const k = kind.value;
+        input.name = k;
+        byId("key-label").textContent =
+          k === "id"
+            ? t("Original musiXplora ID", "Ursprüngliche musiXplora-Kennung")
+            : t("Source reference ID", "Nachweiskennung");
+        const quoted = "'" + input.value.replaceAll("'", "'\"'\"'") + "'";
+        if (siteMode) {
+          byId("command").textContent = "python3 static_editions_reader.py --index-sha256 " + PIN +
+            (k === "evidence" ? " --evidence" : "") + " -- . " + quoted;
+          return;
+        }
+        byId("command").textContent =
+          "python3 portable_records.py --index-sha256 " +
+          PIN +
+          (k === "evidence" ? " --kind evidence" : "") +
+          " --raw -- index.json " +
+          quoted;
+      }
+      function setup() {
+        document.documentElement.lang = lang;
+        document.title =
+          "openMusiXplora · " + t("Archive lookup", "Archivabfrage");
+        byId("heading").textContent = t("Archive lookup", "Archivabfrage");
+        byId("intro").textContent = t(
+          "Look up an original musiXplora identifier or a source reference in the archived data edition. Capitalisation and spaces are part of the identifier.",
+          "Suchen Sie einen Katalogeintrag anhand seiner ursprünglichen musiXplora-Kennung oder rufen Sie einen Quellennachweis auf. Groß- und Kleinschreibung sowie Leerzeichen gehören zur Kennung.",
+        );
+        byId("kind-label").textContent = t("Look up", "Abfrage");
+        kind.options[0].textContent = t("Catalogue record", "Katalogeintrag");
+        kind.options[1].textContent = t("Source reference", "Quellennachweis");
+        byId("open").textContent = t("Open", "Aufrufen");
+        byId("off-title").textContent = t(
+          "Offline access and verification",
+          "Offline-Abfrage und Prüfsummen",
+        );
+        byId("off-text").textContent = t(
+          "Download the ZIP, index and Python reader into one folder for offline use. The online viewer checks the index against the SHA-256 stored in this edition’s HTML file, then checks the selected archive block. Obtain the viewer or its checksum from the trusted edition publication.",
+          "Für die Offline-Abfrage speichern Sie ZIP-Datei, Verzeichnis und Python-Leseprogramm im selben Ordner. Die Online-Abfrage prüft zunächst das Verzeichnis anhand der in dieser HTML-Datei hinterlegten SHA-256-Prüfsumme, anschließend den gelesenen Archivabschnitt. Beziehen Sie die HTML-Datei oder ihre Prüfsumme aus der vertrauenswürdigen Veröffentlichung der Datenausgabe.",
+        );
+        const ex = byId("example");
+        ex.append(
+          t("Example · ", "Beispiel · "),
+          anchor("Johann Heinrich Silbermann (s4164)", local("id", "s4164")),
+        );
+        kind.value = params.has("evidence") ? "evidence" : "id";
+        input.value = params.get(kind.value) ?? "";
+        for (const a of document.querySelectorAll("[data-lang]")) {
+          const url = new URL(location.href);
+          url.searchParams.set("lang", a.dataset.lang);
+          a.href = url.href;
+          if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
+        }
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          location.href = local(kind.value, input.value);
+        });
+        kind.addEventListener("change", defaults);
+        input.addEventListener("input", defaults);
+        defaults();
+      }
+      async function openRecord() {
+        const key = input.value;
+        if (!key) return;
+        const msg = byId("status");
+        msg.textContent = t("Reading the archive…", "Archiv wird gelesen …");
+        try {
+          const [index, result] = await Promise.all([reader.index(), reader.read(kind.value, key)]);
+          if (blobURL) URL.revokeObjectURL(blobURL);
+          show(result, kind.value, key, index);
+          if (extension) {
+            const api = await extension;
+            await shellReady;
+            await api.enhance({obj: result.obj, kind: kind.value, key, lang, index, list, sourceLink, local, t, word, renderFields, placeValue,
+              loadRecord: async id => (await reader.read("id", id)).obj});
+          }
+          const kb = new Intl.NumberFormat(lang, {
+            maximumFractionDigits: 1,
+          }).format(result.range / 1024);
+          msg.textContent =
+            t("Archive block verified", "Archivabschnitt geprüft") +
+            " · " +
+            kb +
+            " KiB";
+          if (result.rangeUnseen)
+            msg.textContent += t(
+              ". The browser could not read the server’s range header. The byte lengths and the archive block’s SHA-256 checksum match the edition index.",
+              ". Der Browser konnte die Bereichsangabe des Dateiservers nicht lesen. Die Byteanzahl der komprimierten und der entpackten Daten sowie die SHA-256-Prüfsumme des Archivabschnitts stimmen mit dem Verzeichnis überein.",
+            );
+        } catch (error) {
+          msg.className = "error";
+          msg.textContent = error.message;
+          byId("offline").open = true;
+        }
+      }
+      setup();
+      openRecord();
+    </script>
+  </body>
+</html>

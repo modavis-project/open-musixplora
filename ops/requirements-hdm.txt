@@ -1,0 +1,2 @@
+# Optional offline deposit preparation and SHACL verification, independent of the web server.
+heritage-deposit-manifest[rdf] @ git+https://github.com/modavis-project/heritage-deposit-manifest.git@f9b44e25d56f2696b9cb12c75205e7aaf05e3d5f

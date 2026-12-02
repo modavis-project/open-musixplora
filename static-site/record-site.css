@@ -1,0 +1,51 @@
+@import url("./catalogue.css");
+body > .masthead {border-bottom:1px solid var(--line)}
+.record-main {padding-block:2rem 3rem}
+#result {border:0; margin:0; max-width:65rem}
+#result h1 {margin:.3rem 0 .5rem; color:var(--ink); max-width:35ch; font-weight:500; font-size:clamp(2.25rem,4vw,3.5rem)}
+#result h2 {margin:1.5rem 0 .65rem; font-size:clamp(1.35rem,2vw,1.75rem)}
+.record-crumb,.record-meta,.read-status {color:var(--muted); font-size:.91rem}
+.record-crumb {margin-bottom:.75rem}
+.record-meta {margin-bottom:1rem}
+.record-summary {grid-template-columns:minmax(8rem,13rem) minmax(0,1fr); gap:.3rem 1rem; max-width:60rem; margin:.5rem 0 1.1rem; padding:.85rem 1rem; border-left:3px solid #a0b9aa; background:var(--wash)}
+.record-summary dt {color:#435955; font-size:.94rem}.record-summary dd {margin:0}
+#result > .record-actions {margin:.75rem 0 1.2rem}
+.record-actions a:first-child {font-weight:650}
+#result details {margin:0; padding:.66rem .15rem; border-top:1px solid var(--line)}
+#result details[open] > ul, #result details[open] > p, #result details[open] > .actions {margin:.6rem 0}
+#result .record-formats {margin:.75rem 0 .9rem}
+#result .record-formats summary {color:var(--teal)}
+#result details[open] details {border:0; padding:.25rem .5rem}
+#result .citation-box {background:var(--wash); border:0; padding:.8rem 1rem; margin-bottom:1.25rem}
+#result .citation-box summary {font-weight:650}
+#result ul {padding-left:1.4rem}
+#result li {margin:.25rem 0}
+#result > .catalogue-list > ul,
+#place-source > .catalogue-list > ul,
+#place-roles > .catalogue-list > ul {list-style:none; padding:0}
+#result > .catalogue-list > ul > li,
+#place-roles > .catalogue-list > ul > li {padding:.55rem .65rem; border-top:1px solid var(--line)}
+#result .catalogue-fields dt {color:var(--muted); font-weight:500}
+#result .catalogue-fields dd,
+#result .catalogue-fields a {min-width:0; overflow-wrap:anywhere}
+#result .relationship-description,
+#result .catalogue-sources > summary {color:var(--muted); font-size:.93rem}
+#result .record-notice {background:var(--wash); padding:.65rem .85rem; margin-block:1rem}
+#result .place-source {scroll-margin-block-start:1rem}
+#result .record-evidence-help {margin:.8rem 0}
+#result > p:not([class]) {margin:.55rem 0}
+.record-lookup {border-top:1px solid var(--line); margin:2rem 0 0; padding:.85rem 0; max-width:65rem}
+.record-lookup p {margin:.65rem 0}
+#status {margin:1.35rem 0 .65rem}
+#offline {max-width:70rem}
+.record-footer {padding-block:1rem}
+.record-footer details > p {margin:.6rem 0}
+.record-footer code,.record-footer pre {overflow-wrap:anywhere}
+@media(max-width:650px) {
+  .record-main {padding-top:1.3rem}
+  .record-summary {grid-template-columns:1fr;gap:0}
+  .record-summary dd {margin-bottom:.45rem}
+  #lookup {display:grid; grid-template-columns:minmax(0,1fr)}
+  #lookup .grow {min-width:0}
+}
+.editorial-reading { border-left: 3px solid var(--teal); padding: .2rem 1rem .8rem; margin-block: 1.4rem; background: var(--wash); }

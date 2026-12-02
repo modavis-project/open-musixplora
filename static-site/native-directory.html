@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON-Archiv · openMusiXplora Portable</title>
+  <link rel="stylesheet" href="../catalogue.css">
+  <style>
+    .archive-intro {max-width:72ch;margin-top:1rem}
+    .archive-intro p + p {margin-top:.65rem}
+    .archive-links {display:flex;gap:.6rem 1.1rem;flex-wrap:wrap;align-items:baseline;margin-left:auto}
+    .archive-links a {font-size:.94rem}
+    .archives {padding:0;list-style:none;max-width:65rem;border-top:1px solid var(--line)}
+    .archives li {padding:.8rem .12rem;border-bottom:1px solid var(--line)}
+    .zip-row {display:grid;align-items:baseline;grid-template-columns:1.1fr 1.4fr 1fr auto;gap:.3rem 1.1rem}
+    .zip-name {font-weight:650}
+    .zip-ids {white-space:pre-wrap;overflow-wrap:anywhere}
+    .zip-count,.zip-size {font-variant-numeric:tabular-nums}
+    .archives details {margin-top:.25rem;font-size:.88rem}
+    .archives summary {width:max-content}
+    .checksum {display:block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;overflow-x:auto;max-width:100%;width:max-content;margin:.3rem 0;padding:.22rem .45rem;background:var(--wash)}
+    @media (max-width:680px) {
+      .archive-links {width:100%;margin:0}
+      .zip-row {grid-template-columns:minmax(0,1fr) auto;gap:.12rem .6rem}
+      .zip-name,.zip-ids {grid-column:1/-1}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt / <span lang="en">Skip to content</span></a>
+  {{PREVIEW}}
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="brand" href="../index.html?lang=de"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>openMusiXplora Portable</a>
+      <nav class="archive-links" aria-label="Datenausgabe / Data edition">
+        <a href="../index.html?lang=de&amp;view=edition#downloads">Datenausgabe {{NUMBER}}</a>
+        <a lang="en" href="../index.html?lang=en&amp;view=edition#downloads">Data edition {{NUMBER}}</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main" tabindex="-1">
+    <header class="page-head">
+      <h1>JSON-Archiv / <span lang="en">JSON archive</span></h1>
+      <div class="archive-intro">
+        <p>Die ZIP-Dateien enthalten zu jedem Katalogeintrag eine JSON-Datei. Die erste und die letzte Originalkennung geben den Inhalt jedes Pakets an. Das <a href="native-manifest.json">Dateiverzeichnis (JSON)</a> enthält die genauen Dateigrößen und Prüfsummen. Der <a download href="../record-locations.jsonl.gz">Einzelindex (JSON Lines, gzip)</a> nennt für jede Originalkennung die Eintragsart, den Pfad im ZIP-Archiv und die SHA-256-Prüfsumme der JSON-Datei.</p>
+        <p lang="en">The ZIP files contain one JSON file per catalogue record. The first and last original identifiers show the range covered by each archive. The <a href="native-manifest.json">file inventory (JSON)</a> gives exact file sizes and checksums. The <a download href="../record-locations.jsonl.gz">record locator (gzipped JSON Lines)</a> lists the catalogue family, ZIP member path and SHA-256 of each JSON file.</p>
+      </div>
+    </header>
+    <ul class="archives" aria-label="ZIP-Dateien / ZIP files">{{ROWS}}</ul>
+  </main>
+  <footer class="foot"><nav class="frame foot-inner" aria-label="Informationen zum Angebot / Site information">
+    <a href="../imprint-de.html">Impressum</a><a href="../privacy-de.html">Datenschutz</a>
+    <a href="../imprint-en.html" lang="en">Legal notice</a><a href="../privacy-en.html" lang="en">Privacy notice</a>
+  </nav></footer>
+</body>
+</html>

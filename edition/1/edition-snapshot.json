@@ -1,0 +1,148 @@
+{
+  "annotations": [
+    {
+      "bytes": 1318,
+      "id": "https://musixplora.modavis.org/version/1/api/v1/annotations/2026-11-22-hupfeld-9020",
+      "issued": "2026-11-22",
+      "path": "annotation-versions/8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd.json",
+      "sha256": "8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd",
+      "sourceEditionIssued": "2026-11-20"
+    }
+  ],
+  "componentBundle": {
+    "bytes": 285055,
+    "path": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip",
+    "sha256": "ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a"
+  },
+  "components": {
+    "annotation-versions/8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd.json": {
+      "bytes": 1318,
+      "path": "annotation-versions/8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd.json",
+      "sha256": "8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd"
+    },
+    "contexts/catalogue.jsonld": {
+      "bytes": 669,
+      "path": "contexts/catalogue.jsonld",
+      "sha256": "4ef8fdeb75c644f45626c0839ba9482c8cf89046d1f92288e35c5d0b57778c8d"
+    },
+    "contexts/modon-omaro.jsonld": {
+      "bytes": 706,
+      "path": "contexts/modon-omaro.jsonld",
+      "sha256": "fdcb8472bf582a4793d3e2114fa0d4a41fe0e980f9db34e966a957143e4a01b6"
+    },
+    "data/cidoc-crm/4013925.ttl": {
+      "bytes": 1342690,
+      "path": "data/cidoc-crm/4013925.ttl",
+      "sha256": "abb7d5253a5e9f8256c26f8c9d187be66773bed70ec4a56237470446f3ce8742"
+    },
+    "data/modon/4013925.jsonld": {
+      "bytes": 1500438,
+      "path": "data/modon/4013925.jsonld",
+      "sha256": "b1649d169bca5adbea87d0bf99c38a4645fd4f329228dfbf7f286b8694d66a73"
+    },
+    "edition-description.json": {
+      "bytes": 10970,
+      "path": "edition-description.json",
+      "sha256": "9c0cc0459ff4ef4e4286bdb0ce41ee704cd080addaec6dd69f89b66ffe671015"
+    },
+    "editorial-annotations.json": {
+      "bytes": 1467,
+      "path": "editorial-annotations.json",
+      "sha256": "1ba4c7ed20da97d031a75e9655b812212fa857982498eb399b1c9ec674f19b7b"
+    },
+    "external-concordance.csv.gz": {
+      "bytes": 242710,
+      "path": "external-concordance.csv.gz",
+      "sha256": "36f70616557c86840bc3128ba783e96df4b294eaf3abf758ed788b190ba70bdb"
+    },
+    "graph-export.pyz": {
+      "bytes": 15886,
+      "path": "graph-export.pyz",
+      "sha256": "b989c0e0b4bac8f18bb312c05882a6371371caa690a8733aad6c2ab4e6a3ba96"
+    },
+    "graph-profiles.json": {
+      "bytes": 1677,
+      "path": "graph-profiles.json",
+      "sha256": "2142bde6a49618346ed9c404f35352dd099cb5c78941a2e7e651be0c3463ba6e"
+    },
+    "index.json": {
+      "bytes": 687952,
+      "path": "index.json",
+      "sha256": "5d7a352d0e4f387febc55802e4ab87fab92fbda9fe62a7fbe99d3fb9eba5d4cd"
+    },
+    "native/native-manifest.json": {
+      "bytes": 11787,
+      "path": "native/native-manifest.json",
+      "sha256": "30a8b8d7e75e64fa473ada9f3c6d5e91cf230a2ae8711a3d2959f1b0f755298e"
+    },
+    "ontology-export.pyz": {
+      "bytes": 12463,
+      "path": "ontology-export.pyz",
+      "sha256": "3fc5c4d28abfe3549620d3e5bda14ec8c80005841f9459458f2b520d502cf203"
+    },
+    "ontology-profile.json": {
+      "bytes": 4924,
+      "path": "ontology-profile.json",
+      "sha256": "aefa1810fa4fb474be28119c5d8bd8f64eb2e0275ed5d4975b341a8623a023c8"
+    },
+    "place-snapshot.zip": {
+      "bytes": 3543142,
+      "path": "place-snapshot.zip",
+      "sha256": "91f6422bc0096137fafe3d17b43db57a4f2c5317e05c0bac1f90a1933f8f17ef"
+    },
+    "record-location.schema.json": {
+      "bytes": 1106,
+      "path": "record-location.schema.json",
+      "sha256": "c0500a399dff2b35358280bea8a8cff3e5c570a9cb1ae19f0025d8e2ae962881"
+    },
+    "record-locations.jsonl.gz": {
+      "bytes": 11628561,
+      "path": "record-locations.jsonl.gz",
+      "sha256": "220b97bdd1093b0e8af55387e80e6822f8747337fb5ef9fda59849c18f46f1ba"
+    },
+    "relationships.nt.gz": {
+      "bytes": 91878591,
+      "path": "relationships.nt.gz",
+      "sha256": "f5c65f26180e958e405cffa18008c7e44b748c9706baf37924e772cc571ddeb4"
+    },
+    "vocabulary.json": {
+      "bytes": 310911,
+      "path": "vocabulary.json",
+      "sha256": "ed245868f3b9f3479bfbd290fecf2ca9208c58077ce2403ebd424ed46f8462eb"
+    }
+  },
+  "edition": {
+    "catalogue": "mxp-ccf2f87a37d1fe24",
+    "external_concordance": "xc-1343dde433e9e8f715a9",
+    "id": "ed-3d4263b7e07af35d2133",
+    "issued": "2026-11-20",
+    "number": 1,
+    "place_snapshot": "ps-885349133a6d72f3bcab",
+    "source_fingerprints": {
+      "catalogue_manifest_sha256": "88cc499e9d98c9cc27d24c3b59c5130b641886c3b388f50f80ba7e6c71a5526c",
+      "place_manifest_sha256": "ccbe90ff0b92a8b780ff28aa543ba813766ff7f25732d7faee67d46ad036b3f9",
+      "vocabulary_sha256": "602dacf5ece5cc0b687578646bb5583320b82e3aaf990cb8db20e90288586679"
+    }
+  },
+  "format": "openMusiXplora-edition-snapshot/1",
+  "latestAnnotationIssued": "2026-11-22",
+  "recordLocations": {
+    "archiveDirectory": "native/",
+    "compression": "gzip",
+    "format": "application/x-ndjson",
+    "path": "record-locations.jsonl.gz",
+    "rows": 221004,
+    "schema": "record-location.schema.json",
+    "sha256": "220b97bdd1093b0e8af55387e80e6822f8747337fb5ef9fda59849c18f46f1ba",
+    "types": {
+      "Entity": 971,
+      "Event": 35387,
+      "Object": 14673,
+      "Organization": 3108,
+      "Person": 43188,
+      "Place": 77087,
+      "Resource": 41102,
+      "Sound": 5488
+    }
+  }
+}

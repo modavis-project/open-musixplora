@@ -1,0 +1,2870 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "openMusiXplora · Datenausgabe 1 / Data Edition 1",
+      "description": "The Leipzig musiXplora data, native JSON, Linked Data distributions, Navigator reconciliation and the Portable reader. The source edition was issued on 20 November 2026.",
+      "datePublished": "2026-12-01",
+      "license": {
+        "@id": "#rights-components"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "EDITION-1-FILES.json"
+        },
+        {
+          "@id": "EDITION-1-NAVIGATOR.md"
+        },
+        {
+          "@id": "README.txt"
+        },
+        {
+          "@id": "SHA256SUMS"
+        },
+        {
+          "@id": "START-HERE.md"
+        },
+        {
+          "@id": "catalogue-csv.zip"
+        },
+        {
+          "@id": "catalogue.jsonl.gz"
+        },
+        {
+          "@id": "catalogue.sqlite.gz"
+        },
+        {
+          "@id": "dataset.json"
+        },
+        {
+          "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+        },
+        {
+          "@id": "edition-snapshot.json"
+        },
+        {
+          "@id": "edition.json"
+        },
+        {
+          "@id": "evidence.jsonl.gz"
+        },
+        {
+          "@id": "external-concordance.csv.gz"
+        },
+        {
+          "@id": "external-concordance.json"
+        },
+        {
+          "@id": "hdm-collection-index.jsonl.gz"
+        },
+        {
+          "@id": "index.json"
+        },
+        {
+          "@id": "manifest.json"
+        },
+        {
+          "@id": "native-manifest.json"
+        },
+        {
+          "@id": "navigator-supplement-nl-5d29b6614a613e13fed8.json"
+        },
+        {
+          "@id": "nl-5d29b6614a613e13fed8.csv.gz"
+        },
+        {
+          "@id": "nl-5d29b6614a613e13fed8.json.gz"
+        },
+        {
+          "@id": "nl-5d29b6614a613e13fed8.jsonld.gz"
+        },
+        {
+          "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip"
+        },
+        {
+          "@id": "place-snapshot-manifest.json"
+        },
+        {
+          "@id": "place-snapshot.json"
+        },
+        {
+          "@id": "place-snapshot.zip"
+        },
+        {
+          "@id": "portable-SHA256SUMS"
+        },
+        {
+          "@id": "portable_records.py"
+        },
+        {
+          "@id": "record-location.schema.json"
+        },
+        {
+          "@id": "record-locations.jsonl.gz"
+        },
+        {
+          "@id": "record.html"
+        },
+        {
+          "@id": "records-0001.zip"
+        },
+        {
+          "@id": "records-0002.zip"
+        },
+        {
+          "@id": "records-0003.zip"
+        },
+        {
+          "@id": "records-0004.zip"
+        },
+        {
+          "@id": "records-0005.zip"
+        },
+        {
+          "@id": "records-0006.zip"
+        },
+        {
+          "@id": "records-0007.zip"
+        },
+        {
+          "@id": "records-0008.zip"
+        },
+        {
+          "@id": "records-0009.zip"
+        },
+        {
+          "@id": "records-0010.zip"
+        },
+        {
+          "@id": "records-0011.zip"
+        },
+        {
+          "@id": "records-0012.zip"
+        },
+        {
+          "@id": "records-0013.zip"
+        },
+        {
+          "@id": "records-0014.zip"
+        },
+        {
+          "@id": "records-0015.zip"
+        },
+        {
+          "@id": "records-0016.zip"
+        },
+        {
+          "@id": "records-0017.zip"
+        },
+        {
+          "@id": "records-0018.zip"
+        },
+        {
+          "@id": "records-0019.zip"
+        },
+        {
+          "@id": "records-0020.zip"
+        },
+        {
+          "@id": "records-0021.zip"
+        },
+        {
+          "@id": "records-0022.zip"
+        },
+        {
+          "@id": "records-0023.zip"
+        },
+        {
+          "@id": "records-0024.zip"
+        },
+        {
+          "@id": "records-0025.zip"
+        },
+        {
+          "@id": "records-0026.zip"
+        },
+        {
+          "@id": "records-0027.zip"
+        },
+        {
+          "@id": "records-0028.zip"
+        },
+        {
+          "@id": "records-0029.zip"
+        },
+        {
+          "@id": "records-0030.zip"
+        },
+        {
+          "@id": "records-0031.zip"
+        },
+        {
+          "@id": "records.zip"
+        },
+        {
+          "@id": "relationships.nt.gz"
+        },
+        {
+          "@id": "static-mirror-kit.zip"
+        },
+        {
+          "@id": "static-mxp-ccf2f87a37d1fe24.tar.gz"
+        },
+        {
+          "@id": "vocabulary-data.json"
+        },
+        {
+          "@id": "vocabulary.json"
+        }
+      ],
+      "identifier": "https://doi.org/10.5281/zenodo.24567547",
+      "version": "1",
+      "mainEntity": {
+        "@id": "#native-json"
+      },
+      "creator": {
+        "@id": "https://orcid.org/0000-0002-7904-3892"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 1.0.0"
+    },
+    {
+      "@id": "EDITION-1-FILES.json",
+      "@type": "File",
+      "name": "EDITION-1-FILES.json",
+      "encodingFormat": "application/json",
+      "contentSize": "16046",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "58654579bec7fb4010da0904a6c05b49"
+        }
+      ],
+      "sha256": "1c5299f74f996a09b69b4016d9f0fac472dea0a7d93b1ccd568aa1832159d803",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "EDITION-1-NAVIGATOR.md",
+      "@type": "File",
+      "name": "EDITION-1-NAVIGATOR.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "6208",
+      "hdm:roles": [
+        "documentation"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "338b362f31bd3dd7683af1dc329c1034"
+        }
+      ],
+      "sha256": "08c15c61eaea1e9f582d41e1d133a9e3a790da20d971127a2cd75666bcd19c20",
+      "hdm:rightsStatement": {
+        "@id": "#rights-navigator"
+      }
+    },
+    {
+      "@id": "README.txt",
+      "@type": "File",
+      "name": "README.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": "3337",
+      "hdm:roles": [
+        "documentation"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "e76f663ee31d14ccdd140c0ea8d13954"
+        }
+      ],
+      "sha256": "75fcdcfc634efb8d29e3f3b3504d46d91106f425198c9a8ea9a29425fbe86a75",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "SHA256SUMS",
+      "@type": "File",
+      "name": "SHA256SUMS",
+      "encodingFormat": "text/plain",
+      "contentSize": "1118",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "9cecc6f75cd95109458103b7444ebb90"
+        }
+      ],
+      "sha256": "66e7349f71ee16ce751a48cc49c89272bf80db468868a25b47d269c166f372c6",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "START-HERE.md",
+      "@type": "File",
+      "name": "START-HERE.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "4385",
+      "hdm:roles": [
+        "documentation"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "6b7a0284b689f62055b1b283348056d9"
+        }
+      ],
+      "sha256": "4ee720777290a8ed7f007d442bfcc7e5f3fef42b759b5de269ccb496eb464cb3",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "catalogue-csv.zip",
+      "@type": "File",
+      "name": "catalogue-csv.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "270650549",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "8b2c1ec09de76721e91d78bac3e9eb9e"
+        }
+      ],
+      "sha256": "1f4cd6770c53d743103042a3ee1b7ff2b858a7f2933c9287752ec82ea0fcd7fb",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "catalogue.jsonl.gz",
+      "@type": "File",
+      "name": "catalogue.jsonl.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "193203953",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "ec7e8ebf174f3ec4fa4df59b57473a23"
+        }
+      ],
+      "sha256": "07b7c33c996c10bc32e4c42086cd6fab2912acb5cc4c6a8b7a78214ae25ee927",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "catalogue.sqlite.gz",
+      "@type": "File",
+      "name": "catalogue.sqlite.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "1058750694",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "74441180dec203ff6a345dd396dd08b8"
+        }
+      ],
+      "sha256": "ed8d60d51092385cf6561614ff0c9f4b309a66dd36ffe213d22bf28441b7d693",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "dataset.json",
+      "@type": "File",
+      "name": "dataset.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1342",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "9c4e7af33cac4fbe9416c6b2f3470e67"
+        }
+      ],
+      "sha256": "853366723eaa2f576f7b6a5393e7ba71635de9972f1073e053f04501e850b0c6",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip",
+      "@type": "File",
+      "name": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "285055",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "a8c60f54e880a26ee9fcd80e6cdd175b"
+        }
+      ],
+      "sha256": "ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      },
+      "hdm:inventory": "complete",
+      "hasPart": [
+        {
+          "@id": "#member-5dbae4dd5ba59167cf67d58aae3676e6a364f8d8a68da5f997a1f1c6c583adb5"
+        },
+        {
+          "@id": "#member-59493bcfcfbf304e7fc6bd44696e769e90d4f29d5e9918aa0780aeee78d27dd4"
+        },
+        {
+          "@id": "#member-f23ca3d9c7003ecfec46b6b59eb9e9951bb96fb927f511bd71b9f9ce67c2af63"
+        },
+        {
+          "@id": "#member-8f5cda9b8b1340428b15f3c6dd741add4eb27601d5a61516974244cc3f1dfa77"
+        },
+        {
+          "@id": "#member-c0e718a931016dc87a76c16cdacb44c5ee593dffb7e1eb78a1a2d9cacfcfde01"
+        },
+        {
+          "@id": "#member-a217277a71b71e13cd3823be322b6e611819b217db9caf892fbe02c8f588661d"
+        },
+        {
+          "@id": "#member-32d1d0c18d390c8b3c0687e9ff0337509493ecff5fdde2489ca9a3c8579a8cc5"
+        },
+        {
+          "@id": "#member-7769ec9c5673075331d79d853f93b24195fee73f06d657efca207ba4dcce3cf5"
+        },
+        {
+          "@id": "#member-6dde5b85a8100a77baf15eee5b5b59cda408cc3f38271079464d9adfacbd5744"
+        },
+        {
+          "@id": "#member-c07ceaec13f6c66abfe7a668358faddf928ac5159c10536dbfb9d86af6ec6c0c"
+        },
+        {
+          "@id": "#member-854577e92a1d6f9643246bc3bdb689b0b13bce572070af1fd73d7a4b55378158"
+        },
+        {
+          "@id": "#member-b72fa9d277bf1133b7c67ea2a4f70b00b8226851cf8f067db490820765820370"
+        }
+      ]
+    },
+    {
+      "@id": "#member-5dbae4dd5ba59167cf67d58aae3676e6a364f8d8a68da5f997a1f1c6c583adb5",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1318",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "sha256": "8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "annotation-versions/8d7a03f2cd878e5455190139f5ed1e348ace179a6ed3c26d80f002d1034e54fd.json",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-59493bcfcfbf304e7fc6bd44696e769e90d4f29d5e9918aa0780aeee78d27dd4",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "catalogue.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "669",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "4ef8fdeb75c644f45626c0839ba9482c8cf89046d1f92288e35c5d0b57778c8d",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "contexts/catalogue.jsonld",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-f23ca3d9c7003ecfec46b6b59eb9e9951bb96fb927f511bd71b9f9ce67c2af63",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "modon-omaro.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "706",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "fdcb8472bf582a4793d3e2114fa0d4a41fe0e980f9db34e966a957143e4a01b6",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "contexts/modon-omaro.jsonld",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-8f5cda9b8b1340428b15f3c6dd741add4eb27601d5a61516974244cc3f1dfa77",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "4013925.ttl",
+      "encodingFormat": "text/turtle",
+      "contentSize": "1342690",
+      "hdm:roles": [
+        "derivative",
+        "delivery"
+      ],
+      "sha256": "abb7d5253a5e9f8256c26f8c9d187be66773bed70ec4a56237470446f3ce8742",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "data/cidoc-crm/4013925.ttl",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-c0e718a931016dc87a76c16cdacb44c5ee593dffb7e1eb78a1a2d9cacfcfde01",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "4013925.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "1500438",
+      "hdm:roles": [
+        "derivative",
+        "delivery"
+      ],
+      "sha256": "b1649d169bca5adbea87d0bf99c38a4645fd4f329228dfbf7f286b8694d66a73",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "data/modon/4013925.jsonld",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-a217277a71b71e13cd3823be322b6e611819b217db9caf892fbe02c8f588661d",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "edition-description.json",
+      "encodingFormat": "application/json",
+      "contentSize": "10970",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "sha256": "9c0cc0459ff4ef4e4286bdb0ce41ee704cd080addaec6dd69f89b66ffe671015",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      },
+      "hdm:memberPath": "edition-description.json",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-32d1d0c18d390c8b3c0687e9ff0337509493ecff5fdde2489ca9a3c8579a8cc5",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "editorial-annotations.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1467",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "sha256": "1ba4c7ed20da97d031a75e9655b812212fa857982498eb399b1c9ec674f19b7b",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "editorial-annotations.json",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-7769ec9c5673075331d79d853f93b24195fee73f06d657efca207ba4dcce3cf5",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "graph-export.pyz",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": "15886",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "sha256": "b989c0e0b4bac8f18bb312c05882a6371371caa690a8733aad6c2ab4e6a3ba96",
+      "hdm:rightsStatement": {
+        "@id": "#rights-software"
+      },
+      "hdm:memberPath": "graph-export.pyz",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-6dde5b85a8100a77baf15eee5b5b59cda408cc3f38271079464d9adfacbd5744",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "graph-profiles.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1677",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "2142bde6a49618346ed9c404f35352dd099cb5c78941a2e7e651be0c3463ba6e",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      },
+      "hdm:memberPath": "graph-profiles.json",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-c07ceaec13f6c66abfe7a668358faddf928ac5159c10536dbfb9d86af6ec6c0c",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "ontology-export.pyz",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": "12463",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "sha256": "3fc5c4d28abfe3549620d3e5bda14ec8c80005841f9459458f2b520d502cf203",
+      "hdm:rightsStatement": {
+        "@id": "#rights-software"
+      },
+      "hdm:memberPath": "ontology-export.pyz",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-854577e92a1d6f9643246bc3bdb689b0b13bce572070af1fd73d7a4b55378158",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "ontology-profile.json",
+      "encodingFormat": "application/json",
+      "contentSize": "4924",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "aefa1810fa4fb474be28119c5d8bd8f64eb2e0275ed5d4975b341a8623a023c8",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      },
+      "hdm:memberPath": "ontology-profile.json",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "#member-b72fa9d277bf1133b7c67ea2a4f70b00b8226851cf8f067db490820765820370",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "record-location.schema.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1106",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "c0500a399dff2b35358280bea8a8cff3e5c570a9cb1ae19f0025d8e2ae962881",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:memberPath": "record-location.schema.json",
+      "isPartOf": {
+        "@id": "edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip"
+      }
+    },
+    {
+      "@id": "edition-snapshot.json",
+      "@type": "File",
+      "name": "edition-snapshot.json",
+      "encodingFormat": "application/json",
+      "contentSize": "5503",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "68825b38bb5fcceb58ec64f13a5204fb"
+        }
+      ],
+      "sha256": "e977707c098e43565f0c8881c988319458ab0488550ab79a466d8a6ada75b4ef",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "edition.json",
+      "@type": "File",
+      "name": "edition.json",
+      "encodingFormat": "application/json",
+      "contentSize": "79",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "69f8affdc3d7eaf596e85bc002ab49ae"
+        }
+      ],
+      "sha256": "21ff987fdcb5197859527cb1991fff7201e0e31ad24d1a225ef82de337e53a58",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "evidence.jsonl.gz",
+      "@type": "File",
+      "name": "evidence.jsonl.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "121291311",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "9a657c93c7ce520ccf76ff08ad7fc496"
+        }
+      ],
+      "sha256": "5e871d6a8c79367f887b56a320006c94cfefda53f2ae3c17a1697a9735913c4a",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "external-concordance.csv.gz",
+      "@type": "File",
+      "name": "external-concordance.csv.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "242710",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "ac259a6faaac06ad0dbc9e1175983874"
+        }
+      ],
+      "sha256": "36f70616557c86840bc3128ba783e96df4b294eaf3abf758ed788b190ba70bdb",
+      "hdm:rightsStatement": {
+        "@id": "#rights-concordance"
+      }
+    },
+    {
+      "@id": "external-concordance.json",
+      "@type": "File",
+      "name": "external-concordance.json",
+      "encodingFormat": "application/json",
+      "contentSize": "2603932",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "41fb72a0d23ff52ebf31980417cfea27"
+        }
+      ],
+      "sha256": "b376053a1bb99bed67a23d5076b1863894ed88f2686d557a3a5ed6d7f7b20b92",
+      "hdm:rightsStatement": {
+        "@id": "#rights-concordance"
+      }
+    },
+    {
+      "@id": "hdm-collection-index.jsonl.gz",
+      "@type": "File",
+      "name": "hdm-collection-index.jsonl.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "11441735",
+      "hdm:roles": [
+        "metadata",
+        "collection-index"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "fc27638b5b64ad71715c89b4708daf4e"
+        }
+      ],
+      "sha256": "349dbe70f754e56aa3dd1424ea77cea6a3ccc7ea686bb8c398d78876c528310e",
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/"
+      },
+      "about": [
+        {
+          "@id": "records-0001.zip"
+        },
+        {
+          "@id": "records-0002.zip"
+        },
+        {
+          "@id": "records-0003.zip"
+        },
+        {
+          "@id": "records-0004.zip"
+        },
+        {
+          "@id": "records-0005.zip"
+        },
+        {
+          "@id": "records-0006.zip"
+        },
+        {
+          "@id": "records-0007.zip"
+        },
+        {
+          "@id": "records-0008.zip"
+        },
+        {
+          "@id": "records-0009.zip"
+        },
+        {
+          "@id": "records-0010.zip"
+        },
+        {
+          "@id": "records-0011.zip"
+        },
+        {
+          "@id": "records-0012.zip"
+        },
+        {
+          "@id": "records-0013.zip"
+        },
+        {
+          "@id": "records-0014.zip"
+        },
+        {
+          "@id": "records-0015.zip"
+        },
+        {
+          "@id": "records-0016.zip"
+        },
+        {
+          "@id": "records-0017.zip"
+        },
+        {
+          "@id": "records-0018.zip"
+        },
+        {
+          "@id": "records-0019.zip"
+        },
+        {
+          "@id": "records-0020.zip"
+        },
+        {
+          "@id": "records-0021.zip"
+        },
+        {
+          "@id": "records-0022.zip"
+        },
+        {
+          "@id": "records-0023.zip"
+        },
+        {
+          "@id": "records-0024.zip"
+        },
+        {
+          "@id": "records-0025.zip"
+        },
+        {
+          "@id": "records-0026.zip"
+        },
+        {
+          "@id": "records-0027.zip"
+        },
+        {
+          "@id": "records-0028.zip"
+        },
+        {
+          "@id": "records-0029.zip"
+        },
+        {
+          "@id": "records-0030.zip"
+        },
+        {
+          "@id": "records-0031.zip"
+        }
+      ],
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "record-locations.jsonl.gz"
+      },
+      "description": "Exact original identifiers in the namespace https://musixplora.modavis.org/id/"
+    },
+    {
+      "@id": "index.json",
+      "@type": "File",
+      "name": "index.json",
+      "encodingFormat": "application/json",
+      "contentSize": "687952",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "0983ebcbd92925bdb14ff69f11f1b5ee"
+        }
+      ],
+      "sha256": "5d7a352d0e4f387febc55802e4ab87fab92fbda9fe62a7fbe99d3fb9eba5d4cd",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "manifest.json",
+      "@type": "File",
+      "name": "manifest.json",
+      "encodingFormat": "application/json",
+      "contentSize": "3630",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "a5e3a666db5906bcaf73c59a3891dbf0"
+        }
+      ],
+      "sha256": "88cc499e9d98c9cc27d24c3b59c5130b641886c3b388f50f80ba7e6c71a5526c",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "native-manifest.json",
+      "@type": "File",
+      "name": "native-manifest.json",
+      "encodingFormat": "application/json",
+      "contentSize": "11787",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "bffc077cd412fa0040f53e94232c2654"
+        }
+      ],
+      "sha256": "30a8b8d7e75e64fa473ada9f3c6d5e91cf230a2ae8711a3d2959f1b0f755298e",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "navigator-supplement-nl-5d29b6614a613e13fed8.json",
+      "@type": "File",
+      "name": "navigator-supplement-nl-5d29b6614a613e13fed8.json",
+      "encodingFormat": "application/json",
+      "contentSize": "32102",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "3a23f37f97a293fc5736f5958cc4e485"
+        }
+      ],
+      "sha256": "851254d0c7fce0220b7d66e84c7c5bf54f60c7b9d83d36365581e0e1dcd5dbd1",
+      "hdm:rightsStatement": {
+        "@id": "#rights-navigator"
+      }
+    },
+    {
+      "@id": "nl-5d29b6614a613e13fed8.csv.gz",
+      "@type": "File",
+      "name": "nl-5d29b6614a613e13fed8.csv.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "2295159",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "f22e36a99165da9a480c3ba1042b2872"
+        }
+      ],
+      "sha256": "ee0512f951f5bdb9b32e04db2827638fac0c015e41df0bce8efc1463ee393511",
+      "hdm:rightsStatement": {
+        "@id": "#rights-navigator"
+      }
+    },
+    {
+      "@id": "nl-5d29b6614a613e13fed8.json.gz",
+      "@type": "File",
+      "name": "nl-5d29b6614a613e13fed8.json.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "2375725",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "091b0e652a38253d40f0a8ed14f9150d"
+        }
+      ],
+      "sha256": "e5defa3e50b3e1e5f4caaa29f5609e91432ce1da731b1abc8b3387b3b19a68c0",
+      "hdm:rightsStatement": {
+        "@id": "#rights-navigator"
+      }
+    },
+    {
+      "@id": "nl-5d29b6614a613e13fed8.jsonld.gz",
+      "@type": "File",
+      "name": "nl-5d29b6614a613e13fed8.jsonld.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "2789055",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "7d867bdf7cb61ab3880b84567de74fbc"
+        }
+      ],
+      "sha256": "ada6dcc06b58fb695f766ef5b90a3d801d5efb992efdcc0c7d4e6a98e9807db5",
+      "hdm:rightsStatement": {
+        "@id": "#rights-navigator"
+      }
+    },
+    {
+      "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip",
+      "@type": "File",
+      "name": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "849584216",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "ab51b9d778ba181df65a7c542804a76e"
+        }
+      ],
+      "sha256": "29c1bfd2050386d79e74a190a460457ef6ae16cd65bfb31e1a8dfe98fe112456",
+      "hdm:rightsStatement": {
+        "@id": "#rights-portable"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "place-snapshot-manifest.json",
+      "@type": "File",
+      "name": "place-snapshot-manifest.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1200",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "0b3d121fa945d2757a0349603704a6ee"
+        }
+      ],
+      "sha256": "ccbe90ff0b92a8b780ff28aa543ba813766ff7f25732d7faee67d46ad036b3f9",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "place-snapshot.json",
+      "@type": "File",
+      "name": "place-snapshot.json",
+      "encodingFormat": "application/json",
+      "contentSize": "3553139",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "370bcc6a451c9b1ac5e16e0597c25a9d"
+        }
+      ],
+      "sha256": "df1e381d47a81d76dd282e9d128c1f6563e6bdda73b4fa1e61bf96cb45f2e6e2",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "place-snapshot.zip",
+      "@type": "File",
+      "name": "place-snapshot.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3543142",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "0b8cb654a42c34821541cc871d62ca99"
+        }
+      ],
+      "sha256": "91f6422bc0096137fafe3d17b43db57a4f2c5317e05c0bac1f90a1933f8f17ef",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "portable-SHA256SUMS",
+      "@type": "File",
+      "name": "portable-SHA256SUMS",
+      "encodingFormat": "text/plain",
+      "contentSize": "319",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "90368ddcd89cab368d2c8fb8ac20cc07"
+        }
+      ],
+      "sha256": "b36f49d05dfd30db03ee7a15cd2af24aaca3b594ccf898ae77633103c9a14505",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "portable_records.py",
+      "@type": "File",
+      "name": "portable_records.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "10231",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "7b0d58ae8a57777500c7e396ece3e473"
+        }
+      ],
+      "sha256": "b277ea1e0af872c18a5ddcba748e812f654c8b0f35218d38c97f33c13e7151d3",
+      "hdm:rightsStatement": {
+        "@id": "#rights-software"
+      }
+    },
+    {
+      "@id": "record-location.schema.json",
+      "@type": "File",
+      "name": "record-location.schema.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1106",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "d3fc42722a960b898775bd8ee3ed6eb8"
+        }
+      ],
+      "sha256": "c0500a399dff2b35358280bea8a8cff3e5c570a9cb1ae19f0025d8e2ae962881",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "record-locations.jsonl.gz",
+      "@type": "File",
+      "name": "record-locations.jsonl.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "11628561",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "5baf4c4c8ec5a65d30381ca6206a75e5"
+        }
+      ],
+      "sha256": "220b97bdd1093b0e8af55387e80e6822f8747337fb5ef9fda59849c18f46f1ba",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "record.html",
+      "@type": "File",
+      "name": "record.html",
+      "encodingFormat": "text/html",
+      "contentSize": "55443",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "0dbdde368b554c81de1d0db2505630ff"
+        }
+      ],
+      "sha256": "3cfdcdbd4cc0e0f028d25305fb873a860e2e9b28fdad94e4e7a4fca18111bc80",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "records-0001.zip",
+      "@type": "File",
+      "name": "records-0001.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "11384615",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "2974db5f4514b678708331a26defcb92"
+        }
+      ],
+      "sha256": "1d7d75636c30e86a186c1116ee309ebabb8c7dcd8d96ff67ff2201625643a08c",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0002.zip",
+      "@type": "File",
+      "name": "records-0002.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7931685",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "e0be1a8a5ab861785ce47a27ca058d99"
+        }
+      ],
+      "sha256": "18ed9ae6fc6d360038c96fb48f8e415d41da3cea23591a8b1546f78edcf151c7",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0003.zip",
+      "@type": "File",
+      "name": "records-0003.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8794614",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "a97ba98d3c4e2c497053c8aba738bbb5"
+        }
+      ],
+      "sha256": "bd74de5c07e3e87b67ac7516e2301ec1786fd3f98c60d6f7055f9c953ab50447",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0004.zip",
+      "@type": "File",
+      "name": "records-0004.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7881510",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "eb505c5b676e7cc5d161eb959e771746"
+        }
+      ],
+      "sha256": "b0c6cad1635b6da54b274d86c65110d732d1aa704385c8898baec8e9a1c4a3b1",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0005.zip",
+      "@type": "File",
+      "name": "records-0005.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7778536",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "2ba53fa5736dd2ffb55089f38ee856f3"
+        }
+      ],
+      "sha256": "deb29f7108399c40e1aaf77b67595b7d5bdf15e05ed5a553ba698f4b0b88e1f0",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0006.zip",
+      "@type": "File",
+      "name": "records-0006.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7780911",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "377a21a9e4d1e9c9d005a3f63a799ddb"
+        }
+      ],
+      "sha256": "3c4f51bab4a4b6a4a1153ffc9728b5f42faa2b119566ca11f00519d6f4b73c2b",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0007.zip",
+      "@type": "File",
+      "name": "records-0007.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7790253",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "e4afc4481eb856d36cf3c3434c2fc850"
+        }
+      ],
+      "sha256": "7db3d9b5567c8ad0a00ce7cdaf35336867633c989cf6a6a377f6ccfd66186262",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0008.zip",
+      "@type": "File",
+      "name": "records-0008.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7799271",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "62ccdd8273bf2e94dd935c6561497142"
+        }
+      ],
+      "sha256": "a71d56562a39455977c5a1253adb8653b1965e92b0101e3f45a4dd90bc7fb661",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0009.zip",
+      "@type": "File",
+      "name": "records-0009.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9873754",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "554fe39f1918283a006dd32fc5ddd29d"
+        }
+      ],
+      "sha256": "ac3c86d6552a39c54352be2a045047b8da3aeec61d24d200b3476f2199bc1033",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0010.zip",
+      "@type": "File",
+      "name": "records-0010.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "14401948",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "8a8154ea4e04d5f5d414cbab8ad98e51"
+        }
+      ],
+      "sha256": "4840a8105eaf1b695906f3491ce268c11c6db276b23f84546905cd84dd4b8c31",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0011.zip",
+      "@type": "File",
+      "name": "records-0011.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16279964",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "f0b5ad2af94f9d62a96cb78cb200045a"
+        }
+      ],
+      "sha256": "7fe82c69e7e67edb11d69f12fe5fcd10e13038deec337b51565de940954ad797",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0012.zip",
+      "@type": "File",
+      "name": "records-0012.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17047605",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "7d31f9555063aa252d0d466dad2518f5"
+        }
+      ],
+      "sha256": "92468db05a4a21761e5316c6237207536a5168185da98e2d60a2eb6d360078bb",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0013.zip",
+      "@type": "File",
+      "name": "records-0013.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9521866",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "7075fb7262164b24cb895bd43f8f19d0"
+        }
+      ],
+      "sha256": "d3d26f8802ec3540947150cbd90b1ebe87bc735ee554ac7db8332efc5f704a22",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0014.zip",
+      "@type": "File",
+      "name": "records-0014.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12588540",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "6e2d1557f048f64270874e8ff7315ccb"
+        }
+      ],
+      "sha256": "a0696e7157bbe55a3607b21c255b7b528827398d83d17238864f710508ac2d17",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0015.zip",
+      "@type": "File",
+      "name": "records-0015.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "11664608",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "22f28dc6327b0955e429df2ee8993d78"
+        }
+      ],
+      "sha256": "9a0c45f999a621fd446f998e57988d79815ff63ea566b0149125ff77e601beaa",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0016.zip",
+      "@type": "File",
+      "name": "records-0016.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12615669",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "570e6a7ef8eeeb24321be33d1fb6308d"
+        }
+      ],
+      "sha256": "b112a4a5119147b9e86300beca6c1bda7b8fd7477af93feb33e632a6fb80475d",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0017.zip",
+      "@type": "File",
+      "name": "records-0017.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10247667",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "af3ffb583de0e971daf1f2ab37bfbaf3"
+        }
+      ],
+      "sha256": "c5389c6ee088a6896d4449d1c038e0e71fc1c5405023ff6889d6d13e7c207b8a",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0018.zip",
+      "@type": "File",
+      "name": "records-0018.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10077603",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "d1bc6c0a1fa4236d68f61b36f6e43599"
+        }
+      ],
+      "sha256": "e954c7f9c888ceeb9b1adef0b4dbff58c9d35e5e30244aa17a8d4a3e063b8c42",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0019.zip",
+      "@type": "File",
+      "name": "records-0019.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9394619",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "4cb05c128de8510fb206f01a7cdce9f7"
+        }
+      ],
+      "sha256": "a35c431f47a34f064b47ca28804588c5dd8f7c38057e7de975caffa77007c52e",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0020.zip",
+      "@type": "File",
+      "name": "records-0020.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9618670",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "9025ce14e78a2e7b2002933227b37c6d"
+        }
+      ],
+      "sha256": "663b89d24698f53a89f6c3ab90b4a506add4cf35f488a8047b848a9582d0bea5",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0021.zip",
+      "@type": "File",
+      "name": "records-0021.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8386839",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "dae3129fdfcfeb707bcf0c69aec3c930"
+        }
+      ],
+      "sha256": "2a65a6ff02f57ec83b7073c35f53ae7fed8296aa5392c3292c8d74759efd9e55",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0022.zip",
+      "@type": "File",
+      "name": "records-0022.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "20456146",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "6af89a95560cb1cde5cbe56ea015351e"
+        }
+      ],
+      "sha256": "3bcfe4f29b4f89ec4cf56b485764ca6c84a7e64bdfdce71fd13ef4bfd52ad4c4",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0023.zip",
+      "@type": "File",
+      "name": "records-0023.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17945146",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "16d476b4f26bca2639b70a69df1d9c14"
+        }
+      ],
+      "sha256": "a7bd7b321d083e359f1abac6f7e7393520536bbfc7f95dff083eb0a4d8187822",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0024.zip",
+      "@type": "File",
+      "name": "records-0024.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17502983",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "579eeb8a2b83b0a9d445bcb198db66e8"
+        }
+      ],
+      "sha256": "5e3ceb595110044b404cc1fb0f48e63a84293f64b3c4cbe8072dcebd28d84be2",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0025.zip",
+      "@type": "File",
+      "name": "records-0025.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17829237",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "d1055ea788f398b21e91bb091f97e182"
+        }
+      ],
+      "sha256": "74c42439f2791206c8a53c335fd58eb6d0ba73b7801e3a6662a3bfec77916d96",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0026.zip",
+      "@type": "File",
+      "name": "records-0026.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17737190",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "33b74fcccd77a453fd681340acd0ec64"
+        }
+      ],
+      "sha256": "1f77e5576a21e9d4e7fcf97e49c275316bae9c685de6a32f083f0d2219903849",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0027.zip",
+      "@type": "File",
+      "name": "records-0027.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17508340",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "47a0da3ab83f6aee2f21384edef09600"
+        }
+      ],
+      "sha256": "2ce45a0f1e4240f93ae25d238235c02461936846ed6b5be945402553f0c85f77",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0028.zip",
+      "@type": "File",
+      "name": "records-0028.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17699821",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "b64960bd2d2fbf39d59635d355ef4200"
+        }
+      ],
+      "sha256": "351585101f02b2437944e94661cda4adf8228974f8fd10c325188826105e6619",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0029.zip",
+      "@type": "File",
+      "name": "records-0029.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17614421",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "0c7abb0009938b56985c6a28ead42ce9"
+        }
+      ],
+      "sha256": "0ef78e7aca8ddcbab1ed65c25d3423f72f66841d623a7396e16b53d01428e1b2",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0030.zip",
+      "@type": "File",
+      "name": "records-0030.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17601562",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "bd77ef788168516e81d7493263e67f2a"
+        }
+      ],
+      "sha256": "625512ca6efeb3ff8f1bfdeeb0949645ac591621a8451317253549b6aced05cf",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records-0031.zip",
+      "@type": "File",
+      "name": "records-0031.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "15551748",
+      "hdm:roles": [
+        "preservation",
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "2228b0861548427fbea2f68b25d2566c"
+        }
+      ],
+      "sha256": "6ecd58d33e04467bef12019d3d9ab0737995541373998af94fd38a15a858374b",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records.zip",
+      "@type": "File",
+      "name": "records.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "294204393",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "e5e85507f4a91bbac956b12542fbb708"
+        }
+      ],
+      "sha256": "a835774e6d40447a239ce33742a6b2a40b2d87a0fd8ae54a2ce9ee11e47c3d08",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "relationships.nt.gz",
+      "@type": "File",
+      "name": "relationships.nt.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "91878591",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "90baec97fb11a87540484dd4fd1ab6c7"
+        }
+      ],
+      "sha256": "f5c65f26180e958e405cffa18008c7e44b748c9706baf37924e772cc571ddeb4",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "static-mirror-kit.zip",
+      "@type": "File",
+      "name": "static-mirror-kit.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "373221",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "83c33f232f3bdeaacbcca5f2a582dff7"
+        }
+      ],
+      "sha256": "a4f31c4b9669518b051518935f89c82b5ca7c05c06a6925839d48f8bfeb66ee3",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      },
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "static-mxp-ccf2f87a37d1fe24.tar.gz",
+      "@type": "File",
+      "name": "static-mxp-ccf2f87a37d1fe24.tar.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "993846893",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "e20d97a9219ef3bded39c866d49cdef6"
+        }
+      ],
+      "sha256": "07e24136d3d259f769ef39a02a06a6dc9c5a8a5ab62a68988f01a9b004424cd1",
+      "hdm:rightsStatement": {
+        "@id": "#rights-components"
+      }
+    },
+    {
+      "@id": "vocabulary-data.json",
+      "@type": "File",
+      "name": "vocabulary-data.json",
+      "encodingFormat": "application/json",
+      "contentSize": "446825",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "e66bd6b93c6c9b3d8d0a8481b73c9163"
+        }
+      ],
+      "sha256": "602dacf5ece5cc0b687578646bb5583320b82e3aaf990cb8db20e90288586679",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "vocabulary.json",
+      "@type": "File",
+      "name": "vocabulary.json",
+      "encodingFormat": "application/json",
+      "contentSize": "310911",
+      "hdm:roles": [
+        "delivery"
+      ],
+      "hdm:hashes": [
+        {
+          "hdm:algorithm": "md5",
+          "hdm:value": "7a0138b56ce2bc9c2347a3a1be42a264"
+        }
+      ],
+      "sha256": "ed245868f3b9f3479bfbd290fecf2ca9208c58077ce2403ebd424ed46f8462eb",
+      "hdm:rightsStatement": {
+        "@id": "#rights-catalogue"
+      }
+    },
+    {
+      "@id": "#database",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Public catalogue, gzip-compressed SQLite",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "sqlite",
+      "mainEntity": {
+        "@id": "catalogue.sqlite.gz"
+      },
+      "hasPart": [
+        {
+          "@id": "catalogue.sqlite.gz"
+        }
+      ]
+    },
+    {
+      "@id": "#edition",
+      "@type": "CreativeWork",
+      "name": "openMusiXplora Data Edition 1",
+      "identifier": "ed-3d4263b7e07af35d2133",
+      "dct:issued": "2026-11-20",
+      "isBasedOn": {
+        "@id": "#leipzig-musixplora"
+      }
+    },
+    {
+      "@id": "#jena-digital-humanities",
+      "@type": "Organization",
+      "name": "Digital Humanities, Friedrich-Schiller-University Jena"
+    },
+    {
+      "@id": "#kinoorgel",
+      "@type": "Thing",
+      "name": "Kinoorgel",
+      "identifier": "4013925",
+      "url": {
+        "@id": "https://musixplora.modavis.org/version/1/en/id/4013925"
+      }
+    },
+    {
+      "@id": "#kinoorgel-cidoc-crm",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Kinoorgel: CIDOC CRM, Turtle",
+      "about": {
+        "@id": "#kinoorgel"
+      },
+      "hdm:representationType": "cidoc-crm",
+      "mainEntity": {
+        "@id": "#member-8f5cda9b8b1340428b15f3c6dd741add4eb27601d5a61516974244cc3f1dfa77"
+      },
+      "hasPart": [
+        {
+          "@id": "#member-8f5cda9b8b1340428b15f3c6dd741add4eb27601d5a61516974244cc3f1dfa77"
+        }
+      ]
+    },
+    {
+      "@id": "#kinoorgel-modavis-on-omaro",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Kinoorgel: MODAVIS-ON / OMARO, JSON-LD",
+      "about": {
+        "@id": "#kinoorgel"
+      },
+      "hdm:representationType": "modavis-on-omaro",
+      "mainEntity": {
+        "@id": "#member-c0e718a931016dc87a76c16cdacb44c5ee593dffb7e1eb78a1a2d9cacfcfde01"
+      },
+      "hasPart": [
+        {
+          "@id": "#member-c0e718a931016dc87a76c16cdacb44c5ee593dffb7e1eb78a1a2d9cacfcfde01"
+        }
+      ]
+    },
+    {
+      "@id": "#leipzig-musixplora",
+      "@type": "CreativeWork",
+      "name": "musiXplora",
+      "editor": {
+        "@id": "https://orcid.org/0000-0001-6053-7932"
+      },
+      "contributor": [
+        {
+          "@id": "https://orcid.org/0000-0002-4596-2161"
+        },
+        {
+          "@id": "#source-person-grote"
+        },
+        {
+          "@id": "https://d-nb.info/gnd/113451709"
+        },
+        {
+          "@id": "https://d-nb.info/gnd/115443002"
+        },
+        {
+          "@id": "https://d-nb.info/gnd/1165593475"
+        },
+        {
+          "@id": "https://musixplora.modavis.org/version/1/id/h3198"
+        },
+        {
+          "@id": "#source-person-keller"
+        },
+        {
+          "@id": "https://orcid.org/0000-0001-9964-8090"
+        },
+        {
+          "@id": "https://d-nb.info/gnd/1080434542"
+        },
+        {
+          "@id": "https://orcid.org/0000-0003-2820-8412"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-1653-6614"
+        }
+      ],
+      "url": {
+        "@id": "https://fdhl.info/dh-projekte/"
+      }
+    },
+    {
+      "@id": "#native-json",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Native JSON records",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "indexed-collection",
+      "mainEntity": {
+        "@id": "hdm-collection-index.jsonl.gz"
+      },
+      "hasPart": [
+        {
+          "@id": "hdm-collection-index.jsonl.gz"
+        },
+        {
+          "@id": "records-0001.zip"
+        },
+        {
+          "@id": "records-0002.zip"
+        },
+        {
+          "@id": "records-0003.zip"
+        },
+        {
+          "@id": "records-0004.zip"
+        },
+        {
+          "@id": "records-0005.zip"
+        },
+        {
+          "@id": "records-0006.zip"
+        },
+        {
+          "@id": "records-0007.zip"
+        },
+        {
+          "@id": "records-0008.zip"
+        },
+        {
+          "@id": "records-0009.zip"
+        },
+        {
+          "@id": "records-0010.zip"
+        },
+        {
+          "@id": "records-0011.zip"
+        },
+        {
+          "@id": "records-0012.zip"
+        },
+        {
+          "@id": "records-0013.zip"
+        },
+        {
+          "@id": "records-0014.zip"
+        },
+        {
+          "@id": "records-0015.zip"
+        },
+        {
+          "@id": "records-0016.zip"
+        },
+        {
+          "@id": "records-0017.zip"
+        },
+        {
+          "@id": "records-0018.zip"
+        },
+        {
+          "@id": "records-0019.zip"
+        },
+        {
+          "@id": "records-0020.zip"
+        },
+        {
+          "@id": "records-0021.zip"
+        },
+        {
+          "@id": "records-0022.zip"
+        },
+        {
+          "@id": "records-0023.zip"
+        },
+        {
+          "@id": "records-0024.zip"
+        },
+        {
+          "@id": "records-0025.zip"
+        },
+        {
+          "@id": "records-0026.zip"
+        },
+        {
+          "@id": "records-0027.zip"
+        },
+        {
+          "@id": "records-0028.zip"
+        },
+        {
+          "@id": "records-0029.zip"
+        },
+        {
+          "@id": "records-0030.zip"
+        },
+        {
+          "@id": "records-0031.zip"
+        }
+      ]
+    },
+    {
+      "@id": "#navigator-annotations",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Navigator reconciliation, gzip-compressed Web Annotation JSON-LD",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "web-annotation-jsonld",
+      "mainEntity": {
+        "@id": "nl-5d29b6614a613e13fed8.jsonld.gz"
+      },
+      "hasPart": [
+        {
+          "@id": "nl-5d29b6614a613e13fed8.jsonld.gz"
+        }
+      ]
+    },
+    {
+      "@id": "#portable",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "openMusiXplora Portable with Navigator links",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "static-site",
+      "mainEntity": {
+        "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip"
+      },
+      "hasPart": [
+        {
+          "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip"
+        }
+      ]
+    },
+    {
+      "@id": "#portable-sample-profiles",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Sample profile graphs in Portable",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "sample-profile-jsonld",
+      "mainEntity": {
+        "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip"
+      },
+      "hasPart": [
+        {
+          "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip"
+        }
+      ],
+      "description": "10 example JSON-LD profiles in the Portable ZIP at version/1/samples/*.profile.jsonld, including version/1/samples/4013925.profile.jsonld."
+    },
+    {
+      "@id": "#portable-vocabulary",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "SKOS / SKOS-XL concept graphs in Portable",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "skos-jsonld",
+      "mainEntity": {
+        "@id": "vocabulary.json"
+      },
+      "hasPart": [
+        {
+          "@id": "vocabulary.json"
+        },
+        {
+          "@id": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip"
+        }
+      ],
+      "description": "1467 JSON-LD files inside the Portable ZIP. Read the exact term id from vocabulary.json. Its UTF-8 SHA-256, in lowercase hex, forms the filename under version/1/vocabulary-graphs/, with the suffix .jsonld. The full ZIP checksum covers these members."
+    },
+    {
+      "@id": "#relationships",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Catalogue relationships, gzip-compressed RDF N-Triples",
+      "about": {
+        "@id": "#edition"
+      },
+      "hdm:representationType": "rdf-n-triples",
+      "mainEntity": {
+        "@id": "relationships.nt.gz"
+      },
+      "hasPart": [
+        {
+          "@id": "relationships.nt.gz"
+        }
+      ]
+    },
+    {
+      "@id": "#rights-catalogue",
+      "@type": [
+        "CreativeWork",
+        "hdm:RightsStatement"
+      ],
+      "name": "Rights: catalogue",
+      "description": "The catalogue metadata and descriptive text are cleared for public bulk redistribution. Individual media licences and credits apply to their own resources. Third-party media, embedded third-party works and restricted administrative material are excluded. This edition grants no blanket Creative Commons licence."
+    },
+    {
+      "@id": "#rights-components",
+      "@type": [
+        "CreativeWork",
+        "hdm:RightsStatement"
+      ],
+      "name": "Rights: components",
+      "description": "The rights and credits attached to each dataset, work, media file and software component apply. Project-owned software is licensed under Apache-2.0. Other software and media retain their own terms."
+    },
+    {
+      "@id": "#rights-concordance",
+      "@type": [
+        "CreativeWork",
+        "hdm:RightsStatement"
+      ],
+      "name": "Rights: concordance",
+      "description": "The MODAVIS Pipe Organ Dataset 1.6.0 and the historical musiXplora Zenodo dictionary are credited separately in external-concordance.json. Follow the terms for each source and its third-party material.",
+      "isBasedOn": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.22308263"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.11581621"
+        }
+      ]
+    },
+    {
+      "@id": "#rights-navigator",
+      "@type": [
+        "CreativeWork",
+        "hdm:RightsStatement"
+      ],
+      "name": "Rights: navigator",
+      "description": "The Navigator supplement manifest and EDITION-1-NAVIGATOR.md identify the sources, versions and applicable terms. POD and the geographic authorities retain their separate attribution and reuse conditions.",
+      "isBasedOn": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.22308263"
+        },
+        {
+          "@id": "https://www.geonames.org/"
+        },
+        {
+          "@id": "#source-place-austrian-register-and-boundary"
+        },
+        {
+          "@id": "#source-place-official-austrian-register"
+        },
+        {
+          "@id": "#source-place-official-czech-district-membership"
+        },
+        {
+          "@id": "#source-place-official-czech-district-register"
+        },
+        {
+          "@id": "#source-place-official-french-register"
+        },
+        {
+          "@id": "#source-place-official-german-register"
+        },
+        {
+          "@id": "#source-place-official-italian-municipality-register"
+        },
+        {
+          "@id": "#source-place-official-italian-province-membership"
+        },
+        {
+          "@id": "#source-place-official-italian-province-register"
+        },
+        {
+          "@id": "#source-place-official-swiss-register"
+        },
+        {
+          "@id": "#source-place-swiss-register-and-boundary"
+        },
+        {
+          "@id": "#source-place-us-census-boundary"
+        },
+        {
+          "@id": "#source-place-us-census-verified-area-views"
+        }
+      ]
+    },
+    {
+      "@id": "#rights-portable",
+      "@type": [
+        "CreativeWork",
+        "hdm:RightsStatement"
+      ],
+      "name": "Rights: portable",
+      "description": "The project-owned reader is licensed under Apache-2.0. In version/1/assets/, the Ariston MIMUL 4059-1 images are resized derivatives of the 2023 DISKOS photograph by Forschungsstelle DIGITAL ORGANOLOGY, Musikinstrumentenmuseum der Universität Leipzig, under CC BY-SA 4.0. The Kinoorgel Opus samples also use CC BY-SA 4.0. The recording source is 10.5281/zenodo.22147176. Individual credits and exact archive paths are in version/1/kinoorgel-recordings.json. Catalogue and Navigator data have their own rights statements."
+    },
+    {
+      "@id": "#rights-software",
+      "@type": [
+        "CreativeWork",
+        "hdm:RightsStatement"
+      ],
+      "name": "Rights: software",
+      "description": "Apache License 2.0 covers the project-owned code. Third-party components retain the terms of their respective authors.",
+      "license": {
+        "@id": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    },
+    {
+      "@id": "#source-person-grote",
+      "@type": "Person",
+      "name": "Kim Grote"
+    },
+    {
+      "@id": "#source-person-keller",
+      "@type": "Person",
+      "name": "Veronika Keller"
+    },
+    {
+      "@id": "#source-place-austrian-register-and-boundary",
+      "@type": "CreativeWork",
+      "name": "Statistik Austria; Land Tirol",
+      "creditText": "Datenquelle: Statistik Austria – data.statistik.gv.at; Land Tirol, Gemeindeverzeichnis.",
+      "description": "https://creativecommons.org/licenses/by/4.0/",
+      "url": {
+        "@id": "https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1"
+      }
+    },
+    {
+      "@id": "#source-place-official-austrian-register",
+      "@type": "CreativeWork",
+      "name": "STATISTIK AUSTRIA",
+      "creditText": "STATISTIK AUSTRIA. Gemeindeverzeichnis 2026 und Änderungen der Verwaltungsgliederung. Für den Abgleich bearbeitete Auszüge.",
+      "description": "Vorwort und Disclaimer des Gemeindeverzeichnisses"
+    },
+    {
+      "@id": "#source-place-official-czech-district-membership",
+      "@type": "CreativeWork",
+      "name": "Český statistický úřad (Czech Statistical Office)",
+      "creditText": "Czech Statistical Office, iSMS classification relationship 43_1770. District and municipality names and codes were normalized to compare Edition 1 records with Navigator areas.",
+      "description": "https://csu.gov.cz/conditions_for_use_and_further_dissemination",
+      "url": {
+        "@id": "https://apl2.czso.cz/iSMS/cisdata.jsp?kodcis=109"
+      }
+    },
+    {
+      "@id": "#source-place-official-czech-district-register",
+      "@type": "CreativeWork",
+      "name": "Český statistický úřad (Czech Statistical Office)",
+      "creditText": "Czech Statistical Office, iSMS classification relationship 43_1770. District and municipality names and codes were normalized to compare Edition 1 records with Navigator areas.",
+      "description": "https://csu.gov.cz/conditions_for_use_and_further_dissemination",
+      "url": {
+        "@id": "https://apl2.czso.cz/iSMS/cisdata.jsp?kodcis=109"
+      }
+    },
+    {
+      "@id": "#source-place-official-french-register",
+      "@type": "CreativeWork",
+      "name": "Insee; data.gouv.fr and IGN; DINUM (Etalab)",
+      "creditText": "French administrative geography. Insee, Code officiel géographique 2026; data.gouv.fr, Contours administratifs, from IGN ADMIN EXPRESS; DINUM, API Découpage administratif.",
+      "url": {
+        "@id": "https://www.insee.fr/fr/information/8740222"
+      },
+      "usageInfo": [
+        "https://www.data.gouv.fr/datasets/code-officiel-geographique-1",
+        "https://www.data.gouv.fr/datasets/contours-administratifs",
+        "https://geo.api.gouv.fr/cgu"
+      ]
+    },
+    {
+      "@id": "#source-place-official-german-register",
+      "@type": "CreativeWork",
+      "name": "Bundesamt für Kartographie und Geodäsie; Statistische Ämter des Bundes und der Länder",
+      "creditText": "© BKG (2026) CC BY 4.0; Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf. Gemeindeverzeichnis: Statistische Ämter des Bundes und der Länder.",
+      "description": "https://creativecommons.org/licenses/by/4.0/",
+      "url": {
+        "@id": "https://gdz.bkg.bund.de/index.php/default/open-data/wfs-verwaltungsgebiete-1-25-000-stand-31-12-wfs-vg25.html"
+      }
+    },
+    {
+      "@id": "#source-place-official-italian-municipality-register",
+      "@type": "CreativeWork",
+      "name": "Istituto nazionale di statistica (Istat); Comune di Reggio Emilia",
+      "creditText": "Istat, Confini delle unità amministrative a fini statistici, 1 gennaio 2026 (CC BY 4.0). Comune di Reggio Emilia, municipal statistics.",
+      "description": "https://www.istat.it/note-legali/",
+      "url": {
+        "@id": "https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/"
+      }
+    },
+    {
+      "@id": "#source-place-official-italian-province-membership",
+      "@type": "CreativeWork",
+      "name": "Istituto nazionale di statistica (Istat)",
+      "creditText": "Istat, Elenco dei comuni italiani (21 February 2026). Municipality, province, metropolitan city and regional decentralisation-unit names and codes were normalized for comparison. Each change of administrative body used here is documented separately as territorial succession.",
+      "description": "https://www.istat.it/note-legali/",
+      "url": {
+        "@id": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+      }
+    },
+    {
+      "@id": "#source-place-official-italian-province-register",
+      "@type": "CreativeWork",
+      "name": "Istituto nazionale di statistica (Istat)",
+      "creditText": "Istat, Elenco dei comuni italiani (21 February 2026). Municipality, province, metropolitan city and regional decentralisation-unit names and codes were normalized for comparison. Each change of administrative body used here is documented separately as territorial succession.",
+      "description": "https://www.istat.it/note-legali/",
+      "url": {
+        "@id": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+      }
+    },
+    {
+      "@id": "#source-place-official-swiss-register",
+      "@type": "CreativeWork",
+      "name": "Bundesamt für Statistik (BFS)",
+      "creditText": "Bundesamt für Statistik. Amtliches Gemeindeverzeichnis der Schweiz und historisierte Gemeindemutationen, Stand 1. Dezember 2026.",
+      "description": "https://www.bfs.admin.ch/de/kommerzielle-nutzung"
+    },
+    {
+      "@id": "#source-place-swiss-register-and-boundary",
+      "@type": "CreativeWork",
+      "name": "Federal Office of Topography swisstopo; Federal Statistical Office; Kanton Zürich",
+      "creditText": "©swisstopo. Swiss Federal Statistical Office, official municipality register; Kanton Zürich, Bezirk Andelfingen.",
+      "description": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "url": {
+        "@id": "https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d"
+      }
+    },
+    {
+      "@id": "#source-place-us-census-boundary",
+      "@type": "CreativeWork",
+      "name": "U.S. Census Bureau, Geography Division",
+      "creditText": "TIGERweb, American Community Survey 2025 place and county boundaries.",
+      "url": {
+        "@id": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html"
+      }
+    },
+    {
+      "@id": "#source-place-us-census-verified-area-views",
+      "@type": "CreativeWork",
+      "name": "U.S. Census Bureau, Geography Division",
+      "creditText": "TIGERweb, American Community Survey 2025 place, county and state boundaries. Each original city position and every exactly located POD venue were independently checked against the official place and county.",
+      "url": {
+        "@id": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html"
+      }
+    },
+    {
+      "@id": "https://d-nb.info/gnd/1080434542",
+      "@type": "Person",
+      "name": "Sebastian Kirsch",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/k2531"
+      }
+    },
+    {
+      "@id": "https://d-nb.info/gnd/113451709",
+      "@type": "Person",
+      "name": "Birgit Heise",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/h3127"
+      }
+    },
+    {
+      "@id": "https://d-nb.info/gnd/115443002",
+      "@type": "Person",
+      "name": "Veit Heller",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/h3086"
+      }
+    },
+    {
+      "@id": "https://d-nb.info/gnd/1165593475",
+      "@type": "Person",
+      "name": "Jörg Holzmann",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/h3197"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.11581621",
+      "@type": "CreativeWork",
+      "name": "musiXplora: Persistent Datasets on Zenodo",
+      "creditText": "Research Center DIGITAL ORGANOLOGY, Dominik Ukolov",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.22308263",
+      "@type": "CreativeWork",
+      "name": "MODAVIS Pipe Organ Dataset (POD) 1.6.0",
+      "creditText": "Ukolov, Dominik",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "description": "CC-BY-4.0; original source/third-party rights retained as described in RIGHTS_AND_DATA_BOUNDARIES.md"
+    },
+    {
+      "@id": "https://fdhl.info/dh-projekte/",
+      "@type": "WebPage",
+      "name": "DH-Projekte · Forum für Digital Humanities Leipzig"
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "HDM Collection Index 1.0.0"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/en/id/4013925",
+      "@type": "WebPage",
+      "name": "Kinoorgel, Data Edition 1"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/f0394",
+      "@type": "WebPage",
+      "name": "Josef Focht"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/f1500",
+      "@type": "WebPage",
+      "name": "Heike Fricke"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/h3086",
+      "@type": "WebPage",
+      "name": "Veit Heller"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/h3127",
+      "@type": "WebPage",
+      "name": "Birgit Heise"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/h3197",
+      "@type": "WebPage",
+      "name": "Jörg Holzmann"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/h3198",
+      "@type": "Person",
+      "name": "Philipp Hosbach"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/k2531",
+      "@type": "WebPage",
+      "name": "Sebastian Kirsch"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/k2602",
+      "@type": "WebPage",
+      "name": "Johannes Köppl"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/k2721",
+      "@type": "WebPage",
+      "name": "Jakob Kusnick"
+    },
+    {
+      "@id": "https://musixplora.modavis.org/version/1/id/k2722",
+      "@type": "WebPage",
+      "name": "Richard Khulusi"
+    },
+    {
+      "@id": "https://orcid.org/0000-0001-6053-7932",
+      "@type": "Person",
+      "name": "Josef Focht",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/f0394"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0001-9964-8090",
+      "@type": "Person",
+      "name": "Richard Khulusi",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/k2722"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-1653-6614",
+      "@type": "Person",
+      "name": "Jakob Kusnick",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/k2721"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-4596-2161",
+      "@type": "Person",
+      "name": "Heike Fricke",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/f1500"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-7904-3892",
+      "@type": "Person",
+      "name": "Dominik Ukolov",
+      "affiliation": {
+        "@id": "#jena-digital-humanities"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0003-2820-8412",
+      "@type": "Person",
+      "name": "Johannes Köppl",
+      "sameAs": {
+        "@id": "https://musixplora.modavis.org/version/1/id/k2602"
+      }
+    },
+    {
+      "@id": "https://www.geonames.org/",
+      "@type": "CreativeWork",
+      "name": "GeoNames geographical database",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

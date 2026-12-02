@@ -1,0 +1,472 @@
+{
+  "place-official-austrian-register": {
+    "agency": "STATISTIK AUSTRIA",
+    "attribution": "STATISTIK AUSTRIA. Gemeindeverzeichnis 2026 und Änderungen der Verwaltungsgliederung. Für den Abgleich bearbeitete Auszüge.",
+    "vintage": "2026-01-01",
+    "terms": "Vorwort und Disclaimer des Gemeindeverzeichnisses",
+    "files": [
+      {
+        "url": "https://www.statistik.at/fileadmin/pages/453/RegGemVz2026.ods",
+        "sha256": "c70a9a859841902e6dfb52e15d2b3bfa2380a60f65ad5e33bbcfc00b20cfa21d"
+      },
+      {
+        "url": "https://www.statistik.at/fileadmin/pages/453/aenderungenVerwaltungsgliederung.zip",
+        "sha256": "9d47cfb8ff653aca23b0f969609f3892e7b3fdaec85a2754221bfcb978fc7b2b"
+      }
+    ]
+  },
+  "place-official-swiss-register": {
+    "agency": "Bundesamt für Statistik (BFS)",
+    "attribution": "Bundesamt für Statistik. Amtliches Gemeindeverzeichnis der Schweiz und historisierte Gemeindemutationen, Stand 1. Dezember 2026.",
+    "terms": "https://www.bfs.admin.ch/de/kommerzielle-nutzung",
+    "files": [
+      {
+        "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=01-12-2026",
+        "sha256": "e0748c06c754dbde20f04425a7f58c2a718e77982ea10fb8f969ac9d21a83b7d"
+      },
+      {
+        "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=01-01-2012",
+        "sha256": "45c78fb587533bd237a13b3d5227cc5329bd563209ca6569519e0aa3f44545ab"
+      },
+      {
+        "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?includeTerritoryExchange=true&startPeriod=01-01-2012&endPeriod=01-12-2026",
+        "sha256": "7b75e25c0462af0b27c7dc51f7c46d53e16fe00b23ace2ea25c01ab50093cdbc"
+      }
+    ]
+  },
+  "place-us-census-boundary": {
+    "agency": "U.S. Census Bureau, Geography Division",
+    "attribution": "TIGERweb, American Community Survey 2025 place and county boundaries.",
+    "vintage": "2025-01-01",
+    "url": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html",
+    "retrieved": "2026-12-01",
+    "frozen_responses": 207,
+    "response_inventory_sha256": "6ab3f2538e0df9346c8b3285a0b5909e3fe2bbdf389003924f5de509f2789f43"
+  },
+  "place-official-french-register": {
+    "agency": "Insee; data.gouv.fr and IGN; DINUM (Etalab)",
+    "attribution": "French administrative geography. Insee, Code officiel géographique 2026; data.gouv.fr, Contours administratifs, from IGN ADMIN EXPRESS; DINUM, API Découpage administratif.",
+    "vintage": "2026-01-01",
+    "retrieved": "2026-12-01",
+    "url": "https://www.insee.fr/fr/information/8740222",
+    "source_files": [
+      {
+        "file": "v_commune_2026.csv",
+        "agency": "Institut national de la statistique et des études économiques (Insee)",
+        "title": "Code officiel géographique au 1er janvier 2026",
+        "vintage": "2026-01-01",
+        "licence": "Licence Ouverte / Open Licence",
+        "terms": "https://www.data.gouv.fr/datasets/code-officiel-geographique-1",
+        "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv",
+        "sha256": "7be1153de3a63df48fa0ca77f8490c8a0c5c9c4eb12f5cec1ca7f70b0237b1d3"
+      },
+      {
+        "file": "v_commune_depuis_1943.csv",
+        "agency": "Institut national de la statistique et des études économiques (Insee)",
+        "title": "Code officiel géographique au 1er janvier 2026",
+        "vintage": "2026-01-01",
+        "licence": "Licence Ouverte / Open Licence",
+        "terms": "https://www.data.gouv.fr/datasets/code-officiel-geographique-1",
+        "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_depuis_1943.csv",
+        "sha256": "08c532ed8dade0a048aa4e1d72b8a25852a3aa05ce79c7911276031235d6eeee"
+      },
+      {
+        "file": "v_mvt_commune_2026.csv",
+        "agency": "Institut national de la statistique et des études économiques (Insee)",
+        "title": "Code officiel géographique au 1er janvier 2026",
+        "vintage": "2026-01-01",
+        "licence": "Licence Ouverte / Open Licence",
+        "terms": "https://www.data.gouv.fr/datasets/code-officiel-geographique-1",
+        "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_mvt_commune_2026.csv",
+        "sha256": "8b339fad8232e97233af3fd9468715af845e2cf8b14cb67b24d9a301ef8645f1"
+      },
+      {
+        "file": "v_departement_2026.csv",
+        "agency": "Institut national de la statistique et des études économiques (Insee)",
+        "title": "Code officiel géographique au 1er janvier 2026",
+        "vintage": "2026-01-01",
+        "licence": "Licence Ouverte / Open Licence",
+        "terms": "https://www.data.gouv.fr/datasets/code-officiel-geographique-1",
+        "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv",
+        "sha256": "513900ca23edc682ef9b912d7bfc317129eac3a7d71ff19bc22b40ea4838e6eb"
+      },
+      {
+        "file": "v_region_2026.csv",
+        "agency": "Institut national de la statistique et des études économiques (Insee)",
+        "title": "Code officiel géographique au 1er janvier 2026",
+        "vintage": "2026-01-01",
+        "licence": "Licence Ouverte / Open Licence",
+        "terms": "https://www.data.gouv.fr/datasets/code-officiel-geographique-1",
+        "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv",
+        "sha256": "d903566d9c0d263389d279baea6761917b7460749a07bec8ba37dd8f2ff7d98a"
+      },
+      {
+        "file": "communes-50m.geojson.gz",
+        "agency": "data.gouv.fr; Institut national de l’information géographique et forestière (IGN)",
+        "title": "Contours administratifs, communes 2026, 50 m",
+        "vintage": "2026",
+        "licence": "Open Data Commons Open Database License (ODbL)",
+        "terms": "https://www.data.gouv.fr/datasets/contours-administratifs",
+        "scope": "Verification of metropolitan municipal venue coordinates against boundaries derived from IGN ADMIN EXPRESS.",
+        "url": "https://contours-administratifs-files.data.gouv.fr/2026/geojson/communes-50m.geojson.gz",
+        "sha256": "6db43cd98a7211516da64e91761100504ba3feeddc986ebe0d50f84df624cd38"
+      },
+      {
+        "agency": "Direction interministérielle du numérique (DINUM), Etalab",
+        "title": "API Découpage administratif, communes",
+        "url": "https://geo.api.gouv.fr/communes?fields=nom,code,codeDepartement",
+        "sha256": "ff005233253a1694142f08e3362fedebb2b489c73e5c12ef7842f881e77369f6",
+        "terms": "https://geo.api.gouv.fr/cgu",
+        "scope": "Verification of municipality codes, names and départements. The administrative-geography API also provided the municipal boundary queried separately during route verification."
+      }
+    ]
+  },
+  "place-official-czech-district-register": {
+    "agency": "Český statistický úřad (Czech Statistical Office)",
+    "title": "Číselníky iSMS, OKRES_LAU–CISOB (109–43)",
+    "vintage": "2026-12-01",
+    "url": "https://apl2.czso.cz/iSMS/cisdata.jsp?kodcis=109",
+    "licence": "CC BY 4.0",
+    "terms": "https://csu.gov.cz/conditions_for_use_and_further_dissemination",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Czech Statistical Office, iSMS classification relationship 43_1770. District and municipality names and codes were normalized to compare Edition 1 records with Navigator areas.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "url": "https://apl2.czso.cz/iSMS/do_cis_export?kodcis=109&typdat=1&cisvaz=43_1770&datpohl=01.12.2026&cisjaz=203&format=2&separator=%2C",
+        "sha256": "04786c303ff4dcb053ffbab567e931569288713331298ebe32769a14a86423ee",
+        "scope": "Dated district-to-municipality rows, Czech official LAU district and CISOB municipality codes and names."
+      }
+    ]
+  },
+  "place-official-czech-district-membership": {
+    "agency": "Český statistický úřad (Czech Statistical Office)",
+    "title": "Číselníky iSMS, OKRES_LAU–CISOB (109–43)",
+    "vintage": "2026-12-01",
+    "url": "https://apl2.czso.cz/iSMS/cisdata.jsp?kodcis=109",
+    "licence": "CC BY 4.0",
+    "terms": "https://csu.gov.cz/conditions_for_use_and_further_dissemination",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Czech Statistical Office, iSMS classification relationship 43_1770. District and municipality names and codes were normalized to compare Edition 1 records with Navigator areas.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "url": "https://apl2.czso.cz/iSMS/do_cis_export?kodcis=109&typdat=1&cisvaz=43_1770&datpohl=01.12.2026&cisjaz=203&format=2&separator=%2C",
+        "sha256": "04786c303ff4dcb053ffbab567e931569288713331298ebe32769a14a86423ee",
+        "scope": "Dated district-to-municipality rows, Czech official LAU district and CISOB municipality codes and names."
+      }
+    ]
+  },
+  "place-official-italian-province-register": {
+    "agency": "Istituto nazionale di statistica (Istat)",
+    "title": "Elenco dei comuni italiani",
+    "vintage": "2026-02-21",
+    "url": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+    "licence": "CC BY 4.0",
+    "terms": "https://www.istat.it/note-legali/",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Istat, Elenco dei comuni italiani (21 February 2026). Municipality, province, metropolitan city and regional decentralisation-unit names and codes were normalized for comparison. Each change of administrative body used here is documented separately as territorial succession.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx",
+        "sha256": "83842076860450f7e482daecea6b7a769f5f93d0bf5b0d48802b44896d7a26d5",
+        "scope": "Current municipality codes and names, historic province codes, current statistical supra-municipal codes, types and regions."
+      }
+    ],
+    "documentary_sources": [
+      {
+        "agency": "Regione autonoma Friuli Venezia Giulia",
+        "title": "Legge regionale 29 novembre 2019, n. 21, art. 30(1), Supplemento ordinario n. 36, p. 13.",
+        "url": "https://bur.regione.fvg.it/newbur/downloadPDF?doc=0&name=2019%2F12%2F04%2Fso+36_noLEGAL.pdf#page=13",
+        "sha256": "a6266e9357ab64fac8805c493040f5a0b9f21c84c2f2adf860f94cf5e0fa93db",
+        "vintage": "2019-12-04",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      },
+      {
+        "agency": "Città metropolitana di Roma Capitale",
+        "title": "Cenni storici: trasferimento del territorio della Provincia di Roma alla Città metropolitana.",
+        "url": "https://geoportale.cittametropolitanaroma.it/index.php/citta-metropolitana-cifre/cenni-storici",
+        "sha256": "a807b1e70c47ca405640f448eb698bb926ae9769e643469c5c99c3b3636741e4",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      },
+      {
+        "agency": "Città metropolitana di Roma Capitale",
+        "title": "Il territorio: 121 comuni, incluso Roma Capitale.",
+        "url": "https://geoportale.cittametropolitanaroma.it/citta-metropolitana-cifre/il-territorio",
+        "sha256": "888c16a21914b368ba3e870df63d0408462870a4552b4cf2165295c271bb7c6a",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      },
+      {
+        "agency": "Città metropolitana di Reggio Calabria",
+        "title": "Consiglio metropolitano: 97 comuni della provincia originaria.",
+        "url": "https://cittametropolitana.rc.it/pagina189750_consiglio-metropolitano.html",
+        "sha256": "8e12ee26edc7d584dcebd09025b592718a2d7b02d704e4d5be864f58ca0facf4",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      }
+    ]
+  },
+  "place-official-italian-province-membership": {
+    "agency": "Istituto nazionale di statistica (Istat)",
+    "title": "Elenco dei comuni italiani",
+    "vintage": "2026-02-21",
+    "url": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+    "licence": "CC BY 4.0",
+    "terms": "https://www.istat.it/note-legali/",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Istat, Elenco dei comuni italiani (21 February 2026). Municipality, province, metropolitan city and regional decentralisation-unit names and codes were normalized for comparison. Each change of administrative body used here is documented separately as territorial succession.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx",
+        "sha256": "83842076860450f7e482daecea6b7a769f5f93d0bf5b0d48802b44896d7a26d5",
+        "scope": "Current municipality codes and names, historic province codes, current statistical supra-municipal codes, types and regions."
+      }
+    ],
+    "documentary_sources": [
+      {
+        "agency": "Regione autonoma Friuli Venezia Giulia",
+        "title": "Legge regionale 29 novembre 2019, n. 21, art. 30(1), Supplemento ordinario n. 36, p. 13.",
+        "url": "https://bur.regione.fvg.it/newbur/downloadPDF?doc=0&name=2019%2F12%2F04%2Fso+36_noLEGAL.pdf#page=13",
+        "sha256": "a6266e9357ab64fac8805c493040f5a0b9f21c84c2f2adf860f94cf5e0fa93db",
+        "vintage": "2019-12-04",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      },
+      {
+        "agency": "Città metropolitana di Roma Capitale",
+        "title": "Cenni storici: trasferimento del territorio della Provincia di Roma alla Città metropolitana.",
+        "url": "https://geoportale.cittametropolitanaroma.it/index.php/citta-metropolitana-cifre/cenni-storici",
+        "sha256": "a807b1e70c47ca405640f448eb698bb926ae9769e643469c5c99c3b3636741e4",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      },
+      {
+        "agency": "Città metropolitana di Roma Capitale",
+        "title": "Il territorio: 121 comuni, incluso Roma Capitale.",
+        "url": "https://geoportale.cittametropolitanaroma.it/citta-metropolitana-cifre/il-territorio",
+        "sha256": "888c16a21914b368ba3e870df63d0408462870a4552b4cf2165295c271bb7c6a",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      },
+      {
+        "agency": "Città metropolitana di Reggio Calabria",
+        "title": "Consiglio metropolitano: 97 comuni della provincia originaria.",
+        "url": "https://cittametropolitana.rc.it/pagina189750_consiglio-metropolitano.html",
+        "sha256": "8e12ee26edc7d584dcebd09025b592718a2d7b02d704e4d5be864f58ca0facf4",
+        "retrieved": "2026-12-01",
+        "scope": "Evidence of the territorial extent of the successor area; cited by reference."
+      }
+    ]
+  },
+  "place-us-census-verified-area-views": {
+    "agency": "U.S. Census Bureau, Geography Division",
+    "attribution": "TIGERweb, American Community Survey 2025 place, county and state boundaries. Each original city position and every exactly located POD venue were independently checked against the official place and county.",
+    "url": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html",
+    "vintage": "2025-01-01",
+    "retrieved": "2026-12-01",
+    "frozen_responses": 162,
+    "response_inventory_sha256": "6d1f442d5025c0d6159e316747ac596252ceaa8147feb72ec39f19148b55aabe",
+    "selection": "Navigator views with identical independently confirmed incorporated city, county and state are grouped. The view with the most verified venue positions is preferred. Source-state spelling breaks ties. Separate views retain the records of their own organ sites."
+  },
+  "place-austrian-register-and-boundary": {
+    "agency": "Statistik Austria; Land Tirol",
+    "attribution": "Datenquelle: Statistik Austria – data.statistik.gv.at; Land Tirol, Gemeindeverzeichnis.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "file": "at.json",
+        "sha256": "ea6a354d047bd80d4607905ab1a72234f36a3229b8ed106e07851972e560f04a",
+        "url": "https://www.statistik.at/gs-open/GEODATA/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEODATA%3ASTATISTIK_AUSTRIA_GEM_20260101&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&cql_filter=g_id%3D%2770416%27"
+      }
+    ],
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "transformation": "Municipal codes, names and boundaries verified the original place coordinates and the coordinates of the organ sites assigned to each Navigator municipality. The crosswalk contains links and evidence references.",
+    "url": "https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1",
+    "vintage": "2026-01-01"
+  },
+  "place-official-german-register": {
+    "agency": "Bundesamt für Kartographie und Geodäsie; Statistische Ämter des Bundes und der Länder",
+    "attribution": "© BKG (2026) CC BY 4.0; Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf. Gemeindeverzeichnis: Statistische Ämter des Bundes und der Länder.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "file": "german-pages/09478127.html",
+        "record_label": "Hochstadt a.Main",
+        "sha256": "90a48d51c5af9f2d56a2651d462b1ce09dffe6746794193d5ad8d4eb786c788a",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09478127"
+      },
+      {
+        "file": "bkg/09478127.json",
+        "sha256": "aed31bd93d333268c38e9bf15972f9f665c123912618606247e64cc25a50fb79",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709478127%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09479166.html",
+        "record_label": "Bad Weißenstadt, St",
+        "sha256": "e4ec4c8a4b2efd6cb08c44ccac8978965085f42d788b7a431f6f9539d2d0d2b0",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09479166"
+      },
+      {
+        "file": "bkg/09479166.json",
+        "sha256": "1e872aaebd6b7f7ed38c60a32065d711f3f0206b12494d6904127a8b2f60525b",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709479166%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09572135.html",
+        "record_label": "Höchstadt a.d.Aisch, St",
+        "sha256": "2884f0e96f78db2e5dcf7b189e4adf66fc7ca1b023acc862113e8cfe4b907174",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09572135"
+      },
+      {
+        "file": "bkg/09572135.json",
+        "sha256": "cd5b865e3c5bae2d98d3daa2b6121a497a89ab87e5a354ea164ba17fc16d1af0",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709572135%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09673153.html",
+        "record_label": "Ostheim v.d.Rhön, St",
+        "sha256": "ba272a1fd701caab63b836bac2b02da3eccba83856e6ac3a1864a73df822891d",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09673153"
+      },
+      {
+        "file": "bkg/09673153.json",
+        "sha256": "0f34d63db0bd5e774400067c6652e6bdd50cdee156f41a0d0edf0c6753adb234",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709673153%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09673167.html",
+        "record_label": "Sondheim v.d.Rhön",
+        "sha256": "9aeccdc509aafab0f29d14a3e507b4d6a0377499e83988f29c6b193ef1e5cf6f",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09673167"
+      },
+      {
+        "file": "bkg/09673167.json",
+        "sha256": "4f009673fbae8d82469f7f5794d867020241c8be1c202c75a0fc57161dfc784f",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709673167%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09774162.html",
+        "record_label": "Neuburg a.d.Kammel, M",
+        "sha256": "2428472b87a19a2283c1d3b3cf01753ebad588683da8e1235ed2edc1d4eeb332",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09774162"
+      },
+      {
+        "file": "bkg/09774162.json",
+        "sha256": "c813666e9bf7656f61188450cd2e9fc35f006f0883a992923baa8faa6f2f02e1",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709774162%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09779197.html",
+        "record_label": "Oettingen i.Bay., St",
+        "sha256": "40410ffc7afbe30792d06ff0f72cc43799ee243755a2416ec421c03bedcc5b73",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09779197"
+      },
+      {
+        "file": "bkg/09779197.json",
+        "sha256": "397af74ef15323fbed94358caf48dcaa93786f0aed9739f37903ae8c90f5d91d",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709779197%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/06413000.html",
+        "record_label": "Offenbach am Main, Stadt",
+        "sha256": "5078898772c14a93214f1da219b06d07a9dbe89ed9f878033b192ddea587bf6a",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/06413000"
+      },
+      {
+        "file": "offenbach-county.json",
+        "sha256": "3f4e03ad870e3dfe6aaa8f851f6ea5a676b9a86a4482dac7212bb4ef8a78fa5d",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_krs&cql_filter=ags+LIKE+%2706413%25%27&propertyName=ags%2Cgen%2Cbez%2Cade%2Clkz&outputFormat=application%2Fjson"
+      },
+      {
+        "file": "bkg/06413000.json",
+        "sha256": "9982c43149f957118e6b8bc18d35158d351d312ae4c8db2c83633056b1c57c72",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2706413000%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/06433012.html",
+        "record_label": "Rüsselsheim am Main, Stadt",
+        "sha256": "f8517f2b306d61bbae165e35d4f1fed380d53935cd43d4adb531a87e888e3eaa",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/06433012"
+      },
+      {
+        "file": "bkg/06433012.json",
+        "sha256": "a7dbf2c782b6c57536ae250076d889d5e4ccce83dc25ae74e56fee5c10ec9cd7",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2706433012%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/06533009.html",
+        "record_label": "Limburg a. d. Lahn, Kreisstadt",
+        "sha256": "fe973953d884df31096617d017fed936f171e58133d9a71766664a70d66c4fdc",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/06533009"
+      },
+      {
+        "file": "bkg/06533009.json",
+        "sha256": "73cc2ccc626c7a1110100fbf359d117cfcd5cb6b8cbbff8d0e97acdb8d2a88ce",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2706533009%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/14523370.html",
+        "record_label": "Schöneck/Vogtl., Stadt",
+        "sha256": "bb1edf48e844e3f238aca1383f21508a4b73092d64a7abfc132b9206196ac605",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/14523370"
+      },
+      {
+        "file": "bkg/14523370.json",
+        "sha256": "c496965e79fb939919326b6ca6f0df98237cec362100349ad2f6d05790f3615f",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2714523370%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      },
+      {
+        "file": "german-pages/09371113.html",
+        "record_label": "Auerbach i.d.OPf., St",
+        "sha256": "32ac6d0f38c7ea612d05dab1932fe69a69d8174dacd7433f2080b21717dad2cb",
+        "url": "https://www.statistikportal.de/de/gemeindeverzeichnis/09371113"
+      },
+      {
+        "file": "bkg/09371113.json",
+        "sha256": "c255a042485483968320b88e4c803812a5586d94e3cbcbd46c98c6f5a8a9298c",
+        "url": "https://sgx.geodatenzentrum.de/wfs_vg25?service=WFS&version=2.0.0&request=GetFeature&typeNames=vg25_gem&cql_filter=ags%3D%2709371113%27&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84"
+      }
+    ],
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "transformation": "Municipal codes, names and boundaries verified the original place coordinates and the coordinates of the organ sites assigned to each Navigator municipality. The crosswalk contains links and evidence references.",
+    "url": "https://gdz.bkg.bund.de/index.php/default/open-data/wfs-verwaltungsgebiete-1-25-000-stand-31-12-wfs-vg25.html",
+    "vintage": "2025-12-31 (VG25); current municipal profiles retrieved 2026-12-01"
+  },
+  "place-official-italian-municipality-register": {
+    "agency": "Istituto nazionale di statistica (Istat); Comune di Reggio Emilia",
+    "attribution": "Istat, Confini delle unità amministrative a fini statistici, 1 gennaio 2026 (CC BY 4.0). Comune di Reggio Emilia, municipal statistics.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "file": "istat-2026-g.zip",
+        "sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
+        "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip"
+      }
+    ],
+    "terms": "https://www.istat.it/note-legali/",
+    "transformation": "Municipal codes, names and boundaries verified the original place coordinates and the coordinates of the organ sites assigned to each Navigator municipality. The crosswalk contains links and evidence references.",
+    "url": "https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/",
+    "vintage": "2026-01-01"
+  },
+  "place-swiss-register-and-boundary": {
+    "agency": "Federal Office of Topography swisstopo; Federal Statistical Office; Kanton Zürich",
+    "attribution": "©swisstopo. Swiss Federal Statistical Office, official municipality register; Kanton Zürich, Bezirk Andelfingen.",
+    "retrieved": "2026-12-01",
+    "source_files": [
+      {
+        "file": "ch.json",
+        "sha256": "d29383cdc9e280293c4cc120449fbad0023c759155d62dfd91febd90041b9786",
+        "url": "https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill/38?geometryFormat=geojson&sr=4326"
+      }
+    ],
+    "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+    "transformation": "Municipal codes, names and boundaries verified the original place coordinates and the coordinates of the organ sites assigned to each Navigator municipality. The crosswalk contains links and evidence references.",
+    "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d",
+    "vintage": "2026-01-01"
+  }
+}

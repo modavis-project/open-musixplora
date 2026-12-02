@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "archive": {
+      "description": "ZIP filename in native/ or a future deposit.",
+      "pattern": "^records-[0-9]{4}\\.zip$",
+      "type": "string"
+    },
+    "bytes": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "id": {
+      "description": "Exact original ID; case and whitespace are significant.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "member": {
+      "description": "Literal member name in that ZIP. Encode once when used in a URL.",
+      "type": "string"
+    },
+    "sha256": {
+      "description": "SHA-256 of exact uncompressed member bytes, including final newline.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "type": {
+      "description": "Catalogue family as given by profile.type.",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "archive",
+    "member",
+    "bytes",
+    "sha256"
+  ],
+  "title": "openMusiXplora record location, version 1",
+  "type": "object"
+}

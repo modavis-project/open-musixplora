@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this entry for the openMusiXplora software. For research data, cite the version DOI of the data edition and the original musiXplora identifier."
+type: software
+title: "openMusiXplora"
+authors:
+  - family-names: Ukolov
+    given-names: Dominik
+    affiliation: "Digital Humanities, Friedrich-Schiller-University Jena"
+    orcid: "https://orcid.org/0000-0002-7904-3892"
+repository-code: "https://github.com/modavis-project/open-musixplora"
+url: "https://musixplora.modavis.org/"
+license: Apache-2.0
+references:
+  - type: data
+    title: "openMusiXplora · Datenausgabe 1 / Data Edition 1"
+    authors:
+      - family-names: Ukolov
+        given-names: Dominik
+        affiliation: "Digital Humanities, Friedrich-Schiller-University Jena"
+        orcid: "https://orcid.org/0000-0002-7904-3892"
+    version: "1"
+    doi: "10.5281/zenodo.24567547"

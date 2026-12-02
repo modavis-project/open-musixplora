@@ -1,0 +1,82 @@
+{
+  "instrument": {
+    "original_id": "4013925",
+    "inventory_id": "MIMUL 3925",
+    "catalogue": "https://musixplora.modavis.org/version/1/id/4013925"
+  },
+  "source_audio": {
+    "doi": "https://doi.org/10.5281/zenodo.22147176",
+    "version": "0.5.0-rc.1",
+    "carrier": "https://zenodo.org/records/22147176/files/Kinoorgel-4013925-preservation-0.5.0-rc.1.vao"
+  },
+  "documentation": {
+    "doi": "https://doi.org/10.5281/zenodo.22658924",
+    "version": "0.5.0-rc.2",
+    "manifest_sha256": "dca6fc84c5854a26cc16169d89f0c33a2007a753ae3a66d0cfdd3dac417dd313"
+  },
+  "attribution": {
+    "recording_and_production": "Dominik Ukolov",
+    "measurements": "Philipp Hosbach",
+    "project_coordination": "Heike Fricke",
+    "project_leadership": "Josef Focht",
+    "projects": [
+      "TASTEN",
+      "DISKOS"
+    ],
+    "institution": "Musikinstrumentenmuseum der Universität Leipzig",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None. Unchanged published Opus listening versions."
+  },
+  "samples": [
+    {
+      "file": "tibia-clausa-8.opus",
+      "register": "Tibia clausa 8′",
+      "played_midi_note": 60,
+      "sounding_midi_note": 60,
+      "rank": "Tibia",
+      "mapping_id": "urn:musixplora:4013925:kinoorgel:mapping:register:11:note:60",
+      "realization_id": "urn:musixplora:4013925:kinoorgel:realization:a965556adf4c24dc87401403",
+      "source_member": "payload/derived-audio/mobile/Audio/Pfeifen/Tibia Clausa 8/Output/reg11_60.opus",
+      "byte_range_inclusive": [
+        602707186,
+        602769706
+      ],
+      "sha256": "3d5a578935dc9f9b67541152ac11582523ecee0849c2bccebff8f4397b6e06c8",
+      "bytes": 62521,
+      "media_type": "audio/ogg",
+      "codec": "Opus",
+      "channels": 2,
+      "sample_rate_hz": 48000,
+      "duration_seconds": 8.0065
+    },
+    {
+      "file": "still-gedeckt-16.opus",
+      "register": "Still gedeckt 16′",
+      "played_midi_note": 60,
+      "sounding_midi_note": 48,
+      "rank": "Tibia",
+      "mapping_id": "urn:musixplora:4013925:kinoorgel:mapping:register:01:note:60",
+      "realization_id": "urn:musixplora:4013925:kinoorgel:realization:338c0a35b5a0b17e4e01e3a7",
+      "source_member": "payload/derived-audio/mobile/Audio/Pfeifen/Still gedeckt 16/Output/reg1_60.opus",
+      "byte_range_inclusive": [
+        598532434,
+        598589786
+      ],
+      "sha256": "3791dd697d32a42f8b260d8054db408300ce8608d4bcabfe6fceb56e562d7f8f",
+      "bytes": 57353,
+      "media_type": "audio/ogg",
+      "codec": "Opus",
+      "channels": 2,
+      "sample_rate_hz": 48000,
+      "duration_seconds": 8.0065
+    }
+  ],
+  "availability": {
+    "scope": "local_listening_copies",
+    "checked_on": "2026-11-25",
+    "method": "Local byte length and SHA-256 verified for both listening copies.",
+    "relation": "listening_sample_of_instrument",
+    "catalogue_edition": 1
+  }
+}
