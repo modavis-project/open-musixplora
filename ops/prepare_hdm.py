@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sys
 import tempfile
 from zipfile import ZipFile
 
@@ -17,6 +18,9 @@ from hdm.collection import COLLECTION_PROFILE, write_index
 from hdm.graph import physical_id
 from hdm.package import DESCRIPTOR, build_package, member_id, write_manifest
 from hdm.schema import PROFILE, validate_shacl
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from edition_credits import hdm_credits
 from edition_dates import EDITION_ID, EXPECTED_FREQUENCY, PUBLICATION_DATE, SOURCE_DATA_CUTOFF

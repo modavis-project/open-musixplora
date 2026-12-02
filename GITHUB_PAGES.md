@@ -4,7 +4,7 @@ Portable serves Edition 1 from ordinary static files. Both languages, catalogue 
 
 ## Stage the reviewed edition locally
 
-Use Python 3.11 or later. The complete transport ZIP is **849,590,358 bytes** and unpacks to **923,130,619 bytes** before filesystem overhead. Its public edition metadata, German and English guides and record citations use the official release date of 1 December 2026. The edition description records the source-data cutoff of 13 July 2026 and the expected annual schedule. The edition page links to `edition-description-current.json`, which also distinguishes the creator of openMusiXplora from the editor and contributors of the Leipzig source. The public-link mode also adds publication details. Use a new directory on a volume with enough space. The repository includes the [edition file inventory](edition/1/files.json). The staging command reads its checksums and checks the Navigator revision, edition, Portable index, publication mode and site size.
+Use Python 3.11 or later. Allow about 850 MB for the transport ZIP and a further 925 MB for the extracted site, plus filesystem overhead. Its public edition metadata, German and English guides and record citations use the official release date of 1 December 2026. The edition description records the source-data cutoff of 13 July 2026 and the expected annual schedule. The edition page links to `edition-description-current.json`, which also distinguishes the creator of openMusiXplora from the editor and contributors of the Leipzig source. The public-link mode also adds publication details. Use a new directory on a volume with enough space. The repository includes the [edition file inventory](edition/1/files.json). The staging command reads its checksums and checks the Navigator revision, edition, Portable index, publication mode and site size.
 
 ```sh
 python3 ops/prepare_pages.py dist/portable --archive /path/to/openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip
@@ -13,7 +13,13 @@ python3 ops/github_pages.py serve dist/portable --project open-musixplora --port
 
 Open [the project preview](http://127.0.0.1:5522/open-musixplora/). For example, [the Bédos record](http://127.0.0.1:5522/open-musixplora/version/1/record.html?lang=en&id=b3875) includes separate links for his original MODAVIS identifier and his detailed Navigator profile. Use the actual publishing repository name after `--project` to rehearse a different prefix. Use `--project ''` to rehearse a custom domain hosted at the origin root.
 
-With a local copy of the archived Zenodo files, use `--from-dir /path/to/edition-files` in place of `--archive`. The command stages the exact reviewed edition. A predecessor ZIP, a small overlay, a partial download or a package without the edition's Navigator revision fails verification. Before publication, the edition page offers verified local copies of the deposit guide and HDM root, alongside its own data and individual JSON downloads. Paths within the copied descriptor refer to the Zenodo deposit layout. The archive's SHA-256 is `29c1bfd2050386d79e74a190a460457ef6ae16cd65bfb31e1a8dfe98fe112456`.
+With a local copy of the archived Zenodo files, use `--from-dir /path/to/edition-files` in place of `--archive`. The command stages the exact reviewed edition. A predecessor ZIP, a small overlay, a partial download or a package without the edition's Navigator revision fails verification. Before publication, the edition page offers verified local copies of the deposit guide and HDM root, alongside its own data and individual JSON downloads. Paths within the copied descriptor refer to the Zenodo deposit layout. To check a ZIP by hand, read its filename, byte count and SHA-256 directly from the pinned inventory in this checkout. This command works offline.
+
+```sh
+python3 ops/edition_download.py describe openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip
+```
+
+Compare the printed `sha256` with the digest of the local ZIP (`shasum -a 256` on macOS or `sha256sum` on Linux). The staging command performs the same check automatically.
 
 ## Public archive links
 

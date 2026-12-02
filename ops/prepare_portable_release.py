@@ -55,6 +55,9 @@ def api_metadata(version):
     editions = read(directory / release["editions"])
     changes[release["edition_description"]] = description
     changes[release["editions"]] = editions
+    openapi = read(directory / release["api"])
+    openapi["components"]["schemas"]["EditionResponsibilities"] = read(ROOT / "web/api-schemas.json")["EditionResponsibilities"]
+    changes[release["api"]] = openapi
     description["responsibilities"] = responsibilities()
     for edition in [release["edition"], description["edition"], *editions["editions"]]:
         edition.update(public_dates(edition))

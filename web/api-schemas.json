@@ -2028,7 +2028,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Members named in the Leipzig project directory on team_list_date."
           },
           "team_list_date": {
             "type": "string",
@@ -2037,6 +2038,47 @@
           "source": {
             "type": "string",
             "format": "uri-reference"
+          },
+          "people": {
+            "type": "array",
+            "description": "The editor of the original musiXplora and its credited contributors from the editorial register and Leipzig project directory.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "given_name": {
+                  "type": "string"
+                },
+                "family_name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "editor",
+                    "source_project_contributor"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Edition-specific catalogue entry for this individual."
+                },
+                "identifier": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "ORCID or GND authority URI."
+                }
+              },
+              "required": [
+                "name",
+                "given_name",
+                "family_name",
+                "role"
+              ]
+            }
           }
         }
       },
@@ -2072,6 +2114,32 @@
           "orcid": {
             "type": "string",
             "format": "uri-reference"
+          }
+        }
+      },
+      "edition_creator": {
+        "type": "object",
+        "description": "Creator responsible for the openMusiXplora data edition.",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "given_name": {
+            "type": "string"
+          },
+          "family_name": {
+            "type": "string"
+          },
+          "affiliation": {
+            "type": "string"
+          },
+          "orcid": {
+            "type": "string",
+            "format": "uri"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
           }
         }
       }

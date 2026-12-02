@@ -58,4 +58,4 @@ Start with the [bilingual deposit guide](edition/1/START-HERE.md) and the [HDM r
 
 ## Citation and rights
 
-Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena) is the creator of openMusiXplora. Josef Focht edited the original musiXplora at the Musikinstrumentenmuseum der Universität Leipzig. The project-owned software is available under Apache-2.0. Research data, photographs and sound recordings carry their own terms. [Citation](CITATION.cff) · [Rights and attribution](RIGHTS.md) · [Original project team](https://fdhl.info/dh-projekte/)
+Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena) is the creator of openMusiXplora. Josef Focht edited the original musiXplora at the Musikinstrumentenmuseum der Universität Leipzig. The project-owned software is available under Apache-2.0. Research data, photographs and sound recordings carry their own terms. [Citation](CITATION.cff) · [Rights and attribution](RIGHTS.md) · [Leipzig source-project credits](edition/1/ro-crate-metadata.json)

@@ -403,9 +403,9 @@
     },
     {
       "filename": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip",
-      "bytes": 849590358,
-      "sha256": "074132e83a05ac7ad81d330f242abe9bcf6d22425b54aacab106881d9fa9ec1f",
-      "checksum": "md5:616171822facc1f7586f96569d3f07e6"
+      "bytes": 849594554,
+      "sha256": "ee13d0ffd5c30817d281605f77afd7d1904b265fd351d99b954d938913e27653",
+      "checksum": "md5:805e5865cef1565e1db1ddcd7f1b5f73"
     }
   ],
   "file_access": "After publication use https://zenodo.org/api/records/24567547/files/{filename}/content. Percent-encode the filename as one path component.",
@@ -414,9 +414,9 @@
   "preservation_files": [
     {
       "filename": "START-HERE.md",
-      "bytes": 4995,
-      "sha256": "4287df5f3e38fb89b17e71a111d6cd2efd3fb0c7a9194310387d1263fc650177",
-      "checksum": "md5:c3ba32ef58ad16dbd15ea13609257412"
+      "bytes": 5250,
+      "sha256": "586b28aafa6b6044c19768deaea173b3bc36ebc1bca3b06e43228a58d3c16618",
+      "checksum": "md5:da96fc5ed9165b56a4a7c730a4ba3521"
     },
     {
       "filename": "hdm-collection-index.jsonl.gz",

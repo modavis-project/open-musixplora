@@ -132,16 +132,21 @@ class PreparePagesTests(unittest.TestCase):
                 self.assertEqual(archived.read_bytes(), b'{"responsibilities": {}}')
                 site = json.loads((root / "site.json").read_bytes())
                 current = json.loads((root / site["editionDescription"]).read_bytes())
-                self.assertEqual(len(current["responsibilities"]["source_catalogue"]["people"]), 12)
+                self.assertEqual(len(current["responsibilities"]["source_catalogue"]["people"]), 52)
+                source = current["responsibilities"]["source_catalogue"]
+                self.assertEqual((len(source["team_as_listed"]), source["team_list_date"]), (12, "2022-12-19"))
+                self.assertNotIn("Fojan Gharibnejad", source["team_as_listed"])
                 self.assertEqual("version_doi" in current, published)
                 for lang in ("de", "en"):
                     page = (root / f"edition-description-{lang}.html").read_text()
                     self.assertIn(AFFILIATION, page)
+                    self.assertIn("Shafagh Aghaei", page)
+                    self.assertIn(f'./record.html?lang={lang}&amp;id=g1997', page)
                     self.assertIn(f'./record.html?lang={lang}&amp;id=f0394', page)
                     structured = json.loads(re.search(r'<script[^>]*>(.*?)</script>', page).group(1))
                     self.assertEqual(structured["creator"]["@id"], ORCID)
                     self.assertEqual(structured["isBasedOn"][0]["editor"]["name"], "Josef Focht")
-                    self.assertEqual(len(structured["isBasedOn"][0]["contributor"]), 11)
+                    self.assertEqual(len(structured["isBasedOn"][0]["contributor"]), 51)
                     self.assertEqual(structured["isBasedOn"][1]["identifier"], "places")
 
     def test_draft_preparation_links_to_verified_local_deposit_documentation(self):

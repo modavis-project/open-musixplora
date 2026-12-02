@@ -129,7 +129,7 @@ class EditionDescriptionTests(unittest.TestCase):
             metadata = schema_org(d, "en")
             self.assertEqual(metadata["creator"]["@id"], "https://orcid.org/0000-0002-7904-3892")
             self.assertEqual(metadata["isBasedOn"][0]["editor"]["name"], "Josef Focht")
-            self.assertEqual(len(metadata["isBasedOn"][0]["contributor"]), 11)
+            self.assertEqual(len(metadata["isBasedOn"][0]["contributor"]), 51)
             self.assertIn("Digital Humanities, Friedrich-Schiller-University Jena", summary_html(d, "en"))
             self.assertNotIn("license", schema_org(d, "en"))
             self.assertEqual(

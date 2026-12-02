@@ -70,7 +70,13 @@ class FrozenPortableTests(unittest.TestCase):
             self.assertEqual((site / "version/1/edition-snapshot.json").read_bytes(), local)
             current = json.loads((site / "version/1/edition-description-current.json").read_bytes())
             self.assertEqual(current["version_doi"], release["version_doi"])
-            self.assertEqual(len(current["responsibilities"]["source_catalogue"]["people"]), 12)
+            representations = site / "version/1/representations"
+            manifest = json.loads((representations / "release.json").read_bytes())
+            api = json.loads((representations / manifest["api"]).read_bytes())
+            schemas = Path(prepare_pages.__file__).resolve().parents[1] / "web/api-schemas.json"
+            live_schema = json.loads(schemas.read_bytes())["EditionResponsibilities"]
+            self.assertEqual(api["components"]["schemas"]["EditionResponsibilities"], live_schema)
+            self.assertEqual(len(current["responsibilities"]["source_catalogue"]["people"]), 52)
             self.assertEqual(current["edition"]["issued"], "2026-12-01")
             self.assertEqual(current["edition"]["source_data_cutoff"], "2026-07-13")
             self.assertEqual(current["edition"]["expected_frequency"], "annual")

@@ -6,7 +6,7 @@
 
 Offizielles Erscheinungsdatum der Datenausgabe 1 ist der **1. Dezember 2026**. Stichtag für den übernommenen Leipziger musiXplora-Datenbestand ist der **13. Juli 2026**. Weitere Datenausgaben sind jährlich vorgesehen. Der 20. November 2026 in den technischen Verzeichnissen bezeichnet den früheren internen Datenstand.
 
-Datenausgabe und Software: Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena). Herausgeber des ursprünglichen musiXplora am Musikinstrumentenmuseum der Universität Leipzig: Josef Focht. Die weiteren Mitwirkenden sind im HDM-Dokument verzeichnet.
+Datenausgabe und Software: Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena). Herausgeber des ursprünglichen musiXplora am Musikinstrumentenmuseum der Universität Leipzig: Josef Focht. Der HDM-Datensatz zum ursprünglichen musiXplora nennt 51 weitere Mitwirkende. Die Namen sind im Leipziger Bearbeiterverzeichnis (F39) oder im Projektverzeichnis für musiXplora belegt.
 
 Für die gesamte Datenausgabe zitieren Sie die Versions-DOI. Für einen einzelnen Eintrag geben Sie zusätzlich die originale musiXplora-Kennung an. Die Datenausgabe umfasst 221.004 einzeln abrufbare JSON-Datensätze in 31 ZIP-Dateien. Der zusätzliche Abgleich mit MODAVIS Navigator ist als eigene Komponente dokumentiert. Bei 22 Personen wurden Angaben zu Geburtsdatum und Geburtsort im öffentlichen Datenbestand geschützt.
 
@@ -22,7 +22,7 @@ Die nativen Verzeichnisse `record-locations.jsonl.gz` und `index.json` bleiben f
 
 The official release date of Data Edition 1 is **1 December 2026**. The cutoff for the original Leipzig musiXplora source data is **13 July 2026**. Further data editions are expected annually. The date 20 November 2026 in the technical indexes identifies an earlier internal snapshot.
 
-Data edition and software: Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena). Josef Focht edited the original musiXplora at the Musikinstrumentenmuseum der Universität Leipzig. The HDM descriptor credits the other members of the Leipzig team.
+Data edition and software: Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena). Josef Focht edited the original musiXplora at the Musikinstrumentenmuseum der Universität Leipzig. The HDM description of the original musiXplora credits 51 other contributors. Their names are documented in the Leipzig editorial register (F39) or in the project directory entry for musiXplora.
 
 Cite the version DOI for the edition and include the original musiXplora identifier when citing one item. The edition contains 221,004 individual JSON records in 31 ZIP files. The MODAVIS Navigator reconciliation is documented in a separate supplement. Birth date and birthplace information was protected in the public data for 22 people.
 

@@ -117,6 +117,6 @@ file from every ZIP to verify the member URLs. Pass the resulting receipt to
 description and record citations, including RIS. Direct member links appear only with
 a verified native ZIP layout. Local verified downloads remain available on the site.
 
-At the next six- or twelve-month review, issue a new numbered edition if the research
+At the next annual review, issue a new numbered edition if the research
 data changed. Prepare a fresh Zenodo version and plan for that edition. Keep the
 previous version URLs, index files, archive checksums and citations accessible.

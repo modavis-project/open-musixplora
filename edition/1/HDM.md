@@ -2,7 +2,7 @@
 
 The version DOI `10.5281/zenodo.24567547` identifies Data Edition 1. Its top-level `ro-crate-metadata.json` describes the deposited files, their rights and their relationships. A copy of the descriptor and an independent file containing its SHA-256 are distributed with this repository. [Edition archive guide](README.md) · [Descriptor pins](descriptor-pins.json)
 
-The root credits Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena) as the creator of this preservation edition. Its source is a separately described Leipzig project. That source credits its editor Josef Focht and the members of the original project team. The graph links documented person identifiers to their corresponding agents. [Source project register](https://fdhl.info/dh-projekte/)
+The root identifies Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena) as the creator of this preservation edition. The graph node `#leipzig-musixplora` credits Josef Focht as editor of the original project and 51 people as contributors. The names come from the Leipzig editorial register (F39) and the project directory entry for musiXplora. The node for the 2022 directory entry records its own list of twelve team members under `mentions`. Verified authority and musiXplora identifiers link to the corresponding people. [Leipzig project directory](https://fdhl.info/dh-projekte/)
 
 ## Release dates and source coverage
 

@@ -44,6 +44,31 @@ class EditionHDMTests(unittest.TestCase):
 
 
 class FrozenDescriptorTests(unittest.TestCase):
+    def test_graph_preserves_all_credited_people_and_the_dated_directory(self):
+        from edition_credits import ORCID, SOURCE, credits_schema, hdm_credits, responsibilities
+
+        source = responsibilities()["source_catalogue"]
+        people = source["people"]
+        root, nodes, _ = hdm_credits()
+        graph = {node["@id"]: node for node in nodes}
+        self.assertEqual(root["creator"]["@id"], ORCID)
+        self.assertEqual(len(nodes), len(graph))
+        subject = graph["#leipzig-musixplora"]
+        self.assertEqual(graph[subject["editor"]["@id"]]["name"], "Josef Focht")
+        names = {graph[item["@id"]]["name"] for item in subject["contributor"]}
+        self.assertEqual(len(names), 51)
+        self.assertEqual(names, {p["name"] for p in people if p["role"] == "source_project_contributor"})
+        self.assertEqual(names, {p["name"] for p in credits_schema()["source"]["contributor"]})
+        self.assertTrue({"Peng Li", "Si Li", "Shafagh Aghaei", "Fojan Gharibnejad"} <= names)
+        self.assertNotIn("Dominik Ukolov", names)
+        self.assertEqual([graph[v["@id"]]["name"] for v in graph[SOURCE]["mentions"]], source["team_as_listed"])
+
+        descriptor = Path(__file__).resolve().parents[1] / "edition/1/ro-crate-metadata.json"
+        frozen = {node["@id"]: node for node in json.loads(descriptor.read_bytes())["@graph"]}
+        for ident, current in graph.items():
+            for field, value in current.items():
+                self.assertEqual(frozen[ident][field], value, f"{ident} {field}")
+
     def test_official_dates_and_series_scope(self):
         from edition_dates import EXPECTED_FREQUENCY, PUBLICATION_DATE, SOURCE_DATA_CUTOFF, SNAPSHOT_ISSUED
 
