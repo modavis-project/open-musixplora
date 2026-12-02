@@ -19,6 +19,7 @@ from hdm.package import DESCRIPTOR, build_package, member_id, write_manifest
 from hdm.schema import PROFILE, validate_shacl
 
 from edition_credits import hdm_credits
+from edition_dates import EDITION_ID, EXPECTED_FREQUENCY, PUBLICATION_DATE, SOURCE_DATA_CUTOFF
 
 INDEX = 'hdm-collection-index.jsonl.gz'
 INVENTORY = 'EDITION-1-FILES.json'
@@ -27,7 +28,8 @@ LOCATOR = 'record-locations.jsonl.gz'
 NAMESPACE = 'https://musixplora.modavis.org/id/'
 EDITION_URL = 'https://musixplora.modavis.org/version/1'
 GROUPS = ('source_edition_files', 'navigator_and_portable_files')
-EDITION = 'ed-3d4263b7e07af35d2133'
+EDITION = EDITION_ID
+ANNUAL = 'http://publications.europa.eu/resource/authority/frequency/ANNUAL'
 EXCLUDED = [INVENTORY, DESCRIPTOR]
 EXTERNAL_SNAPSHOT_FILES = {'index.json', 'native/native-manifest.json', 'vocabulary.json',
                            'external-concordance.csv.gz', 'relationships.nt.gz', 'place-snapshot.zip', LOCATOR}
@@ -91,6 +93,8 @@ def collection_rows(path, shards, expected_types):
 
 def revised_inventory(source, preservation):
     return {**source, 'format': 'openMusiXplora-edition-deposition/2',
+            'edition': {**source['edition'], 'issued': PUBLICATION_DATE},
+            'source_data_cutoff': SOURCE_DATA_CUTOFF, 'expected_frequency': EXPECTED_FREQUENCY,
             'preservation_files': sorted(preservation, key=lambda row: row['filename']),
             'excluded_from_inventory': EXCLUDED,
             'inventory_scope': 'Stored bytes of all deposited files except EDITION-1-FILES.json and ro-crate-metadata.json. The HDM root covers this inventory and all other payloads. Obtain the root checksum independently from the repository file listing or a trusted release receipt.'}
@@ -238,7 +242,15 @@ def graph_plan(stage, invoice, pins, snapshot, shards):
     portable = next(k for k in pins if k.startswith('openMusiXplora-Portable-'))
     entities.extend(portable_renditions(stage, portable))
     entities += [{'@id': '#edition', '@type': 'CreativeWork', 'name': 'openMusiXplora Data Edition 1',
-                   'identifier': EDITION, 'dct:issued': invoice['edition']['issued'], **subject_credits},
+                   'identifier': EDITION, 'dct:issued': invoice['edition']['issued'],
+                   'additionalProperty': ref('#source-data-cutoff'), 'isPartOf': ref('#edition-series'), **subject_credits},
+                  {'@id': '#source-data-cutoff', '@type': 'PropertyValue', 'propertyID': 'source_data_cutoff',
+                   'name': 'musiXplora source-data cutoff', 'value': invoice['source_data_cutoff'],
+                   'description': 'Cutoff for the original Leipzig musiXplora data included in this edition.'},
+                  {'@id': '#edition-series', '@type': ['CreativeWorkSeries', 'http://www.w3.org/ns/dcat#DatasetSeries'],
+                   'name': 'openMusiXplora data editions', 'dct:accrualPeriodicity': ref(ANNUAL),
+                   'description': 'Further editions are expected annually.'},
+                  {'@id': ANNUAL, '@type': 'DefinedTerm', 'name': 'Annual', 'termCode': 'ANNUAL'},
                   {'@id': '#kinoorgel', '@type': 'Thing', 'name': 'Kinoorgel', 'identifier': '4013925', 'url': ref(kino)},
                   {'@id': kino, '@type': 'WebPage', 'name': 'Kinoorgel, Data Edition 1'},
                   {'@id': COLLECTION_PROFILE, '@type': ['CreativeWork', 'Profile'], 'name': 'HDM Collection Index 1.0.0'},
@@ -251,10 +263,14 @@ def graph_plan(stage, invoice, pins, snapshot, shards):
         plan[bundle]['memberMetadata'][member].update(mediaType=mime, roles=['derivative', 'delivery'])
         entities.append(rendition('kinoorgel-' + key, 'Kinoorgel: ' + label, key, member_id(bundle, member), subject='#kinoorgel'))
     return plan, {'root': {'identifier': 'https://doi.org/' + invoice['version_doi'],
-                           'version': '1', 'mainEntity': ref('#native-json'), **root_credits}, 'entities': entities}
+                           'version': '1', 'dct:issued': invoice['edition']['issued'],
+                           'additionalProperty': ref('#source-data-cutoff'), 'isPartOf': ref('#edition-series'),
+                           'mainEntity': ref('#native-json'), **root_credits}, 'entities': entities}
 
 
 def build(input_dir, reference, start_here, output, publication_date):
+    if publication_date.isoformat() != PUBLICATION_DATE:
+        raise ValueError(f'The official publication date of Data Edition 1 is {PUBLICATION_DATE}.')
     invoice = read_json(reference)
     pins = original_pins(invoice)
     allowed = pins.keys() | {INVENTORY, INDEX, DESCRIPTOR, START}
@@ -275,9 +291,12 @@ def build(input_dir, reference, start_here, output, publication_date):
             except OSError:
                 shutil.copyfile(source, stage / name)
         for name in (LOCATOR, 'edition-snapshot.json', 'native-manifest.json', 'dataset.json', 'external-concordance.json',
-                     'navigator-supplement-' + invoice['navigator_link_revision'] + '.json'):
+                     'edition.json', 'navigator-supplement-' + invoice['navigator_link_revision'] + '.json'):
             if inventory_entry(stage / name) != pins[name]:
                 raise ValueError(f'Input checksum mismatch: {name}')
+        registration = read_json(stage / 'edition.json')
+        if registration != {'number': 1, 'id': EDITION, 'issued': PUBLICATION_DATE}:
+            raise ValueError('The deposited edition registration disagrees with the official release date.')
         snapshot = read_json(stage / 'edition-snapshot.json')
         manifest = read_json(stage / 'native-manifest.json')
         shards = {row['name']: row['count'] for row in manifest['shards']}
@@ -292,9 +311,12 @@ def build(input_dir, reference, start_here, output, publication_date):
         edition_inventory = revised_inventory(invoice, new_pins)
         (stage / INVENTORY).write_text(json.dumps(edition_inventory, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         pins.update({row['filename']: row for row in [*new_pins, inventory_entry(stage / INVENTORY)]})
-        plan, metadata = graph_plan(stage, invoice, pins, snapshot, shards)
+        plan, metadata = graph_plan(stage, edition_inventory, pins, snapshot, shards)
         doc = build_package(stage, plan, name='openMusiXplora · Datenausgabe 1 / Data Edition 1',
-                            description='The Leipzig musiXplora data, native JSON, Linked Data distributions, Navigator reconciliation and the Portable reader. The source edition was issued on 20 November 2026.',
+                            description=('The Leipzig musiXplora data, native JSON, Linked Data distributions, Navigator reconciliation '
+                                         'and the Portable reader. The official release date of Data Edition 1 is '
+                                         f'{PUBLICATION_DATE}. The cutoff for the original musiXplora source data is '
+                                         f'{SOURCE_DATA_CUTOFF}. Further data editions are expected annually.'),
                             date_published=publication_date.isoformat(), license_id='#rights-components', metadata=metadata)
         nodes = {n['@id']: n for n in doc['@graph']}
         # v1.0.2 uses the 1.0 context and validators but emits a stale human-readable profile name.
@@ -326,7 +348,8 @@ def main():
     parser.add_argument('output_directory', type=Path, help='New directory beside input')
     parser.add_argument('--inventory', required=True, type=Path, help='Trusted Edition 1 inventory, revision 1 or 2')
     parser.add_argument('--start-here', required=True, type=Path, help='Approved, bilingual START-HERE.md')
-    parser.add_argument('--publication-date', required=True, type=date.fromisoformat, help='Publication date in the version-specific repository metadata, YYYY-MM-DD')
+    parser.add_argument('--publication-date', default=date.fromisoformat(PUBLICATION_DATE), type=date.fromisoformat,
+                        help='Official publication date of Data Edition 1, YYYY-MM-DD')
     args = parser.parse_args()
     print(json.dumps(build(args.input_directory, args.inventory, args.start_here, args.output_directory, args.publication_date), indent=2))
 

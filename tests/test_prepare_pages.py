@@ -51,6 +51,12 @@ class PreparePagesTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "draft"):
                     attach_public_links(site, release, {})
             self.assertEqual(path.read_bytes(), before)
+            dated = {**release, "edition": {**edition, "issued": "2026-12-01"}}
+            for wrong in ("2026-11-20", None):
+                with self.subTest(published_date=wrong), patch("ops.prepare_pages.zenodo_binding.version_metadata",
+                                                            return_value={"metadata": {"publication_date": wrong}}):
+                    with self.assertRaisesRegex(ValueError, "official edition date"):
+                        attach_public_links(site, dated, {})
             files = {}
             def describe(data):
                 return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}

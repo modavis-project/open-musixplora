@@ -78,7 +78,7 @@ python3 ops/publication.py publish editions "$candidate" \
 
 Changed scholarly data receives the next permanent number and becomes current. An independently issued correction follows the same rule. A new packaging of the same data is recorded under its original number. Its manifest and files have distinct URLs under `/version/{number}/packages/{fingerprint}/downloads/`. The original downloads keep their bytes. A repeat of the same fingerprint reuses its original registration. Staging or updating only the application leaves the selected edition intact.
 
-Review the data every six months. When the review finds no changes, record the actual review date and its outcome. This adds an entry to the edition history and retains the current number.
+Further data editions are expected annually. Review the data before assigning a new edition number. When the review finds no changes, record the actual review date and its outcome. This adds an entry to the edition history and retains the current number.
 
 ```sh
 python3 ops/publication.py review editions --issued "$review_date" \

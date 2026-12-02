@@ -44,6 +44,10 @@ class StageContextTests(unittest.TestCase):
         with stage.application_context(self.snapshot, self.visualizations, self.edition, self.catalogue) as (base, files):
             rows, _, _ = stage.inventory(base, files)
             names = {name for name, _, _ in rows}
+            for module in ("edition_dates.py", "edition_credits.py"):
+                self.assertIn(module, names)
+                self.assertIn("!/" + module, (base / ".dockerignore").read_text().splitlines())
+                self.assertIn(module, (base / "Dockerfile").read_text())
             self.assertEqual((base / filename).read_bytes(), (self.snapshot / stage.SNAPSHOT_FILES[-1]).read_bytes())
             self.assertIn(f"web/visualization-data/{self.edition}/sound-coverage.json", names)
             self.assertNotIn("public-data/unreviewed.txt", names)

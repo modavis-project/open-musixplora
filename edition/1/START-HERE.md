@@ -4,6 +4,8 @@
 
 ## Deutsch
 
+Offizielles Erscheinungsdatum der Datenausgabe 1 ist der **1. Dezember 2026**. Stichtag für den übernommenen Leipziger musiXplora-Datenbestand ist der **13. Juli 2026**. Weitere Datenausgaben sind jährlich vorgesehen. Der 20. November 2026 in den technischen Verzeichnissen bezeichnet den früheren internen Datenstand.
+
 Datenausgabe und Software: Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena). Herausgeber des ursprünglichen musiXplora am Musikinstrumentenmuseum der Universität Leipzig: Josef Focht. Die weiteren Mitwirkenden sind im HDM-Dokument verzeichnet.
 
 Für die gesamte Datenausgabe zitieren Sie die Versions-DOI. Für einen einzelnen Eintrag geben Sie zusätzlich die originale musiXplora-Kennung an. Die Datenausgabe umfasst 221.004 einzeln abrufbare JSON-Datensätze in 31 ZIP-Dateien. Der zusätzliche Abgleich mit MODAVIS Navigator ist als eigene Komponente dokumentiert. Bei 22 Personen wurden Angaben zu Geburtsdatum und Geburtsort im öffentlichen Datenbestand geschützt.
@@ -17,6 +19,8 @@ Für die gesamte Datenausgabe zitieren Sie die Versions-DOI. Für einen einzelne
 Die nativen Verzeichnisse `record-locations.jsonl.gz` und `index.json` bleiben für bestehende Anwendungen und Portable verfügbar. Das Dateiverzeichnis `EDITION-1-FILES.json` nennt seinen Prüfumfang ausdrücklich. Beachten Sie die Rechteangaben der einzelnen Bestandteile. Verweise auf externe Medien erteilen keine Nutzungsrechte an diesen Medien.
 
 ## English
+
+The official release date of Data Edition 1 is **1 December 2026**. The cutoff for the original Leipzig musiXplora source data is **13 July 2026**. Further data editions are expected annually. The date 20 November 2026 in the technical indexes identifies an earlier internal snapshot.
 
 Data edition and software: Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena). Josef Focht edited the original musiXplora at the Musikinstrumentenmuseum der Universität Leipzig. The HDM descriptor credits the other members of the Leipzig team.
 

@@ -5,11 +5,17 @@ import hashlib
 from http.client import IncompleteRead
 import json
 import re
+import sys
+from pathlib import Path
 import socket
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from edition_dates import same_registration
 
 if __package__:
     from .retain_edition import component_fingerprints
@@ -236,11 +242,11 @@ def verify(root, entry, rid, version_doi, index_sha256):
     if index_file["sha256"] != index_sha256 or len(raw) != index_file["bytes"]:
         raise ValueError("Published index differs from its reviewed SHA-256 or recorded length")
     index = json.loads(raw)
-    expected = {"id": root.name, "issued": entry["issued"], "number": entry["number"],
-                "catalogue": json.loads((root / "downloads/manifest.json").read_bytes())["release"],
+    expected = {"catalogue": json.loads((root / "downloads/manifest.json").read_bytes())["release"],
                 "place_snapshot": json.loads((root / "public-data/place-snapshot-manifest.json").read_bytes())["version"],
                 "source_fingerprints": component_fingerprints(root)}
     if (index.get("format") != "openMusiXplora-portable-records/1"
+            or not same_registration(index["edition"], {"id": root.name, **entry})
             or any(index["edition"].get(k) != v for k, v in expected.items())
             or index["counts"]["records"] != entry["original_ids"]):
         raise ValueError("The published portable index belongs to a different catalogue edition")

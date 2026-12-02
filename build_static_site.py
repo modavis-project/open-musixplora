@@ -223,6 +223,7 @@ def research_files(dest, edition_index, search, staged_edition, preview, *, vers
 def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True, previous_edition_directory=None,
              visualization_data=None):
     from static_routes import generate
+    from edition_dates import public_dates
     with PortableRecords(downloads / 'portable/index.json', index_sha256=pinned) as reader, new_directory(output) as tmp:
         root = Path(tmp) / 'site'
         edition = reader.index['edition']
@@ -319,7 +320,7 @@ def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True,
         if previous_edition_directory:
             edition_artifacts.retain_history(previous_edition_directory, dest)
         downloads_ui.extend(archive_downloads(dest))
-        site = {**research, **edition_artifacts.site_fields(dest), 'graphSamples': graphs, 'edition': edition, 'preview': preview, 'counts': {**reader.index['counts'], 'concepts': search['vocabularyCount']},
+        site = {**research, **edition_artifacts.site_fields(dest), 'graphSamples': graphs, 'edition': {**edition, **public_dates(edition)}, 'preview': preview, 'counts': {**reader.index['counts'], 'concepts': search['vocabularyCount']},
                 'families': search['counts'], 'downloads': downloads_ui, 'samples': samples, 'vocabulary': 'vocabulary.json',
                 'native': access, 'zenodo': deposit, 'vocabularyGraphCount': len(terms),
                 'indexSha256': pinned, 'relationshipGraph': graph_index, 'soundSampling': matrices}
@@ -329,7 +330,7 @@ def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True,
             site['downloads'].append(download(dest / href, href, ('MODAVIS Navigator assignments (JSON)', 'Zuordnungen zum MODAVIS Navigator (JSON)')))
         write_json(dest / 'site.json', site)
         portable_documentation.export_static(dest, preview=preview)
-        generate(root, edition)
+        generate(root, site["edition"])
         (root / '.nojekyll').touch()
         (root / '.gitattributes').write_text('* -text\n', encoding='ascii')
         files = [p for p in root.rglob('*') if p.is_file()]

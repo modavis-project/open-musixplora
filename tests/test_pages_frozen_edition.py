@@ -34,7 +34,7 @@ class FrozenPortableTests(unittest.TestCase):
             hdm_dir = Path(os.environ["OPENMXP_TEST_HDM_DIR"])
             for name in ("hdm-collection-index.jsonl.gz", "START-HERE.md", "ro-crate-metadata.json"):
                 catalogue[name] = (hdm_dir / name).read_bytes()
-            metadata = {"status": "published", "doi": release["version_doi"], "id": release["record_id"],
+            metadata = {"metadata": {"publication_date": release["edition"]["issued"]}, "status": "published", "doi": release["version_doi"], "id": release["record_id"],
                         "files": [{"key": name, "size": row["bytes"]} for name, row in entries.items()]
                         + [{"key": name, "size": len(catalogue[name])} for name in ("EDITION-1-FILES.json", "ro-crate-metadata.json") if name not in entries]}
 
@@ -71,9 +71,16 @@ class FrozenPortableTests(unittest.TestCase):
             current = json.loads((site / "version/1/edition-description-current.json").read_bytes())
             self.assertEqual(current["version_doi"], release["version_doi"])
             self.assertEqual(len(current["responsibilities"]["source_catalogue"]["people"]), 12)
+            self.assertEqual(current["edition"]["issued"], "2026-12-01")
+            self.assertEqual(current["edition"]["source_data_cutoff"], "2026-07-13")
+            self.assertEqual(current["edition"]["expected_frequency"], "annual")
+            self.assertEqual(json.loads((site / "editions.json").read_bytes())["editions"][0]["issued"], "2026-12-01")
+            self.assertIn("Further data editions are planned annually.", (site / "version/1/edition-description-en.html").read_text())
+            self.assertNotIn("20 November 2026", (site / "version/1/documentation/en/identifiers.html").read_text())
             self.assertEqual((site / "version/1/edition-description.json").read_bytes(), packaged.read("version/1/edition-description.json"))
             viewer = (site / "version/1/record.html").read_text()
             footer = viewer.split('<details id="offline">')[1].split('</details>')[0]
+            self.assertEqual(footer.count('href="static_editions_reader.py"'), 1)
             self.assertNotIn('href="records.zip"', footer)
             self.assertNotIn('href="portable-SHA256SUMS"', footer)
             self.assertIn('href="guides/en/offline-data.html"', footer)

@@ -5,7 +5,7 @@
   "edition": {
     "number": 1,
     "id": "ed-3d4263b7e07af35d2133",
-    "issued": "2026-11-20"
+    "issued": "2026-12-01"
   },
   "navigator_link_revision": "nl-5d29b6614a613e13fed8",
   "source_edition_files": [
@@ -60,8 +60,8 @@
     {
       "filename": "edition.json",
       "bytes": 79,
-      "sha256": "21ff987fdcb5197859527cb1991fff7201e0e31ad24d1a225ef82de337e53a58",
-      "checksum": "md5:69f8affdc3d7eaf596e85bc002ab49ae"
+      "sha256": "dd44ba66df89174f597e7548e35ace4a98d0e0de0307088242efdc064830b01c",
+      "checksum": "md5:5f5c36c5743b5c95040285d4b4572ba8"
     },
     {
       "filename": "evidence.jsonl.gz",
@@ -120,8 +120,8 @@
     {
       "filename": "portable-SHA256SUMS",
       "bytes": 319,
-      "sha256": "b36f49d05dfd30db03ee7a15cd2af24aaca3b594ccf898ae77633103c9a14505",
-      "checksum": "md5:90368ddcd89cab368d2c8fb8ac20cc07"
+      "sha256": "17c9ba3580766559c0e69f218aa838b687248069a76c37afff5e3ac866667580",
+      "checksum": "md5:1dd49ad62f6e34f5bf4fdc0639327ab6"
     },
     {
       "filename": "portable_records.py",
@@ -143,9 +143,9 @@
     },
     {
       "filename": "record.html",
-      "bytes": 55443,
-      "sha256": "3cfdcdbd4cc0e0f028d25305fb873a860e2e9b28fdad94e4e7a4fca18111bc80",
-      "checksum": "md5:0dbdde368b554c81de1d0db2505630ff"
+      "bytes": 55539,
+      "sha256": "78e0a980e04d592b2b81c68b7d5565db48ba0af39fd2d7ca11211cbbeffcb78e",
+      "checksum": "md5:9f6fe5487d61c938c98f43fff2423feb"
     },
     {
       "filename": "records-0001.zip",
@@ -397,15 +397,15 @@
     },
     {
       "filename": "EDITION-1-NAVIGATOR.md",
-      "bytes": 6208,
-      "sha256": "08c15c61eaea1e9f582d41e1d133a9e3a790da20d971127a2cd75666bcd19c20",
-      "checksum": "md5:338b362f31bd3dd7683af1dc329c1034"
+      "bytes": 6412,
+      "sha256": "a708a9308a320e0045d464746d425fe4ba04c93ebddd0721edb7c6b1ff21329c",
+      "checksum": "md5:7949d523966ca25db449653a93c0e450"
     },
     {
       "filename": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip",
-      "bytes": 849584216,
-      "sha256": "29c1bfd2050386d79e74a190a460457ef6ae16cd65bfb31e1a8dfe98fe112456",
-      "checksum": "md5:ab51b9d778ba181df65a7c542804a76e"
+      "bytes": 849590358,
+      "sha256": "074132e83a05ac7ad81d330f242abe9bcf6d22425b54aacab106881d9fa9ec1f",
+      "checksum": "md5:616171822facc1f7586f96569d3f07e6"
     }
   ],
   "file_access": "After publication use https://zenodo.org/api/records/24567547/files/{filename}/content. Percent-encode the filename as one path component.",
@@ -414,9 +414,9 @@
   "preservation_files": [
     {
       "filename": "START-HERE.md",
-      "bytes": 4385,
-      "sha256": "4ee720777290a8ed7f007d442bfcc7e5f3fef42b759b5de269ccb496eb464cb3",
-      "checksum": "md5:6b7a0284b689f62055b1b283348056d9"
+      "bytes": 4995,
+      "sha256": "4287df5f3e38fb89b17e71a111d6cd2efd3fb0c7a9194310387d1263fc650177",
+      "checksum": "md5:c3ba32ef58ad16dbd15ea13609257412"
     },
     {
       "filename": "hdm-collection-index.jsonl.gz",
@@ -428,5 +428,7 @@
   "excluded_from_inventory": [
     "EDITION-1-FILES.json",
     "ro-crate-metadata.json"
-  ]
+  ],
+  "source_data_cutoff": "2026-07-13",
+  "expected_frequency": "annual"
 }

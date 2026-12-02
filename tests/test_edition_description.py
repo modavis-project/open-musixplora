@@ -40,6 +40,26 @@ class EditionDescriptionTests(unittest.TestCase):
         self.assertEqual(len(data), artifact["bytes"])
         self.assertEqual(sha256(data).hexdigest(), artifact["sha256"])
 
+    def test_public_dates_distinguish_edition_from_its_frozen_snapshot(self):
+        from edition_dates import EDITION_ID, PUBLICATION_DATE, SOURCE_DATA_CUTOFF, SNAPSHOT_ISSUED
+        from edition_dates import dataset_date_fields, public_dates, same_registration
+        old = {"id": EDITION_ID, "number": 1, "issued": SNAPSHOT_ISSUED}
+        official = {**old, "issued": PUBLICATION_DATE}
+        self.assertTrue(same_registration(old, official))
+        self.assertTrue(same_registration(official, old))
+        self.assertEqual(public_dates(old), {"issued": PUBLICATION_DATE, "source_data_cutoff": SOURCE_DATA_CUTOFF,
+                                            "expected_frequency": "annual"})
+        fields = dataset_date_fields(old, "de")
+        self.assertEqual(fields["datePublished"], PUBLICATION_DATE)
+        self.assertEqual(fields["additionalProperty"]["value"], SOURCE_DATA_CUTOFF)
+        self.assertIn("jährlich", fields["isPartOf"]["description"])
+        self.assertNotIn("temporalCoverage", fields)
+        with self.assertRaises(ValueError):
+            same_registration(old, {**old, "issued": "2026-11-21"})
+        other = {"id": "ed-other", "number": 2, "issued": "2028-04-04"}
+        self.assertEqual(public_dates(other), {"issued": other["issued"]})
+        self.assertFalse(same_registration(other, {**other, "issued": "2028-04-05"}))
+
     def test_composite_counts_and_offline_equivalence(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)

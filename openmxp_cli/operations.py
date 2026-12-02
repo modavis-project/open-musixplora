@@ -250,8 +250,8 @@ def _scratch_estimate(edition, portable, pin):
         stream.seek(0)
         index = json.load(stream)
     registration = json.loads((edition / "edition.json").read_bytes())
-    fields = ("id", "number", "issued")
-    if any(index["edition"][key] != registration[key] for key in fields):
+    from edition_dates import same_registration
+    if not same_registration(index["edition"], registration):
         raise ValueError("Portable index belongs to a different numbered edition.")
     catalogue = _manifest_size(edition / "downloads/manifest.json")
     supplement = _manifest_size(edition / "public-data/place-snapshot-manifest.json")

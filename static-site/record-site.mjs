@@ -401,7 +401,7 @@ export async function enhance(context) {
   actions.classList.add("record-actions");
   actions.lastElementChild.remove();
   const canonical = originalPage(index.edition,kind,key);
-  citation(section,title,index.edition,kind,key,lang,t,canonical,site.zenodo?.versionDoi);
+  citation(section,title,site.edition,kind,key,lang,t,canonical,site.zenodo?.versionDoi);
   const evidenceInfo = link(t("About source references","Hinweise zu den Quellennachweisen"),"./citation-" + lang + ".html#evidence");
   if (kind === "evidence") {
     if (obj.citation) section.append(element("p",obj.citation));

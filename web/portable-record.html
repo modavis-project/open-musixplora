@@ -556,7 +556,7 @@
             new Intl.DateTimeFormat(lang, {
               dateStyle: "long",
               timeZone: "UTC",
-            }).format(new Date(index.edition.issued + "T00:00:00Z")) +
+            }).format(new Date(__PUBLIC_EDITION_DATE__ + "T00:00:00Z")) +
             ")",
         );
         meta.className = "record-meta";

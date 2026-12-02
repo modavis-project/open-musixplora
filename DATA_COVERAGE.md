@@ -1,5 +1,7 @@
 # Catalogue coverage
 
+The cutoff for the original Leipzig musiXplora data in Edition 1 is **13 July 2026**. Edition 1 has the official release date **1 December 2026**. The cutoff applies to the source dataset. Later editorial annotations, Navigator reconciliation and technical package dates are documented separately.
+
 A release describes the retained musiXplora export. Its scope is recorded by source hashes, original row positions, and a separate hash of the projection and vocabulary. Each original identity has a status. A master record has an entity entry in the retained catalogue. A reference-only identity occurs as a target or subject elsewhere in the export.
 
 ## Published records

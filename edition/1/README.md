@@ -1,5 +1,7 @@
 # Data Edition 1 · archive access
 
+The official issue and publication date of Data Edition 1 is **1 December 2026**. Its Leipzig musiXplora source-data cutoff is **13 July 2026**. Later reconciliation and archival processing are documented separately. Further data editions are expected annually. The [edition registration](edition.json) supplies the date used in citations. The native ZIP manifest, Portable range index and frozen component snapshot retain 20 November 2026 as the original technical snapshot date.
+
 The reserved version DOI is `10.5281/zenodo.24567547`. Zenodo record `24567547` holds the version for this edition. The examples below give its planned **public** URLs. Before publication, use the reviewed local files. The release includes the masked base edition `ed-3d4263b7e07af35d2133` and Navigator supplement `nl-5d29b6614a613e13fed8`. Retain both identifiers when documenting an installation.
 
 | Purpose | File in the deposit | How it is used |

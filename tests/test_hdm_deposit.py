@@ -44,6 +44,28 @@ class EditionHDMTests(unittest.TestCase):
 
 
 class FrozenDescriptorTests(unittest.TestCase):
+    def test_official_dates_and_series_scope(self):
+        from edition_dates import EXPECTED_FREQUENCY, PUBLICATION_DATE, SOURCE_DATA_CUTOFF, SNAPSHOT_ISSUED
+
+        directory = Path(__file__).resolve().parents[1] / 'edition/1'
+        read = lambda filename: json.loads((directory / filename).read_bytes())
+        nodes = {item['@id']: item for item in read('ro-crate-metadata.json')['@graph']}
+        inventory = read('files.json')
+        self.assertEqual(read('edition.json'), inventory['edition'])
+        self.assertEqual(inventory['edition']['issued'], PUBLICATION_DATE)
+        self.assertEqual(inventory['source_data_cutoff'], SOURCE_DATA_CUTOFF)
+        self.assertEqual(inventory['expected_frequency'], EXPECTED_FREQUENCY)
+        self.assertEqual(nodes['./']['datePublished'], PUBLICATION_DATE)
+        for key in ('./', '#edition'):
+            edition = nodes[key]
+            self.assertEqual(edition['dct:issued'], PUBLICATION_DATE)
+            cutoff = nodes[edition['additionalProperty']['@id']]
+            self.assertEqual((cutoff['propertyID'], cutoff['value']), ('source_data_cutoff', SOURCE_DATA_CUTOFF))
+            series = nodes[edition['isPartOf']['@id']]
+            self.assertEqual(series['dct:accrualPeriodicity']['@id'],
+                             'http://publications.europa.eu/resource/authority/frequency/ANNUAL')
+        self.assertEqual(read('edition-snapshot.json')['edition']['issued'], SNAPSHOT_ISSUED)
+
     def test_primary_entry_and_component_graphs_are_physical_deposit_files(self):
         root = Path(__file__).resolve().parents[1] / 'edition/1'
         descriptor = (root / 'ro-crate-metadata.json').read_bytes()

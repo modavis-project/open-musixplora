@@ -90,6 +90,13 @@ def template_json(value):
     return json.dumps(value, ensure_ascii=True).replace("<", "\\u003c")
 
 
+def presentation_date_expression():
+    """JS expression for the edition date in a self-contained, offline viewer."""
+    from edition_dates import EDITION_ID, PUBLICATION_DATE
+    return (f'(index.edition.id === {template_json(EDITION_ID)} && index.edition.number === 1'
+            f' ? {template_json(PUBLICATION_DATE)} : index.edition.issued)')
+
+
 def render(index_sha256: str, archive_url: str | None = None, *, static_site=False) -> str:
     if not re.fullmatch(r"[0-9a-f]{64}", index_sha256):
         raise ValueError("Provide the edition index SHA-256 in lowercase hexadecimal")
@@ -118,6 +125,7 @@ def render(index_sha256: str, archive_url: str | None = None, *, static_site=Fal
                     for lang in ("de", "en"))
     return (
         html.replace("__INDEX_SHA256__", index_sha256)
+        .replace("__PUBLIC_EDITION_DATE__", presentation_date_expression())
         .replace("__RECORD_READER__", (Path(__file__).parent / "static-site/record-reader.mjs")
                  .read_text(encoding="utf-8").replace("export function ", "function ", 1))
         .replace("__COLLECTIONS__", template_json(COLLECTIONS_DE))

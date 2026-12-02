@@ -15,6 +15,7 @@ import re
 import threading
 
 from catalogue import Catalogue, ORIGIN
+from edition_dates import public_dates, same_registration
 
 HERE = Path(__file__).resolve().parent
 DEFAULTS = {
@@ -162,7 +163,7 @@ class Edition:
         return {
             "id": self.id,
             "number": self.number,
-            "issued": self.issued,
+            **public_dates({"id": self.id, "number": self.number, "issued": self.issued}),
             "catalogue": self.base,
             "place_snapshot": self.supplement,
             "checksums": self.fingerprints,
@@ -211,10 +212,11 @@ class Registry:
             root = archives / key
             descriptor = json.loads((root / "edition.json").read_bytes())
             number, issued = registration["number"], registration["issued"]
-            if ((descriptor.get("id"), descriptor.get("number"), descriptor.get("issued")) != (key, number, issued)
+            if (not same_registration(descriptor, {"id": key, "number": number, "issued": issued})
                     or type(number) is not int or number < 1 or str(number) in self.numbers
                     or date.fromisoformat(issued).isoformat() != issued):
                 raise ValueError("Published edition number or date disagrees with its retained descriptor")
+            issued = public_dates(descriptor)["issued"]
             if previous and key in previous.editions:
                 item, cat = previous.editions[key], previous.catalogues[key]
                 if (item.number != number or item.issued != issued

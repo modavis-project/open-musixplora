@@ -119,6 +119,8 @@ def evidence_rows(downloads):
 
 
 def registered_edition(root):
+    from edition_dates import same_registration, public_dates
+
     edition = Edition.read(root)
     registered = json.loads((root / "edition.json").read_bytes())
     if (registered.get("id") != edition.id or type(registered.get("number")) is not int
@@ -128,12 +130,12 @@ def registered_edition(root):
     authority = root.parent / "published.json"
     if authority.exists():
         published = json.loads(authority.read_bytes())["editions"].get(edition.id, {})
-        if any(published.get(key) != registered[key] for key in ("number", "issued")):
+        if not published or not same_registration(registered, {"id": edition.id, **published}):
             raise ValueError("The data edition disagrees with the publication register")
     numbers = root.parent / "numbers.json"
     if numbers.exists() and json.loads(numbers.read_bytes()).get(str(registered["number"])) != edition.id:
         raise ValueError("The edition number is bound to another fingerprint")
-    return replace(edition, number=registered["number"], issued=registered["issued"])
+    return replace(edition, number=registered["number"], issued=public_dates(registered)["issued"])
 
 
 def add_readers(folder, archive_url=None):

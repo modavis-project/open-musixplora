@@ -22,7 +22,7 @@ python3 ops/prepare_pages.py dist/portable --from-dir /path/to/edition-files
 python3 ops/github_pages.py serve dist/portable --project open-musixplora --port 5522
 ```
 
-Open [the Portable preview](http://127.0.0.1:5522/open-musixplora/) or [the Kinoorgel record](http://127.0.0.1:5522/open-musixplora/version/1/record.html?lang=en&id=4013925). A different Pages repository name can be supplied as the project prefix. The complete Edition 1 site occupies 923,106,378 bytes before filesystem overhead. Its core record views, search and downloads work without the VPS.
+Open [the Portable preview](http://127.0.0.1:5522/open-musixplora/) or [the Kinoorgel record](http://127.0.0.1:5522/open-musixplora/version/1/record.html?lang=en&id=4013925). A different Pages repository name can be supplied as the project prefix. The Edition 1 ZIP unpacks to about 923 MB before filesystem overhead. Its core record views, search and downloads work without the VPS.
 
 **Server**
 
@@ -36,7 +36,7 @@ Open [the English record](http://127.0.0.1:5487/version/1/en/id/b3875) or [its A
 
 ## Versioned files on Zenodo
 
-Edition 1 was issued on 20 November 2026. Its reserved version DOI is `10.5281/zenodo.24567547`, record `24567547`. Public archive access can be enabled once Zenodo publishes this version and the verification commands succeed. While the record is a draft, use the local setup above. An individual record can already be cited using its numbered openMusiXplora address. [Kinoorgel, Edition 1](https://musixplora.modavis.org/version/1/id/4013925)
+The official release date of Edition 1 is **1 December 2026**. The cutoff for the original Leipzig musiXplora data is **13 July 2026**. Subsequent data editions are expected annually. Its reserved version DOI is `10.5281/zenodo.24567547`, record `24567547`. Public archive access can be enabled once Zenodo publishes this version and the verification commands succeed. While the record is a draft, use the local setup above. An individual record can already be cited using its numbered openMusiXplora address. [Kinoorgel, Edition 1](https://musixplora.modavis.org/version/1/id/4013925)
 
 ```sh
 python3 ops/edition_download.py list

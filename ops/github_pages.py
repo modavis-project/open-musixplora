@@ -15,6 +15,7 @@ from ops.package_static_pages import package
 from ops.qualify_static_site import qualify
 import navigator_links
 from static_editions_reader import StaticEdition
+from edition_dates import public_dates
 
 SITE_LIMIT = 1_000_000_000  # GitHub Pages published site size.
 FILE_LIMIT = 100 * (1 << 20)  # Standard Git object limit.
@@ -40,7 +41,7 @@ def check(site, edition_id, pin, *, navigator_revision=None):
     if config["indexSha256"] != pin:
         raise ValueError("The site and independently obtained index pin differ")
     with StaticEdition(version, pin) as reader:
-        if config["edition"] != reader.index["edition"]:
+        if config["edition"] != {**reader.index["edition"], **public_dates(reader.index["edition"])}:
             raise ValueError("The verified index describes a different edition")
         report["records"] = reader.index["counts"]["records"]
         report["evidence"] = reader.index["counts"]["evidence"]

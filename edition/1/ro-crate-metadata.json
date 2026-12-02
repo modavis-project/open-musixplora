@@ -18,7 +18,7 @@
       "@id": "./",
       "@type": "Dataset",
       "name": "openMusiXplora · Datenausgabe 1 / Data Edition 1",
-      "description": "The Leipzig musiXplora data, native JSON, Linked Data distributions, Navigator reconciliation and the Portable reader. The source edition was issued on 20 November 2026.",
+      "description": "The Leipzig musiXplora data, native JSON, Linked Data distributions, Navigator reconciliation and the Portable reader. The official release date of Data Edition 1 is 2026-12-01. The cutoff for the original musiXplora source data is 2026-07-13. Further data editions are expected annually.",
       "datePublished": "2026-12-01",
       "license": {
         "@id": "#rights-components"
@@ -237,6 +237,13 @@
       ],
       "identifier": "https://doi.org/10.5281/zenodo.24567547",
       "version": "1",
+      "dct:issued": "2026-12-01",
+      "additionalProperty": {
+        "@id": "#source-data-cutoff"
+      },
+      "isPartOf": {
+        "@id": "#edition-series"
+      },
       "mainEntity": {
         "@id": "#native-json"
       },
@@ -257,17 +264,17 @@
       "@type": "File",
       "name": "EDITION-1-FILES.json",
       "encodingFormat": "application/json",
-      "contentSize": "16046",
+      "contentSize": "16118",
       "hdm:roles": [
         "metadata"
       ],
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "58654579bec7fb4010da0904a6c05b49"
+          "hdm:value": "0209181f09201de98b7992f31d6ed2d3"
         }
       ],
-      "sha256": "1c5299f74f996a09b69b4016d9f0fac472dea0a7d93b1ccd568aa1832159d803",
+      "sha256": "3d7b9f1a0c33e1e54ce0e991dd039db731de48bd4f35d25eb6f0357b6da47806",
       "hdm:rightsStatement": {
         "@id": "#rights-components"
       }
@@ -277,17 +284,17 @@
       "@type": "File",
       "name": "EDITION-1-NAVIGATOR.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "6208",
+      "contentSize": "6412",
       "hdm:roles": [
         "documentation"
       ],
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "338b362f31bd3dd7683af1dc329c1034"
+          "hdm:value": "7949d523966ca25db449653a93c0e450"
         }
       ],
-      "sha256": "08c15c61eaea1e9f582d41e1d133a9e3a790da20d971127a2cd75666bcd19c20",
+      "sha256": "a708a9308a320e0045d464746d425fe4ba04c93ebddd0721edb7c6b1ff21329c",
       "hdm:rightsStatement": {
         "@id": "#rights-navigator"
       }
@@ -337,17 +344,17 @@
       "@type": "File",
       "name": "START-HERE.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "4385",
+      "contentSize": "4995",
       "hdm:roles": [
         "documentation"
       ],
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "6b7a0284b689f62055b1b283348056d9"
+          "hdm:value": "c3ba32ef58ad16dbd15ea13609257412"
         }
       ],
-      "sha256": "4ee720777290a8ed7f007d442bfcc7e5f3fef42b759b5de269ccb496eb464cb3",
+      "sha256": "4287df5f3e38fb89b17e71a111d6cd2efd3fb0c7a9194310387d1263fc650177",
       "hdm:rightsStatement": {
         "@id": "#rights-components"
       }
@@ -778,10 +785,10 @@
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "69f8affdc3d7eaf596e85bc002ab49ae"
+          "hdm:value": "5f5c36c5743b5c95040285d4b4572ba8"
         }
       ],
-      "sha256": "21ff987fdcb5197859527cb1991fff7201e0e31ad24d1a225ef82de337e53a58",
+      "sha256": "dd44ba66df89174f597e7548e35ace4a98d0e0de0307088242efdc064830b01c",
       "hdm:rightsStatement": {
         "@id": "#rights-catalogue"
       }
@@ -1114,17 +1121,17 @@
       "@type": "File",
       "name": "openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip",
       "encodingFormat": "application/zip",
-      "contentSize": "849584216",
+      "contentSize": "849590358",
       "hdm:roles": [
         "delivery"
       ],
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "ab51b9d778ba181df65a7c542804a76e"
+          "hdm:value": "616171822facc1f7586f96569d3f07e6"
         }
       ],
-      "sha256": "29c1bfd2050386d79e74a190a460457ef6ae16cd65bfb31e1a8dfe98fe112456",
+      "sha256": "074132e83a05ac7ad81d330f242abe9bcf6d22425b54aacab106881d9fa9ec1f",
       "hdm:rightsStatement": {
         "@id": "#rights-portable"
       },
@@ -1203,10 +1210,10 @@
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "90368ddcd89cab368d2c8fb8ac20cc07"
+          "hdm:value": "1dd49ad62f6e34f5bf4fdc0639327ab6"
         }
       ],
-      "sha256": "b36f49d05dfd30db03ee7a15cd2af24aaca3b594ccf898ae77633103c9a14505",
+      "sha256": "17c9ba3580766559c0e69f218aa838b687248069a76c37afff5e3ac866667580",
       "hdm:rightsStatement": {
         "@id": "#rights-catalogue"
       }
@@ -1276,17 +1283,17 @@
       "@type": "File",
       "name": "record.html",
       "encodingFormat": "text/html",
-      "contentSize": "55443",
+      "contentSize": "55539",
       "hdm:roles": [
         "delivery"
       ],
       "hdm:hashes": [
         {
           "hdm:algorithm": "md5",
-          "hdm:value": "0dbdde368b554c81de1d0db2505630ff"
+          "hdm:value": "9f6fe5487d61c938c98f43fff2423feb"
         }
       ],
-      "sha256": "3cfdcdbd4cc0e0f028d25305fb873a860e2e9b28fdad94e4e7a4fca18111bc80",
+      "sha256": "78e0a980e04d592b2b81c68b7d5565db48ba0af39fd2d7ca11211cbbeffcb78e",
       "hdm:rightsStatement": {
         "@id": "#rights-components"
       }
@@ -2120,10 +2127,28 @@
       "@type": "CreativeWork",
       "name": "openMusiXplora Data Edition 1",
       "identifier": "ed-3d4263b7e07af35d2133",
-      "dct:issued": "2026-11-20",
+      "dct:issued": "2026-12-01",
+      "additionalProperty": {
+        "@id": "#source-data-cutoff"
+      },
+      "isPartOf": {
+        "@id": "#edition-series"
+      },
       "isBasedOn": {
         "@id": "#leipzig-musixplora"
       }
+    },
+    {
+      "@id": "#edition-series",
+      "@type": [
+        "CreativeWorkSeries",
+        "http://www.w3.org/ns/dcat#DatasetSeries"
+      ],
+      "name": "openMusiXplora data editions",
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
+      },
+      "description": "Further editions are expected annually."
     },
     {
       "@id": "#jena-digital-humanities",
@@ -2556,6 +2581,14 @@
       }
     },
     {
+      "@id": "#source-data-cutoff",
+      "@type": "PropertyValue",
+      "propertyID": "source_data_cutoff",
+      "name": "musiXplora source-data cutoff",
+      "value": "2026-07-13",
+      "description": "Cutoff for the original Leipzig musiXplora data included in this edition."
+    },
+    {
       "@id": "#source-person-grote",
       "@type": "Person",
       "name": "Kim Grote"
@@ -2690,6 +2723,12 @@
       "url": {
         "@id": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html"
       }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+      "@type": "DefinedTerm",
+      "name": "Annual",
+      "termCode": "ANNUAL"
     },
     {
       "@id": "https://d-nb.info/gnd/1080434542",

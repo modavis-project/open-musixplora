@@ -2,6 +2,8 @@
 !/public_identifiers.py
 !/scholarship.py
 !/edition_description.py
+!/edition_credits.py
+!/edition_dates.py
 !/ontology_profile.py
 !/guides.py
 !/legal_notices.py

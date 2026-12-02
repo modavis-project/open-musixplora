@@ -30,7 +30,7 @@ The two catalogue entries for scans of music roll 4039020, with original IDs 541
 
 ## Citing a static copy
 
-The public catalogue assigns a permanent number to each registered data edition. Edition 1, issued on 20 November 2026, contains the base catalogue export and the July place retrieval. Its version-specific link for Johann Heinrich Silbermann is `/version/1/id/s4164`. Each downloadable distribution also has its own source version. Record that version, the original musiXplora identifier and the file path inside the archive when citing a static copy. To identify the archive byte for byte, include its SHA-256 from the manifest distributed with it.
+The public catalogue assigns a permanent number to each registered data edition. Edition 1 was issued on 1 December 2026. It contains the base catalogue export and the supplementary places. The cutoff for the Leipzig source data is 13 July 2026. Its version-specific link for Johann Heinrich Silbermann is `/version/1/id/s4164`. Each downloadable distribution also has its own source version. Record that version, the original musiXplora identifier and the file path inside the archive when citing a static copy. To identify the archive byte for byte, include its SHA-256 from the manifest distributed with it.
 
 For example, Johann Heinrich Silbermann is recorded in the catalogue export as `s4164`. His page is `id/s4164/index.html` in the archive. The supplementary place record for Leipzig is `place-snapshot/places/1002679/index.html` in the July ZIP. A citation to a particular membership gives the place identifier and the role as well. An entry linked only by the concordance also needs the concordance version.
 

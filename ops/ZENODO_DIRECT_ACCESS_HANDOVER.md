@@ -8,12 +8,14 @@ After publication and verification, a static page can link directly to an indivi
 
 | Item | Edition 1 |
 | --- | --- |
-| Issued data edition | **1**, 20 November 2026 |
+| Official issue and publication date | **Data Edition 1, 1 December 2026** |
+| Cutoff for the Leipzig musiXplora source data | **13 July 2026** |
+| Expected publication frequency | Annual |
 | Edition fingerprint | `ed-3d4263b7e07af35d2133` |
 | Working citation for the Kinoorgel | [Edition 1, original ID 4013925](https://musixplora.modavis.org/version/1/id/4013925) |
-| Zenodo version record | **24567547**, unpublished draft, verified 1 December 2026 |
+| Zenodo version record | **24567547**, unpublished draft, reserved for Data Edition 1 |
 | Reserved version DOI | `10.5281/zenodo.24567547` |
-| Edition 1 preservation layout | 66 sealed source, Navigator and Portable files, a bilingual reader’s guide, the HDM Collection Index, the edition-wide inventory and the HDM root. The [external descriptor pins](../edition/1/descriptor-pins.json) authenticate the two top-level descriptors. |
+| Edition 1 preservation layout | 66 source, Navigator and Portable files, a bilingual reader’s guide, the HDM Collection Index, the edition-wide inventory and the HDM root. The [external descriptor pins](../edition/1/descriptor-pins.json) authenticate the two top-level descriptors. |
 | Public status on 30 November | Anonymous record API and DOI returned 404. The proposed musiXplora W3ID path also returned 404. |
 
 The release-wide `EDITION-1-FILES.json` inventories the source data, viewer and Navigator supplement. `EDITION-1-NAVIGATOR.md` supplies the exact filenames, an offline lookup and the two-ID example of Dom François Bédos de Celles. The supplement is part of Edition 1. Its revision is `nl-5d29b6614a613e13fed8`. [Deposited release guide](reconciliation/EDITION-1-NAVIGATOR.md)

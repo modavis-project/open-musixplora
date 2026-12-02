@@ -10,6 +10,6 @@ Redistribution of the catalogue metadata and descriptive text has been cleared f
 
 ## Citation
 
-Cite the software using [CITATION.cff](CITATION.cff). Cite the data as **Ukolov, Dominik. openMusiXplora. Datenausgabe 1 / Data Edition 1.** Version DOI `10.5281/zenodo.24567547`. For an individual item, add its original identifier. The edition was issued on 20 November 2026. Consult the Zenodo version record for the date of public release.
+Cite the software using [CITATION.cff](CITATION.cff). Cite the data as **Ukolov, Dominik. openMusiXplora. Datenausgabe 1 / Data Edition 1.** Version DOI `10.5281/zenodo.24567547`. For an individual item, add its original identifier. The official issue and publication date is **1 December 2026**. The Leipzig source data have a cutoff of **13 July 2026**. Further data editions are expected annually.
 
 The [Leipzig project directory](https://fdhl.info/dh-projekte/) documents the original team. The assigned roles and available identifiers are also recorded in the edition metadata.

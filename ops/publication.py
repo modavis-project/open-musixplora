@@ -1,4 +1,4 @@
-"""Commit a reviewed catalogue publication, change the default, or record a six-month review.
+"""Commit a reviewed catalogue publication, change the default, or record an edition review.
 
 The sole public commit point is published.json. It is replaced atomically after the
 retained files and immutable edition descriptor are in place. Interrupted promotions
@@ -13,6 +13,11 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from edition_dates import public_dates, same_registration
 
 if __package__:
     from .retain_edition import component_fingerprints, write_bindings
@@ -85,8 +90,7 @@ def validate_state(archive, state):
     for ident, item in entries.items():
         path = archive / validate_id(ident)
         descriptor = read(path / "edition.json")
-        if any(descriptor.get(k) != v for k, v in
-               (("id", ident), ("number", item["number"]), ("issued", item["issued"]))):
+        if not same_registration(descriptor, {"id": ident, **item}):
             raise ValueError("A public edition has lost its original number, date, or directory")
         if binding := item.get("deposit"):
             if __package__:
@@ -168,7 +172,7 @@ def bootstrap(archive, current, historical=(), *, note=None):
             folder = archive / key
             profile = prepare(folder, previous)
             state["editions"][key] = {
-                "number": desc["number"], "issued": issue_date(desc["issued"]),
+                "number": desc["number"], "issued": issue_date(public_dates(desc)["issued"]),
                 "semantic_id": profile["semantic_id"], "original_ids": profile["original_ids"],
                 "note": bilingual(note or (BASELINE if desc["number"] == 1 else {
                     "en": "Previously published catalogue edition.", "de": "Bereits veröffentlichte Datenausgabe."})),
@@ -254,7 +258,7 @@ def select(archive, ident):
 
 
 def review(archive, when, note):
-    """Record an unchanged six-month review without issuing a scholarly edition."""
+    """Record an review with no changes without issuing a scholarly edition."""
     with locked(archive):
         state = read(archive / "published.json")
         validate_state(archive, state)
@@ -262,7 +266,7 @@ def review(archive, when, note):
         for existing in state["reviews"]:
             if existing["date"] == row["date"]:
                 if existing != row:
-                    raise ValueError("A different six-month review was already recorded for that date")
+                    raise ValueError("A different review was already recorded for that date")
                 return state
         state["reviews"].append(row)
         return commit(archive, state)

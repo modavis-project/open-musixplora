@@ -12,6 +12,7 @@ from views import display_date
 import snapshot_access
 
 from edition_credits import responsibilities, credits_html, credits_schema
+from edition_dates import dataset_date_fields, public_dates
 
 RIGHTS = {
     "catalogue": {
@@ -180,6 +181,7 @@ def _compose(source_edition, base, places, coverage, manifest, concordance, vers
         key: source_edition[key]
         for key in ("id", "number", "issued", "catalogue", "place_snapshot", "checksums")
     }
+    descriptor.update(public_dates(source_edition))
     descriptor["original_ids"] = coverage["original_ids"]
     prefix = ORIGIN + "/version/" + part(descriptor["number"] or descriptor["id"])
     base_component = {
@@ -299,8 +301,7 @@ def schema_org(description, lang):
         "usageInfo": d["landing_page"] + "#rights",
         "distribution": [],
     }
-    if ed.get("issued"):
-        result["datePublished"] = ed["issued"]
+    result.update(dataset_date_fields(ed, lang))
     if d.get("version_doi"):
         result["identifier"] = [ed["id"], d["version_doi"]]
     for f in d["distributions"]:
@@ -395,6 +396,15 @@ def summary_html(d, lang, *, json_link=None):
             + display_date(lang, p["retrieved_at"][:10])
             + t(".", " abgerufen.")
         )
+    dates = d["edition"]
+    if dates.get("source_data_cutoff"):
+        timing = (
+            t("Release date: ", "Veröffentlichungsdatum: ") + display_date(lang, dates["issued"])
+            + t(". The cutoff for the Leipzig musiXplora source data was ", ". Stichtag der Leipziger musiXplora-Quelldaten ist der ")
+            + display_date(lang, dates["source_data_cutoff"]) + ". " + timing
+        )
+    if dates.get("expected_frequency") == "annual":
+        timing += t(" Further data editions are expected annually.", " Weitere Datenausgaben sind jährlich vorgesehen.")
     terms = "".join(
         '<p id="rights-' + key + '">' + escape(value[lang]) + "</p>"
         for key, value in d["rights_statements"].items()

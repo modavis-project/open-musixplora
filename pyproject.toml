@@ -17,4 +17,4 @@ openmxp-cli = "openmxp_cli.__main__:main"
 
 [tool.setuptools]
 packages = ["openmxp_cli"]
-py-modules = ["portable_records", "static_editions_reader"]
+py-modules = ["edition_dates", "portable_records", "static_editions_reader"]

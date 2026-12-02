@@ -20,8 +20,8 @@ PAGES = {
 }
 
 INTRO = {
-    '': ('Anleitungen für die Arbeit mit dem Leipziger Forschungsdatenbestand. Alle Beispiele beziehen sich auf Datenausgabe 1 vom 20. November 2026.',
-         'Guides to the Leipzig research catalogue. All worked examples use data edition 1, issued on 20 November 2026.'),
+    '': ('Anleitungen für die Arbeit mit dem Leipziger Forschungsdatenbestand. Alle Beispiele beziehen sich auf Datenausgabe 1 vom 1. Dezember 2026.',
+         'Guides to the Leipzig research catalogue. All worked examples use data edition 1, issued on 1 December 2026.'),
     'api-records': ('Eine Person anhand ihrer Originalkennung finden und eine bestimmte Datenausgabe zitieren.',
                     'Identify a person by their original identifier and cite a specific data edition.'),
     'api-relationships': ('Ausbildungsbeziehungen untersuchen und vom einzelnen Eintrag zum Quellennachweis gelangen.',
@@ -502,8 +502,8 @@ def cultures(g):
         'This perforated disc for an Orpheus player bears the title “An der schönen blauen Donau” (The Blue Danube). The linked MIDI record calls the piece “Der erste Liebestraum”. How the two titles came to differ remains open.')
     written('</details>')
     written('</section><footer class="profile-footer">' + g.anchor('edition', '', t(
-        'openMusiXplora · Datenausgabe 1 vom 20. November 2026',
-        'openMusiXplora · Data edition 1, 20 November 2026')) + '</footer></article>')
+        'openMusiXplora · Datenausgabe 1 vom 1. Dezember 2026',
+        'openMusiXplora · Data edition 1, 1 December 2026')) + '</footer></article>')
 
 def research_selections(g):
     base = (ORIGIN if g.static else '') + '/version/1/' + g.lang
@@ -613,7 +613,7 @@ def render(lang, slug='', *, static=False, edition_number=1):
     g.parts.append('<article class="guide research-guide"><h1>' + escape(heading) + '</h1>')
     g.paragraph(*INTRO[slug])
     if slug:
-        g.paragraph('Beispiele aus Datenausgabe 1 vom 20. November 2026.', 'Examples from data edition 1, issued on 20 November 2026.')
+        g.paragraph('Beispiele aus Datenausgabe 1 vom 1. Dezember 2026.', 'Examples from data edition 1, issued on 1 December 2026.')
     if static and slug in ('api-records', 'api-relationships', 'objects-and-media', 'places-and-sources'):
         g.paragraph('Die Katalogeinträge sind in openMusiXplora Portable verfügbar. Die Codebeispiele für die Online-API benötigen eine Internetverbindung.',
                     'The catalogue records are available in openMusiXplora Portable. The online API examples require an Internet connection.')

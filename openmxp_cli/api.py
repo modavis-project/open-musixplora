@@ -80,7 +80,8 @@ def status(args, client):
     editions = Client(client.origin, timeout=client.timeout).json(EDITIONS)
     emit({"origin": client.origin, "health": health, "current": editions.get("current"),
           "selection": client.fingerprint, "editions": [
-              {k: row.get(k) for k in ("number", "id", "issued")} for row in editions.get("editions", [])
+              {**{k: row.get(k) for k in ("number", "id", "issued")},
+               **{k: row[k] for k in ("source_data_cutoff", "expected_frequency") if k in row}} for row in editions.get("editions", [])
           ]})
     return 0 if health.get("status") == "ok" else 1
 

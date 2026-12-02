@@ -13,6 +13,7 @@ from zipfile import BadZipFile, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import edition_credits
+from edition_dates import dataset_date_fields, public_dates
 from build_static_site import deposit_status
 from ops import edition_download, zenodo_binding
 from ops.github_pages import FILE_LIMIT, SITE_LIMIT, check
@@ -66,6 +67,8 @@ def prepare_record_footer(version):
         '<a href="portable-SHA256SUMS">SHA-256': '<a href="guides/de/offline-data.html" lang="de">Anleitung zur Offline-Nutzung',
     }
     for old, new in replacements.items():
+        if footer.count(new) == 1:
+            continue
         if footer.count(old) != 1:
             raise ValueError("Unexpected offline links in the frozen record viewer")
         footer = footer.replace(old, new)
@@ -86,6 +89,9 @@ def presentation_description(version, release, *, published):
     archived = version / "edition-description.json"
     description = json.loads(archived.read_bytes())
     description["responsibilities"] = edition_credits.responsibilities()
+    if description.get("edition"):
+        description["edition"].update(public_dates(description["edition"]))
+    dates = description.get("edition", {})
     if published:
         description["version_doi"] = release["version_doi"]
     current = version / "edition-description-current.json"
@@ -107,6 +113,17 @@ def presentation_description(version, release, *, published):
         dataset["creator"] = binding["creator"]
         source, = [item for item in dataset["isBasedOn"] if item.get("name") == "musiXplora"]
         source.update(binding["source"])
+        if dates.get("source_data_cutoff"):
+            dataset.update(dataset_date_fields(dates, lang))
+            text = ('<p id="edition-dates">' + (
+                "Offizielles Erscheinungsdatum: 1. Dezember 2026. Stichtag des musiXplora-Datenbestands: 13. Juli 2026. Weitere Datenausgaben sind jährlich vorgesehen."
+                if lang == "de" else "Official release date: 1 December 2026. Source data cutoff for musiXplora: 13 July 2026. Further data editions are planned annually.")
+                + "</p>")
+            if 'id="edition-dates"' not in html:
+                end_heading = html.index("</h1>") + len("</h1>")
+                html = html[:end_heading] + text + html[end_heading:]
+                start = html.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
+                end = html.index("</script>", start)
         if published:
             dataset["identifier"] = [release["edition"]["id"], release["version_doi"]]
         structured = json.dumps(dataset, ensure_ascii=False).replace("<", "\\u003c")
@@ -114,6 +131,12 @@ def presentation_description(version, release, *, published):
     settings_path = version / "site.json"
     settings = json.loads(settings_path.read_bytes())
     settings["editionDescription"] = current.name
+    if settings.get("edition"):
+        settings["edition"].update(public_dates(settings["edition"]))
+    settings["downloads"] = [row for row in settings["downloads"] if row["href"] != current.name]
+    for row in settings["downloads"]:
+        if row["href"] == archived.name:
+            row["title"] = {"en": "Technical snapshot description (JSON)", "de": "Beschreibung des technischen Datenstands (JSON)"}
     raw = current.read_bytes()
     settings["downloads"].insert(0, {"href": current.name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
                                      "title": {"en": "Edition description and credits (JSON)",
@@ -190,6 +213,9 @@ def attach_public_links(site, release, files):
     settings = json.loads(settings_path.read_bytes())
     record = str(release["record_id"])
     metadata = zenodo_binding.version_metadata(record, release["version_doi"])
+    if issued := release["edition"].get("issued"):
+        if metadata.get("metadata", {}).get("publication_date") != issued:
+            raise ValueError("The published Zenodo date differs from the official edition date")
     remote = remote_files(metadata)
     exact_file(record, remote, "EDITION-1-FILES.json", INVENTORY.read_bytes(), "release inventory")
     for name, local in (("index.json", version / "index.json"),

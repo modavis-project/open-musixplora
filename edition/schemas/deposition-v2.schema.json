@@ -20,6 +20,8 @@
         "issued": {"type": "string", "format": "date"}
       }
     },
+    "source_data_cutoff": {"type": "string", "format": "date", "description": "Cutoff for original musiXplora source data included in this edition."},
+    "expected_frequency": {"type": "string", "enum": ["annual"], "description": "Expected frequency of subsequent data editions."},
     "navigator_link_revision": {"type": "string", "pattern": "^nl-[a-f0-9]+$"},
     "source_edition_files": {"$ref": "#/$defs/files"},
     "navigator_and_portable_files": {"$ref": "#/$defs/files"},

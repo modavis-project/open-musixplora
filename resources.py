@@ -418,8 +418,8 @@ def downloads(lang, cat, registry):
         '<section class="access-section" id="editions"><h2>'
         + t("Edition history", "Verzeichnis der Datenausgaben")
         + '</h2><p>' + t(
-            "The catalogue is reviewed every six months. Changes to the research data receive a new edition number. A review without changes is recorded with its date and outcome.",
-            "Der Datenbestand wird halbjährlich geprüft. Änderungen an den Forschungsdaten erhalten eine neue Ausgabenummer. Bleibt der Datenstand unverändert, verzeichnet die Editionsgeschichte Datum und Ergebnis der Prüfung."
+            "Further data editions are expected annually. Changes to the research data receive a new edition number. A review without changes is recorded with its date and outcome.",
+            "Weitere Datenausgaben sind jährlich vorgesehen. Änderungen an den Forschungsdaten erhalten eine neue Ausgabenummer. Bleibt der Datenstand unverändert, verzeichnet die Editionsgeschichte Datum und Ergebnis der Prüfung."
         ) + '</p><ul class="rows">'
     )
     for item in sorted(

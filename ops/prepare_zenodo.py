@@ -14,6 +14,7 @@ if __package__ in (None, ""):
 
 from build_portable_records import registered_edition
 from portable_records import PortableRecords
+from edition_dates import public_dates, same_registration
 from edition_description import RIGHTS, describe, responsibilities
 from catalogue import Catalogue
 
@@ -82,8 +83,7 @@ def portable_entries(index_path, edition, archive_url):
         raise ValueError("Expected the portable index.json")
     with PortableRecords(path) as reader:
         metadata = reader.index["edition"]
-        if (metadata.get("id") != edition.id or metadata.get("number") != edition.number
-                or metadata.get("issued") != edition.issued or metadata.get("catalogue") != edition.base
+        if (not same_registration(metadata, edition.descriptor()) or metadata.get("catalogue") != edition.base
                 or metadata.get("place_snapshot") != edition.supplement
                 or metadata.get("source_fingerprints") != edition.fingerprints):
             raise ValueError("Portable index belongs to a different data edition")
@@ -339,8 +339,17 @@ def prepare(directory, creators, supplement=None, portable_index=None, *, archiv
             worksheet["rights_statements"] = description["rights_statements"]
             worksheet["responsibilities"] = description["responsibilities"]
             worksheet["rights_note"] = description["rights_statements"]["catalogue"]["en"]
+        dates = public_dates(edition.descriptor())
+        worksheet["publication_date"] = dates["issued"]
+        if "source_data_cutoff" in dates:
+            worksheet["source_data_cutoff"] = dates["source_data_cutoff"]
+            worksheet["expected_frequency"] = dates["expected_frequency"]
+            worksheet["dates"] = [
+                {"type": {"id": "issued"}, "date": dates["issued"], "description": "Official release of Data Edition 1."},
+                {"type": {"id": "other"}, "date": dates["source_data_cutoff"], "description": "Cutoff for Leipzig musiXplora source data."},
+            ]
         worksheet["catalogue_release"] = manifest["release"]
-        worksheet["edition"] = {"number": edition.number, "issued": edition.issued, "fingerprint": edition.id,
+        worksheet["edition"] = {"number": edition.number, **dates, "fingerprint": edition.id,
                                 "catalogue": edition.base, "place_snapshot": edition.supplement,
                                 "source_fingerprints": edition.fingerprints}
     if archive_url is not None and not portable_index:

@@ -24,6 +24,9 @@ def check(origin, research_indexes=False):
     about = data('edition-description')
     require(about['edition']['id'] == 'ed-3d4263b7e07af35d2133' and about['edition']['number'] == 1,
             'Wrong numbered edition')
+    require(about['edition']['issued'] == '2026-12-01'
+            and about['edition']['source_data_cutoff'] == '2026-07-13'
+            and about['edition']['expected_frequency'] == 'annual', 'Incorrect edition dates or expected frequency')
     require(about['coverage']['original_ids'] == 221004 and about['coverage']['privacy_masked_person_records'] == 22,
             'Incorrect record or masking total')
     require(data('navigator-links')['version'] == 'nl-5d29b6614a613e13fed8', 'Wrong Navigator revision')

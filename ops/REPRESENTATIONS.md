@@ -1,6 +1,6 @@
 # Numbered representations and independent access
 
-The catalogue, its archival JSON and its RDF files use the same original identifiers. A numbered catalogue link selects the scholarly edition. A file checksum identifies the precise bytes in a package revision. The frozen inventory records which editorial annotations and graph software accompany the edition. Reviews take place every six months. Issue another number when the research data change.
+The catalogue, its archival JSON and its RDF files use the same original identifiers. A numbered catalogue link selects the scholarly edition. A file checksum identifies the precise bytes in a package revision. The frozen inventory records which editorial annotations and graph software accompany the edition. Further data editions are expected annually. Issue another number when the research data change.
 
 ## One instrument, four machine representations
 

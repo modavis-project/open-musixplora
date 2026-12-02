@@ -276,7 +276,7 @@ def visualization_files(directory, edition, catalogue=None, count=None):
 @contextmanager
 def application_context(public_data=None, visualization_data=None, edition=None, catalogue=None, count=None):
     code = [ROOT / name for name in ("server.py","catalogue.py","views.py","resources.py","editions.py",
-                                      "public_identifiers.py","scholarship.py","edition_description.py","ontology_profile.py","graph_distributions.py","guides.py","legal_notices.py","graph.py","negotiation.py","vocabulary.py","snapshot_access.py",
+                                      "public_identifiers.py","scholarship.py","edition_credits.py","edition_dates.py","edition_description.py","ontology_profile.py","graph_distributions.py","guides.py","legal_notices.py","graph.py","negotiation.py","vocabulary.py","snapshot_access.py",
                                       "place_visualization.py","visualizations.py","chronology.py","relationship_overview.py",
                                       "relationship_graph.py","object_history.py","sound_sampling.py",
                                       "event_cohorts.py","record_comparison.py","research_selection.py",

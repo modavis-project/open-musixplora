@@ -104,13 +104,13 @@ const options = (entries, selected) =>
     )
     .join("");
 const editionName = () => t("Data edition ", "Datenausgabe ") + site.edition.number;
-const editionDate = () =>
+const editionDate = (date = site.edition.issued) =>
   new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(site.edition.issued + "T12:00:00Z"));
+  }).format(new Date(date + "T12:00:00Z"));
 
 function setLocation() {
   const p = new URLSearchParams(location.search);
@@ -795,6 +795,10 @@ function editionPage() {
     editionDate() +
     (site.preview ? " · " + t("Local preview", "Lokale Vorschau") : "") +
     "</p></header>" +
+    (site.edition.source_data_cutoff ? "<p>" +
+      t("Source data cutoff for musiXplora", "Stichtag des musiXplora-Datenbestands") + " · " +
+      editionDate(site.edition.source_data_cutoff) + ". " + (site.edition.expected_frequency === "annual" ?
+        t("Further data editions are planned annually.", "Weitere Datenausgaben sind jährlich vorgesehen.") : "") + "</p>" : "") +
     '<section id="sources"><h2>' + t("Sources and coverage", "Quellen und Umfang") + '</h2><p>' +
     a("./edition-description-" + lang + ".html", t("Scope, attribution and terms of reuse", "Bestand, Verantwortlichkeiten und Nutzungsbedingungen")) +
     "</p><p>" + count(site.counts.records) + " " +

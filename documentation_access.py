@@ -11,7 +11,7 @@ def identifiers(d):
         [("Adresse auf dem Katalogserver", "Path on the catalogue server"), ("Verwendung", "Use")],
         [
             ("/id/4013925", ("Eintrag in der aktuellen Datenausgabe", "Record in the current data edition")),
-            ("/version/1/id/4013925", ("Zitieradresse für Datenausgabe 1 vom 20. November 2026", "Citation for data edition 1, issued on 20 November 2026")),
+            ("/version/1/id/4013925", ("Zitieradresse für Datenausgabe 1 vom 1. Dezember 2026", "Citation for data edition 1, issued on 1 December 2026")),
             ("/version/1/id/4013925/json", ("JSON mit Verweisen auf Beziehungen, Kennungen, Aussagen und Quellennachweise", "JSON with links to relationships, identifiers, statements and source references")),
             ("/version/1/id/4013925/modon", ("openMusiXplora-Austauschgraph mit MODAVIS-ON und OMARO in JSON-LD", "openMusiXplora exchange graph using MODAVIS-ON and OMARO in JSON-LD")),
             ("/version/1/id/4013925/cidoc-crm", ("Abbildung in CIDOC CRM als Turtle-Datei", "CIDOC CRM mapping in a Turtle file")),
@@ -19,8 +19,8 @@ def identifiers(d):
     )
     d.heading("Einen Datenstand zitieren", "Citing a particular edition")
     d.paragraph(
-        "Für ein Zitat übernimmt man den Titel, die Originalkennung, die Nummer und das Datum der Datenausgabe sowie die nummerierte Adresse. Der Bestand wird halbjährlich geprüft. Ändern sich die Forschungsdaten, erhält die nächste Datenausgabe eine eigene Nummer. Eine neue Verpackung derselben Daten lässt sich anhand ihres Dateiverzeichnisses und der Prüfsummen unterscheiden. Frühere nummerierte Adressen behalten ihre Bedeutung.",
-        "A citation gives the title, original ID, edition number, issue date and numbered URL. The catalogue is reviewed every six months. A change to the research data receives a new edition number. A repackaging of the same data can be identified by its file manifest and checksums. Earlier numbered URLs continue to identify their original edition.",
+        "Für ein Zitat übernimmt man den Titel, die Originalkennung, die Nummer und das Datum der Datenausgabe sowie die nummerierte Adresse. Weitere Datenausgaben sind jährlich vorgesehen. Ändern sich die Forschungsdaten, erhält die nächste Datenausgabe eine eigene Nummer. Eine neue Verpackung derselben Daten lässt sich anhand ihres Dateiverzeichnisses und der Prüfsummen unterscheiden. Frühere nummerierte Adressen behalten ihre Bedeutung.",
+        "A citation gives the title, original ID, edition number, issue date and numbered URL. Further data editions are expected annually. A change to the research data receives a new edition number. A repackaging of the same data can be identified by its file manifest and checksums. Earlier numbered URLs continue to identify their original edition.",
     )
     d.links(("/version/1/id/4013925", "Kinoorgel in Datenausgabe 1", "Cinema organ in data edition 1"),
             ("/{lang}/citation", "Zitierhinweise", "Citation guidance"),

@@ -4,6 +4,12 @@ The version DOI `10.5281/zenodo.24567547` identifies Data Edition 1. Its top-lev
 
 The root credits Dominik Ukolov (Digital Humanities, Friedrich-Schiller-University Jena) as the creator of this preservation edition. Its source is a separately described Leipzig project. That source credits its editor Josef Focht and the members of the original project team. The graph links documented person identifiers to their corresponding agents. [Source project register](https://fdhl.info/dh-projekte/)
 
+## Release dates and source coverage
+
+Data Edition 1 has one official issue and publication date, **1 December 2026**. The HDM root records it in `datePublished` and `dct:issued`. The cutoff for the original Leipzig musiXplora source data is **13 July 2026**. In the HDM graph, the root and edition link to a `PropertyValue` with `propertyID` equal to `source_data_cutoff`. The edition series records its expected annual frequency in `dct:accrualPeriodicity`, using the [EU annual frequency term](http://publications.europa.eu/resource/authority/frequency/ANNUAL).
+
+The file inventory records the same values in `edition.issued`, `source_data_cutoff` and `expected_frequency`. The frozen native manifest, range index and component snapshot retain 20 November 2026 as their internal snapshot date. Those original values are used to verify the preserved components. Individual evidence, annotations and external concordances retain their own dates.
+
 ## Start with the descriptor
 
 1. Obtain the descriptor for the exact version. After publication its file endpoint is `https://zenodo.org/api/records/24567547/files/ro-crate-metadata.json/content`. Check its SHA-256 against a trusted copy of `descriptor-pins.json`. Before publication an authorized operator can verify the same bytes from the draft.
@@ -49,7 +55,7 @@ The root points to the edition's component-specific terms. Catalogue metadata an
 
 Use Python 3.11 or later. The optional dependency pins the reference implementation to the commit of release v1.0.2. The contracts are HDM profile 1.0.0 and Collection Index 1.0.0. Their schemas, contexts and SHACL shapes are bundled with that implementation. The web server and Portable have no runtime dependency on HDM. [HDM specification](https://modavis-project.github.io/heritage-deposit-manifest/1.0/) · [Collection Index specification](https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/) · [Reference release](https://doi.org/10.5281/zenodo.24748435)
 
-From the repository root, provide a read-only directory containing the exact 66 original payloads listed in the first two inventory groups. A complete copy of the previous or current deposit can also be used. The output must be a new sibling directory. The operation reads the original files, verifies their hashes and produces a complete candidate. Allow space for a second copy if hard links are unavailable.
+From the repository root, provide a read-only directory containing the exact 66 payloads listed in the first two groups of the current inventory, or the complete 70-file deposit. The output must be a new sibling directory. The operation reads the original files, verifies their hashes and produces a complete candidate. Allow space for a second copy if hard links are unavailable.
 
 ```sh
 python3 -m venv .venv-hdm
@@ -64,7 +70,7 @@ hdm collection lookup /path/to/new-candidate hdm-collection-index.jsonl.gz \
   https://musixplora.modavis.org/id/ 4013925 --output /path/to/kinoorgel.json
 ```
 
-`--publication-date` is the publication date in the version-specific repository metadata. `2026-12-01` is the date entered in the reserved draft. Confirm it before publishing. The source edition issue date is 20 November 2026. A change to the deposit date requires regenerating the descriptor and its repository-side trust pin.
+`--publication-date` defaults to the official release date of Edition 1. The build also verifies the date in the deposited `edition.json`. Use the Edition 1 component files that match the checksums in this repository's current `edition/1/files.json`.
 
 The producer validates the native locator, counts by carrier and record family, each source checksum, the complete component ZIP and SHACL. The standalone collection verification reads all 221,004 native members. For edge-case coverage, repeat `lookup` with `B2817`, `b2817` and `'c0132 '` and verify distinct bytes. A missing ID must fail. `B2817` resolves to `records/3f/~4232383137.json` in `records-0022.zip`. Lowercase `b2817` resolves to `records/9f/b2817.json` in `records-0023.zip`. The trailing-space key in that second ZIP resolves to `records/40/~633031333220.json`.
 

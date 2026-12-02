@@ -1,6 +1,6 @@
 # openMusiXplora Data Edition 1 · MODAVIS identifiers and organ records
 
-Data Edition 1 was issued on 20 November 2026. Its source-data fingerprint is `ed-3d4263b7e07af35d2133`. Navigator link revision `nl-5d29b6614a613e13fed8` connects original Leipzig identifiers to MODAVIS Pipe Organ Dataset (POD) version 1.6.0. The edition deposit has record number `24567547` and version DOI `10.5281/zenodo.24567547`. MODAVIS POD is a separate dataset. [POD 1.6.0 and its identifier ledger](https://doi.org/10.5281/zenodo.22308263)
+The official release date of Data Edition 1 is 1 December 2026. The cutoff for the original Leipzig musiXplora data is 13 July 2026. The Navigator reconciliation was prepared subsequently for this edition. Further data editions are expected annually. Its source-data fingerprint is `ed-3d4263b7e07af35d2133`. Navigator link revision `nl-5d29b6614a613e13fed8` connects original Leipzig identifiers to MODAVIS Pipe Organ Dataset (POD) version 1.6.0. The edition deposit has record number `24567547` and version DOI `10.5281/zenodo.24567547`. MODAVIS POD is a separate dataset. [POD 1.6.0 and its identifier ledger](https://doi.org/10.5281/zenodo.22308263)
 
 ## Which file should I open?
 

@@ -234,7 +234,7 @@ def openapi():
             "Selected catalogue edition, components and checksummed distributions"
         ),
         "/api/v1/editions": getter(
-            "Published data editions, change notes, package revisions, six-monthly reviews and legacy selectors"
+            "Published data editions, change notes, package revisions, review history and legacy selectors"
         ),
         "/api/v1/evidence/{id}": getter("Source row reference", [param("id", "path")]),
         "/api/v1/vocab": getter("Controlled vocabulary"),
@@ -441,6 +441,8 @@ class Handler(BaseHTTPRequestHandler):
         edition = getattr(self, "edition", None)
         if edition is not None:
             self.send_header("X-Catalogue-Edition", edition.id)
+            if edition.issued:
+                self.send_header("X-Catalogue-Edition-Date", edition.issued)
             if status in (200, 206):
                 if self.pinned:
                     self.send_header("Content-Location", self.content_location)
