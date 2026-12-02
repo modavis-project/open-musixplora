@@ -2,7 +2,7 @@
 
 Technical handover · 2 December 2026
 
-After publication and verification, a static page can link directly to an individual file inside a named ZIP on Zenodo. For that route, Zenodo serves the member and the static host serves the link. A shared DOI-based resolver would add a stable address for the same member across repository or mirror changes. Both access paths use the same edition-specific file inventory.
+Static pages can link directly to verified native JSON members inside the published Zenodo ZIPs. For that route, Zenodo serves the member and the static host serves the link. A shared DOI-based resolver would add a stable address for the same member across repository or mirror changes. Both access paths use the same edition-specific file inventory.
 
 ## 1. Release state and identifiers
 
@@ -13,14 +13,14 @@ After publication and verification, a static page can link directly to an indivi
 | Expected publication frequency | Annual |
 | Edition fingerprint | `ed-3d4263b7e07af35d2133` |
 | Working citation for the Kinoorgel | [Edition 1, original ID 4013925](https://musixplora.modavis.org/version/1/id/4013925) |
-| Zenodo version record | **24567547**, unpublished draft, reserved for Data Edition 1 |
-| Reserved version DOI | `10.5281/zenodo.24567547` |
+| Zenodo version record | [24567547](https://zenodo.org/records/24567547), published Data Edition 1 |
+| Version DOI | [10.5281/zenodo.24567547](https://doi.org/10.5281/zenodo.24567547) |
 | Edition 1 preservation layout | 66 source, Navigator and Portable files, a bilingual reader’s guide, the HDM Collection Index, the edition-wide inventory and the HDM root. The [external descriptor pins](../edition/1/descriptor-pins.json) authenticate the two top-level descriptors. |
-| Public status on 30 November | Anonymous record API and DOI returned 404. The proposed musiXplora W3ID path also returned 404. |
+| Public verification, 2 December 2026 | The DOI and record resolve anonymously. At least one native JSON member was retrieved and checked in each of the 31 ZIPs. W3ID registration is pending. |
 
 The release-wide `EDITION-1-FILES.json` inventories the source data, viewer and Navigator supplement. `EDITION-1-NAVIGATOR.md` supplies the exact filenames, an offline lookup and the two-ID example of Dom François Bédos de Celles. The supplement is part of Edition 1. Its revision is `nl-5d29b6614a613e13fed8`. [Deposited release guide](reconciliation/EDITION-1-NAVIGATOR.md)
 
-Keep the existing draft to retain its reserved DOI. Until the public file checks pass, use the numbered catalogue citation. After publication, the version DOI identifies the complete deposited edition. The concept DOI, when present, identifies the version series. Cite the specific version DOI together with the original ID when referring to a record. Record the representation and checksum when the exact file matters. [Edition file inventory](../edition/1/files.json) · [Zenodo DOI reservation](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) · [Zenodo versioning](https://help.zenodo.org/docs/deposit/manage-versions/)
+The version DOI identifies Data Edition 1. The [concept DOI](https://doi.org/10.5281/zenodo.24567546) identifies the edition series. Cite the specific version DOI together with the original ID when referring to a record. Record the representation and checksum when the exact file matters. [Edition file inventory](../edition/1/files.json) · [Zenodo DOI reservation](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) · [Zenodo versioning](https://help.zenodo.org/docs/deposit/manage-versions/)
 
 ## 2. Choose the access path
 
@@ -57,7 +57,7 @@ The corrected Edition 1 locator gives this JSON row. The digest is for the **unc
 {"id":"4013925","type":"Object","archive":"records-0011.zip","member":"records/e1/4013925.json","bytes":465842,"sha256":"a286b17d1d48de759d2226769af97750e7f2bf563cbfc81d2a06071cb66e24e8"}
 ```
 
-If the final deposit retains these filenames and the anonymous member check succeeds, the static link is the following. This is a preview of the route for the current draft.
+This URL downloads the verified JSON directly from the published ZIP.
 
 ```text
 https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e1/4013925.json
@@ -85,7 +85,7 @@ print(record["profile"]["label"])
 
 The JSON contains the profile and complete relationship, identifier, statement and evidence collections. The [live API profile](https://musixplora.modavis.org/version/1/api/v1/entities/4013925) links to paginated collections. Compare the archived file to its own digest.
 
-The checked component ZIP is `edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip`. It holds these two separately inventoried Kinoorgel representations. A direct link uses the same URL pattern with this ZIP and the selected member path.
+Zenodo returned HTTP 500 for both individual Kinoorgel RDF member URLs during release verification on 2 December 2026. The complete [component ZIP on Zenodo](https://zenodo.org/api/records/24567547/files/edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip/content) downloads anonymously. The server and Portable serve the exact extracted files, checked against the edition snapshot. The public CLI can also recover either file from this ZIP. [Download links for both representations](../edition/1/README.md#retrieve-the-kinoorgel-in-three-formats)
 
 | Representation | Member path | Decoded bytes | SHA-256 |
 | --- | --- | ---: | --- |
@@ -96,7 +96,7 @@ The native ZIPs cover all original IDs in JSON. The component ZIP supplies the d
 
 ## 4. Static hosting and fallback
 
-- **Direct link.** On the Portable record page, a verified binding enables **Download JSON from Zenodo**. This is an ordinary link and works from a plain static host. For an in-page read, check CORS on the actual response. Check `Content-Disposition` to determine whether the browser will download or display the file. On 30 November, the published VAO control returned HTTP 200 and served the linked README as an attachment. Its response omitted the cross-origin header for the catalogue origin. Use the verified member path and test the specific URL again on the published openMusiXplora record. [Live VAO ZIP member](https://zenodo.org/records/23287792/files/vao-standard-0.6.0.zip/container/vao-standard-0.6.0/README.md) · [InvenioRDM UI route implementation](https://github.com/inveniosoftware/invenio-app-rdm/blob/master/invenio_app_rdm/config.py)
+- **Direct link.** On the Portable record page, a verified binding enables **Download JSON from Zenodo**. This is an ordinary link and works from a plain static host. For an in-page read, check CORS on the actual response. Check `Content-Disposition` to determine whether the browser will download or display the file. The native JSON member for the Kinoorgel can be opened as an ordinary link. Portable reads the same data from its own origin for its in-page display. [Kinoorgel JSON on Zenodo](https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e1/4013925.json)
 - **Indexed Portable access.** The Portable viewer can serve detached compressed blocks from its own host. A client can also fetch a block from `records.zip` using a pinned `index.json`. For the audited Kinoorgel block, `Range: bytes=28928299-28985785` selected 57,487 compressed bytes. Authenticate the index using an independently held SHA-256. Check a `206` response, `Content-Range` where exposed, the lengths, decoded block digest and exact ID. The browser may be unable to read `Content-Range` across origins even when it can read the body. The Python reader or a same-origin mirror can check that header directly. [Portable record reader](../PORTABLE_RECORDS.md) · [HTTP range semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-14)
 - **Complete shard or offline recovery.** Keep a link to the named ZIP and its locator so the reader can extract the member with an ordinary ZIP tool and verify it offline. This remains usable if a provider disables member extraction, blocks cross-origin reads or changes its route. A verified independent static mirror can also serve the exact loose JSON or graph file.
 
@@ -146,7 +146,7 @@ python3 ops/prepare_zenodo.py "$edition_dir" \
   --inventory-only > "$work_dir/deposit-worksheet.json"
 ```
 
-**After separately authorized publication.** Confirm the public record, its version DOI and anonymous file visibility. Verify the exact index, native manifest and all native ZIP hashes against the reviewed local files. The native verifier also reads one member per shard through the public endpoint. Independently compare the public locator, schema, snapshot and component bundle with the retained inventory. Check the Kinoorgel JSON and the two graph examples explicitly, including response headers and decoded SHA-256. Include `B2817` and `b2817` as distinct IDs, `c0132 ` with its trailing space, an unknown ID, a full-ZIP download and the fallback without Zenodo in the site acceptance. Use the corrected Edition 1 fingerprint and current file inventory. The [Edition 1 plan](../edition/1/zenodo-plan.json) gives the reserved record number, version DOI and expected archive layout. The verifier checks these against anonymous public responses before enabling the links.
+**Checking a published edition.** Confirm the public record, its version DOI and anonymous file visibility. Verify the exact index, native manifest and all native ZIP hashes against the reviewed local files. The native verifier also reads one member per shard through the public endpoint. Independently compare the public locator, schema, snapshot and component bundle with the retained inventory. Check the Kinoorgel JSON and the two graph examples explicitly, including response headers and decoded SHA-256. Include `B2817` and `b2817` as distinct IDs, `c0132 ` with its trailing space, an unknown ID, a full-ZIP download and the fallback without Zenodo in the site acceptance. Use the corrected Edition 1 fingerprint and current file inventory. The [Edition 1 plan](../edition/1/zenodo-plan.json) gives the version record number, version DOI and expected archive layout. The verifier checks these against anonymous public responses before enabling the links.
 
 ```sh
 python3 ops/verify_native_deposit.py "$native_dir/native-manifest.json" \
@@ -179,7 +179,7 @@ The `record` mode takes `mode` and `portable_index` as its layout fields. It sup
 python3 ops/bind_server_members.py "$edition_archive/ed-3d4263b7e07af35d2133"
 ~~~
 
-The bilingual **Data formats / Datenformate** section links to each verified file. The API returns `archived_representations` with its format, media type, URL, uncompressed byte count and SHA-256. For the Kinoorgel, use `/version/1/api/v1/entities/4013925`. For an ordinary record the archived representation is its native JSON. A local indexed lookup preserves original spelling and whitespace and makes no network request. A draft or record-level DOI alone does not enable these links.
+The bilingual **Data formats / Datenformate** section links to each verified file. The API returns `archived_representations` with its format, media type, URL, uncompressed byte count and SHA-256. The `delivery` field identifies a verified `zenodo-member` or `edition-copy`. The `archive_url` and `member_path` fields locate the original bytes on Zenodo in either case. For the Kinoorgel, use `/version/1/api/v1/entities/4013925`. For an ordinary record the archived representation is its native JSON. A local indexed lookup preserves original spelling and whitespace and makes no network request. A draft or record-level DOI alone does not enable these links.
 
 **Application citations.** Separately, `ops/publication.py bind-zenodo` verifies the public index and streams the composite `records.zip` to confirm its digest, then updates the local edition register. Run it on the approved register under the deployment procedure. It binds one Zenodo deposit per scholarly edition. Additional archive package DOIs would need a separate registry entry and, to expose them in the application, an extension of the edition register. Independently verify the remaining bulk files against the release worksheet. [Native binding verifier](verify_native_deposit.py) · [Application register](publication.py)
 

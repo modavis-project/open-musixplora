@@ -37,7 +37,7 @@ The record pages display all four public record collections with their source re
 | --- | --- | --- |
 | Expanded static showcase | A normal HTTP link to a real JSON file for each original ID. For Johann Heinrich Silbermann the local file is `downloads/native/records/1b/s4164.json`. | Original catalogue tables, JSON Lines, SQLite, RDF, place supplement, source references and native ZIPs. |
 | Compact static site | The browser downloads one indexed block, verifies it, then offers the original JSON bytes to view or save. The edition 1 examples also have plain `.json` links. | All 221,004 original IDs in 31 named-member ZIPs, including entries known only from references. The independent source-reference blocks cover 2,387,222 locators. The vocabulary and RDF relationship graph are available as ordinary downloads. |
-| Future Zenodo-bound edition | A verified native ZIP layout supports a direct HTTPS link to a named JSON file. For the current local layout, `s4164` is at `records/1b/s4164.json` inside `records-0030.zip`. Other archive layouts can provide a version DOI and keep the individual downloads on the static site. | One versioned deposit can host the edition's archives and manifests. A version DOI identifies the dataset and the original IDs identify its items. |
+| Published Zenodo edition | The native ZIP layout provides a direct HTTPS link to the JSON for each original ID. For example, `s4164` is at `records/1b/s4164.json` inside `records-0030.zip`. Other archive layouts can provide a version DOI and keep the individual downloads on the static site. | One versioned deposit holds the edition’s archives and manifests. A version DOI identifies the dataset and the original IDs identify its items. |
 
 The compact site retrieves the SHA-256-pinned `version/1/index.json` and the relevant `blocks/…deflate` file by ordinary HTTP GET. Range request support is optional. For programmatic search import `search` from `version/1/search.mjs`. For programmatic record and evidence access, download the two Python reader files. Run these examples inside the extracted `version/1` directory.
 
@@ -78,8 +78,8 @@ The explicit query gateway `resolve.html?edition=1&id=s4164` resolves an origina
 Copy [the per-edition Zenodo plan](ops/zenodo-deposit.example.json) for each
 numbered data edition. The plan has placeholders for the version-specific record ID,
 version DOI and archive layout. Leave them empty while the deposit is pending.
-For Edition 1 the reserved version DOI is `10.5281/zenodo.24567547`. Portable serves its local files while the deposit is in draft. Its Navigator supplement uses local shards independently of Zenodo. [Edition 1 deposit guide](ops/reconciliation/EDITION-1-NAVIGATOR.md)
-The source archive, its index and all catalogue records can already be used and cited.
+Data Edition 1 is published under version DOI [10.5281/zenodo.24567547](https://doi.org/10.5281/zenodo.24567547). Portable serves its local files independently of the deposit. Its Navigator supplement uses local shards independently of Zenodo. [Edition 1 deposit guide](ops/reconciliation/EDITION-1-NAVIGATOR.md)
+The version DOI, original identifier and locator identify an individual record in this edition.
 
 ```sh
 python3 ops/prepare_zenodo.py "$edition_dir" --portable-index "$portable_dir/index.json" --record-files "$build_dir/Showcase/downloads/native/native-manifest.json" --inventory-only > worksheet.json

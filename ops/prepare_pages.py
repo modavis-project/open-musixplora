@@ -4,6 +4,7 @@ import argparse
 import hashlib
 from io import BytesIO
 import json
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
@@ -14,6 +15,9 @@ from zipfile import BadZipFile, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import edition_credits
+from documentation import Chapter
+from documentation_access import edition_one_archive_files, portable_access
+from portable_documentation import resolver
 from edition_dates import dataset_date_fields, public_dates
 from build_static_site import deposit_status
 from ops import edition_download, zenodo_binding
@@ -167,21 +171,33 @@ def publication_notes(version, release):
     """Update the deployment copy of the pre-publication prose in both languages."""
     doi = release["version_doi"]
     doi_link = f'<a href="https://doi.org/{doi}">{doi}</a>'
-    prose = {
-        "de": (f"Für Datenausgabe 1 ist bei Zenodo der Versions-DOI {doi} reserviert. Bis zur Veröffentlichung empfiehlt sich die nummerierte Eintragsadresse als Quellenangabe.",
-               f"Die Datenausgabe 1 ist bei Zenodo unter dem Versions-DOI {doi_link} veröffentlicht. Einzelne Einträge lassen sich über ihre nummerierte Eintragsadresse zitieren.",
-               ("archive.html", "handbuch.html")),
-        "en": (f"Zenodo has reserved the version DOI {doi} for Edition 1. Until publication, cite the numbered record URL.",
-               f"Zenodo has published Edition 1 under the version DOI {doi_link}. Cite individual records using their numbered record URLs.",
-               ("archives.html", "handbook.html")),
-    }
-    for language, (before, after, names) in prose.items():
-        for name in names:
-            page = version / "documentation" / language / name
-            html = page.read_text(encoding="utf-8")
-            if html.count(before) != 1:
-                raise ValueError(f"Expected the pre-publication statement in {page.name}")
-            page.write_text(html.replace(before, after), encoding="utf-8")
+    for lang, archive, operations, handbook in (("de", "archive", "betrieb", "handbuch"),
+                                               ("en", "archives", "operations", "handbook")):
+        folder = version / "documentation" / lang
+        d = Chapter(lang, release, resolve=resolver(folder, release["edition"]["number"], lang))
+        before_doi = d.t(f"Für Datenausgabe 1 ist bei Zenodo der Versions-DOI {doi} reserviert.",
+                         f"Zenodo has reserved the version DOI {doi} for Edition 1.")
+        after_doi = d.t(f"Datenausgabe 1 ist bei Zenodo unter dem Versions-DOI {doi_link} veröffentlicht. Einzelne Einträge lassen sich über ihre nummerierte Eintragsadresse zitieren. EDITION-1-FILES.json verzeichnet die Archivdateien und ihre Prüfsummen.",
+                        f"Zenodo has published Edition 1 under the version DOI {doi_link}. Cite individual records using their numbered URLs. EDITION-1-FILES.json lists the deposit files and their checksums.")
+        edition_one_archive_files(d)
+        archive_html = "".join(d.parts)
+        d.parts.clear()
+        portable_access(d)
+        notes = (
+            ((archive, handbook), before_doi, "<p>" + after_doi + "</p>"),
+            ((archive, handbook), d.t("Nach der Veröffentlichung kann eine statische Seite",
+                                     "After publication, a static page"), archive_html),
+            ((operations, handbook), d.t("Für GitHub Pages liegt ein lokal geprüftes Paket vor.",
+                                        "The GitHub Pages package has been verified locally."), "".join(d.parts)),
+        )
+        for articles, opening, replacement in notes:
+            pattern = re.compile(r"<p>" + re.escape(opening) + r"[^<]*</p>")
+            for article in articles:
+                page = folder / (article + ".html")
+                html, count = pattern.subn(lambda _: replacement, page.read_text(encoding="utf-8"))
+                if count != 1:
+                    raise ValueError(f"Expected one frozen documentation paragraph beginning {opening!r} in {page}")
+                page.write_text(html, encoding="utf-8")
 
 
 def preservation_links(record, remote, files):

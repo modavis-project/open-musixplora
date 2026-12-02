@@ -17,7 +17,7 @@ The console starts in the current data edition. Use `menu` to view the workflows
 
 Set `OPENMXP_BASE_URL` or pass `--base-url` to use a different HTTPS origin or loopback preview. To run setup commands from an installed copy, set `OPENMXP_PROJECT_ROOT` to the application checkout or specify `static --project-root PATH` or `server --project-root PATH` before the subcommand. Data and the web application are supplied separately from the CLI installation.
 
-Run `openmxp-cli endpoints` for the public API, the reserved Zenodo record, and the authentication methods. The catalogue is public. Zenodo draft reads use `ZENODO_API_KEY` and require `--draft`. VPS diagnostics and staging use the local `ssh modavis` configuration. The CLI contains no publish, activate, or W3ID submission command.
+Run `openmxp-cli endpoints` for the public API, the Zenodo version record, and the authentication methods. The catalogue is public. Zenodo draft reads use `ZENODO_API_KEY` and require `--draft`. VPS diagnostics and staging use the local `ssh modavis` configuration. The CLI contains no publish, activate, or W3ID submission command.
 
 ## Find and retrieve specific data
 
@@ -43,14 +43,14 @@ openmxp-cli archive member /path/to/record-locations.jsonl.gz 4013925 \
   --sha256 "$LOCATOR_SHA256" --directory /path/to/native --output kinoorgel-native.json
 openmxp-cli archive component /path/to/edition-snapshot.json data/cidoc-crm/4013925.ttl \
   --sha256 "$SNAPSHOT_SHA256" --output kinoorgel-archived.ttl
-openmxp-cli archive zenodo-files --draft
+openmxp-cli archive zenodo-files 24567547
 ```
 
 For Edition 1, the Kinoorgel's original ID is `4013925`. Its locator identifies `records-0011.zip` and member `records/e1/4013925.json`. The CLI verifies the uncompressed bytes against the locator. Obtain the expected locator, snapshot and Portable index SHA-256 values from the corresponding verified edition receipt. A remote index requires an independently known digest. Portable supports HTTP range reads or companion static blocks via `--detached`. For Portable range archives, use `--full-download-limit BYTES` to allow a complete ZIP download. See the [archive formats and Zenodo handover](ops/ZENODO_DIRECT_ACCESS_HANDOVER.md).
 
 For a deposited graph, add `--zenodo-record 24567547` to the `archive component` command above. If Zenodo cannot serve the individual member, the CLI retrieves the snapshot’s named component ZIP (285,055 bytes in Edition 1). This fallback accepts a ZIP of at most 32 MiB and checks its length and SHA-256 before opening it. The CLI then verifies the exact member path, decoded length and SHA-256 before writing the output.
 
-Edition 1 has Zenodo draft record `24567547` and reserved version DOI `10.5281/zenodo.24567547`. Anonymous Zenodo member access depends on publication and verification against that version's final archive names and manifest. Local and Portable archive access can be used before then.
+Edition 1 is published under version DOI `10.5281/zenodo.24567547`. The version-specific locator supplies the ZIP filename, member path, decoded length and SHA-256 for each original identifier. [Zenodo data edition](https://doi.org/10.5281/zenodo.24567547)
 
 ## Set up openMusiXplora Portable
 
@@ -63,7 +63,7 @@ openmxp-cli static restore dist/portable-copy --archive /path/to/final-portable.
 openmxp-cli static serve dist/portable
 ```
 
-Open [the Portable preview](http://127.0.0.1:5522/open-musixplora/). After the edition is public, `openmxp-cli static restore dist/portable-public --public-links` retrieves the fixed version from Zenodo and verifies the direct archive links. Each restore uses a new destination directory. The edition fingerprint, original ZIP checksum and supplement revision come from this checkout.
+Open [the Portable preview](http://127.0.0.1:5522/open-musixplora/). `openmxp-cli static restore dist/portable-public --public-links` retrieves the fixed version from Zenodo and verifies the direct archive links. Each restore uses a new destination directory. The edition fingerprint, original ZIP checksum and supplement revision come from this checkout.
 
 For a source rebuild or additional verification:
 
@@ -88,7 +88,7 @@ Use the reviewed local deposit files to restore the complete server data directo
 openmxp-cli server restore /path/to/new-server-data --from-dir /path/to/edition-1-files
 ```
 
-After publication, omit `--from-dir` to retrieve the pinned Zenodo files anonymously. Add `--bind-zenodo` to qualify archive links. The [server setup guide](SERVER.md) explains how to start Compose or the Python server with the resulting edition registry, visualization indexes and Navigator supplement.
+Omit `--from-dir` to retrieve the pinned Zenodo files anonymously. Add `--bind-zenodo` to qualify archive links. The [server setup guide](SERVER.md) explains how to start Compose or the Python server with the resulting edition registry, visualization indexes and Navigator supplement.
 
 ```sh
 openmxp-cli server check-release /path/to/retained-release --full

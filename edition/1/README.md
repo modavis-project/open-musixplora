@@ -2,7 +2,7 @@
 
 The official issue and publication date of Data Edition 1 is **1 December 2026**. Its Leipzig musiXplora source-data cutoff is **13 July 2026**. Later reconciliation and archival processing are documented separately. Further data editions are expected annually. The [edition registration](edition.json) supplies the date used in citations. The native ZIP manifest, Portable range index and frozen component snapshot retain 20 November 2026 as the original technical snapshot date.
 
-The reserved version DOI is `10.5281/zenodo.24567547`. Zenodo record `24567547` holds the version for this edition. The examples below give its planned **public** URLs. Before publication, use the reviewed local files. The release includes the masked base edition `ed-3d4263b7e07af35d2133` and Navigator supplement `nl-5d29b6614a613e13fed8`. Retain both identifiers when documenting an installation.
+The edition is available on Zenodo under version DOI [10.5281/zenodo.24567547](https://doi.org/10.5281/zenodo.24567547). The examples below use the public version-specific URLs. The release includes the masked base edition `ed-3d4263b7e07af35d2133` and Navigator supplement `nl-5d29b6614a613e13fed8`. Retain both identifiers when documenting an installation.
 
 | Purpose | File in the deposit | How it is used |
 |---|---|---|
@@ -20,26 +20,23 @@ The base export contains 220,042 identifiers. With the additional 962 place reco
 
 The [HDM implementation and reproduction guide](HDM.md) describes the representations, keys, checksum scopes and validation procedure.
 
-## Three links for the Kinoorgel
+## Retrieve the Kinoorgel in three formats
 
-The edition record DOI identifies the whole deposition. A complete distribution is retrieved using the record ID and filename. An individual ZIP member adds the literal path inside its containing ZIP. ID `4013925` is an object. Its full native JSON has 465,842 uncompressed bytes and SHA-256 `a286b17d1d48de759d2226769af97750e7f2bf563cbfc81d2a06071cb66e24e8`.
+The Kinoorgel has the original identifier `4013925`. The [release inventory](https://zenodo.org/api/records/24567547/files/EDITION-1-FILES.json/content) gives each archive's size and checksum. The JSON locator and component snapshot give the paths and checksums for individual files.
 
-```text
-Release inventory
-https://zenodo.org/api/records/24567547/files/EDITION-1-FILES.json/content
+| Download | Archive and exact member path |
+| --- | --- |
+| [Complete native JSON on Zenodo](https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e1/4013925.json) | `records-0011.zip` → `records/e1/4013925.json` |
+| CIDOC CRM Turtle · [server](https://musixplora.modavis.org/version/1/data/cidoc-crm/4013925.ttl) · [Portable](https://modavis-project.github.io/open-musixplora/version/1/data/cidoc-crm/4013925.ttl) | Component ZIP → `data/cidoc-crm/4013925.ttl` |
+| MODAVIS-ON / OMARO JSON-LD · [server](https://musixplora.modavis.org/version/1/data/modon/4013925.jsonld) · [Portable](https://modavis-project.github.io/open-musixplora/version/1/data/modon/4013925.jsonld) | Component ZIP → `data/modon/4013925.jsonld` |
 
-Kinoorgel · original JSON
-https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e1/4013925.json
+The native JSON contains 465,842 bytes and has SHA-256 `a286b17d1d48de759d2226769af97750e7f2bf563cbfc81d2a06071cb66e24e8`. For the two RDF files, both sites serve byte-identical copies from the [published component ZIP](https://zenodo.org/api/records/24567547/files/edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip/content). Zenodo returned HTTP 500 for the individual RDF member URLs during release verification. Downloading this ZIP and extracting the indicated paths works independently of either site.
 
-Kinoorgel · CIDOC CRM Turtle
-https://zenodo.org/records/24567547/files/edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip/container/data/cidoc-crm/4013925.ttl
-```
-
-The same component ZIP contains `data/modon/4013925.jsonld` (MODAVIS-ON/OMARO). The preserved directory name is `modon`. The deposited native JSON covers every original ID. Other individual graph files can be generated with the supplied exporters. Ordinary HTML links can open verified Zenodo members from any static page. Reading them from JavaScript also depends on the provider's CORS headers. Portable serves its essential files from the same origin.
+The deposit contains native JSON for every original ID. The supplied exporters can produce additional individual graphs. Portable reads its essential files from its own origin.
 
 ## Retrieve a different ID
 
-The following commands run from the repository root after publication. Add `--from-dir /path/to/edition-files` to the downloader for an offline copy. Preserve the case, punctuation, and spaces in the identifier. For example, `'c0132 '` includes a trailing space.
+The following commands run from the repository root. Add `--from-dir /path/to/edition-files` to the downloader for an offline copy. Preserve the case, punctuation, and spaces in the identifier. For example, `'c0132 '` includes a trailing space.
 
 ```sh
 python3 ops/edition_download.py get record-locations.jsonl.gz --output-dir edition-files

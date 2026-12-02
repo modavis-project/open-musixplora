@@ -93,6 +93,16 @@ class FrozenPortableTests(unittest.TestCase):
                 handbook = (site / "version/1/documentation" / relative).read_text()
                 self.assertIn('href="https://doi.org/10.5281/zenodo.24567547"', handbook)
                 self.assertNotIn("Until publication", handbook)
+                self.assertNotIn("Bis zur Veröffentlichung", handbook)
+                self.assertIn("records-0011.zip/container/records/e1/4013925.json", handbook)
+                self.assertIn(bundle + "/content", handbook)
+                self.assertIn('href="../../data/modon/4013925.jsonld"', handbook)
+            for relative in ("de/handbuch.html", "de/betrieb.html", "en/handbook.html", "en/operations.html"):
+                article = (site / "version/1/documentation" / relative).read_text()
+                self.assertNotIn("deployment to GitHub Pages is pending", article)
+                self.assertNotIn("Bereitstellung auf GitHub Pages steht noch aus", article)
+                self.assertIn('href="https://modavis-project.github.io/open-musixplora/version/1/record.html?lang='
+                              + relative[:2] + '&amp;id=4013925"', article)
             status = json.loads((site / "version/1/publication.json").read_bytes())
             self.assertEqual(status["version_doi"], release["version_doi"])
             self.assertTrue(status["hdm_root"].endswith("/ro-crate-metadata.json/content"))

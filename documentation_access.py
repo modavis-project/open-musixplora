@@ -41,6 +41,32 @@ def identifiers(d):
     d.links(("https://w3id.org/", "Weiterleitungsdienst w3id.org", "The w3id.org redirection service"))
 
 
+def edition_one_archive_files(d):
+    d.paragraph(
+        "Die einzelnen JSON-Dateien der Datenausgabe 1 lassen sich direkt aus den 31 Eintragsarchiven auf Zenodo abrufen. Das Dateiverzeichnis nennt für jede Originalkennung den ZIP-Namen und den genauen Pfad. Für die Kinoorgel lautet dieser Pfad records/e1/4013925.json im Archiv records-0011.zip.",
+        "Zenodo serves individual JSON files from the 31 record archives in Edition 1. The record index gives the ZIP filename and exact member path for each original ID. The cinema organ is stored at records/e1/4013925.json in records-0011.zip.",
+    )
+    d.paragraph(
+        "Die beiden RDF-Dateien zur Kinoorgel stehen hier in den archivierten Fassungen bereit. Portable und der Katalogserver liefern die geprüften Dateien aus. Auf Zenodo sind beide im vollständigen Komponentenarchiv abrufbar. Dessen Dateiname steht in edition-snapshot.json unter componentBundle.path.",
+        "The two RDF files for the cinema organ are available here as archived. Portable and the catalogue server serve the verified files. On Zenodo, download the complete component ZIP to obtain both. Its filename is recorded in edition-snapshot.json under componentBundle.path.",
+    )
+    d.links(("https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e1/4013925.json",
+             "Kinoorgel als Archiv-JSON auf Zenodo", "Archival JSON for the cinema organ on Zenodo"),
+            ("/version/1/data/modon/4013925.jsonld", "MODAVIS-ON und OMARO (JSON-LD)", "MODAVIS-ON and OMARO (JSON-LD)"),
+            ("https://zenodo.org/api/records/24567547/files/edition-components-ca168f919cebe1332368be0db43299026b460a434f60fea476398d8681bb116a.zip/content",
+             "Komponentenarchiv auf Zenodo (ZIP)", "Component ZIP on Zenodo"))
+
+
+def portable_access(d):
+    d.paragraph(
+        "Der Browser lädt die benötigten komprimierten Datenblöcke aus dem Verzeichnis blocks/ mit einer gewöhnlichen HTTP-GET-Anfrage. Er prüft die entpackten Daten anhand der SHA-256-Prüfsumme in index.json. Dieser Zugriff funktioniert auf GitHub Pages und auf einem lokalen Webserver. Für die dynamische REST-API ist ein laufender Katalogserver erforderlich.",
+        "The browser fetches each required compressed block from the blocks/ directory with an ordinary HTTP GET request. It checks the decompressed bytes against the SHA-256 digest in index.json. This works on GitHub Pages and on a local web server. The dynamic REST API requires a running catalogue server.",
+    )
+    if d.selector == "1":
+        d.links((f"https://modavis-project.github.io/open-musixplora/version/1/record.html?lang={d.lang}&id=4013925",
+                 "Die Kinoorgel in openMusiXplora Portable auf GitHub Pages", "The cinema organ in openMusiXplora Portable on GitHub Pages"))
+
+
 def archives(d):
     d.heading("Welche Datei brauche ich?", "Which file do I need?")
     d.table(
@@ -72,8 +98,8 @@ def archives(d):
         d.links(("https://doi.org/" + doi, "Datenausgabe auf Zenodo", "Data edition on Zenodo"))
     elif d.selector == "1":
         d.paragraph(
-            "Für Datenausgabe 1 ist bei Zenodo der Versions-DOI 10.5281/zenodo.24567547 reserviert. Bis zur Veröffentlichung empfiehlt sich die nummerierte Eintragsadresse als Quellenangabe. Das Dateiverzeichnis EDITION-1-FILES.json führt die Bestandteile der Hinterlegung und ihre Prüfsummen auf.",
-            "Zenodo has reserved the version DOI 10.5281/zenodo.24567547 for Edition 1. Until publication, cite the numbered record URL. EDITION-1-FILES.json lists the deposit files and their checksums.",
+            "Datenausgabe 1 ist bei Zenodo unter dem Versions-DOI 10.5281/zenodo.24567547 veröffentlicht. Einzelne Einträge lassen sich über ihre nummerierte Eintragsadresse zitieren. Das Dateiverzeichnis EDITION-1-FILES.json führt die Bestandteile der Hinterlegung und ihre Prüfsummen auf.",
+            "Zenodo has published Edition 1 under the version DOI 10.5281/zenodo.24567547. Cite individual records using their numbered URLs. EDITION-1-FILES.json lists the deposit files and their checksums.",
         )
     else:
         d.paragraph(
@@ -85,10 +111,13 @@ def archives(d):
             "Die Eintragsarchive bewahren den Leipziger Datenstand. Die Zuordnungen zu MODAVIS Navigator liegen als eigene, versionierte Ergänzung in JSON, CSV und Web Annotation JSON-LD vor. Um beides zusammenzuführen, verwendet man die ursprüngliche musiXplora-Kennung genau in ihrer überlieferten Schreibweise. EDITION-1-NAVIGATOR.md erläutert die Zuordnung am Beispiel der Orgelbauer.",
             "The record archives preserve the Leipzig data. The MODAVIS Navigator links form a separately versioned component in JSON, CSV and Web Annotation JSON-LD. To combine them, use the original musiXplora identifier exactly as recorded. EDITION-1-NAVIGATOR.md illustrates this join with organ-builder records.",
         )
-    d.paragraph(
-        "Nach der Veröffentlichung kann eine statische Seite eine geprüfte Datei im ZIP direkt zum Download verlinken. Dazu braucht sie die Nummer des veröffentlichten Versionsdatensatzes, den bei Zenodo hinterlegten ZIP-Namen und den Pfad im Archiv. Ob die Seite die Datei auch selbst lesen und anzeigen kann, hängt von den Zugriffsrechten für fremde Webadressen (CORS) ab. Das vollständige ZIP bleibt unabhängig davon verwendbar.",
-        "After publication, a static page can offer a verified ZIP member as a direct download. It needs the published version record number, the ZIP filename on Zenodo and the path inside that ZIP. Whether the page can also read and display the file depends on the host’s cross-origin access policy (CORS). The complete ZIP can be used offline in either case.",
-    )
+    if d.selector == "1":
+        edition_one_archive_files(d)
+    else:
+        d.paragraph(
+            "Ein Direktlink auf eine Datei in einem veröffentlichten ZIP setzt die Nummer der Zenodo-Version, den ZIP-Namen und den genauen Dateipfad voraus. Die Einzeldateiauslieferung ist je Archiv zu prüfen.",
+            "A direct link to a file inside a published ZIP requires the Zenodo version record number, ZIP filename and exact member path. Check member delivery separately for each archive.",
+        )
     d.code("https://zenodo.org/records/{version_record}/files/{zip}/container/{member}")
     d.paragraph(
         "Ein geplanter projektübergreifender Dienst soll auch einen Versions-DOI und einen Dateipfad annehmen. Anhand des zugehörigen Verzeichnisses kann er die Datei im richtigen Archiv ermitteln. Ein unabhängiger Spiegel dieses Dienstes ist vorgesehen.",
@@ -109,10 +138,7 @@ def operations(d):
         "openMusiXplora Portable can run on an ordinary static file host. To display the cinema organ, the browser opens the following file and loads the relevant data block. The record includes technical details, relationships and source references. For offline access the archives can be extracted and searched locally.",
     )
     d.code("version/1/record.html?lang=" + d.lang + "&id=4013925")
-    d.paragraph(
-        "Für GitHub Pages liegt ein lokal geprüftes Paket vor. Es enthält die komprimierten Datenblöcke als einzelne Dateien unter blocks/. Der Browser lädt den benötigten Block mit einer gewöhnlichen HTTP-GET-Anfrage und prüft die entpackten Daten anhand der SHA-256-Prüfsumme in index.json. Die öffentliche Bereitstellung auf GitHub Pages steht noch aus. Für REST-Abfragen bei einem Serverausfall wäre eine zweite laufende API erforderlich.",
-        "The GitHub Pages package has been verified locally. It contains individual compressed data blocks under blocks/. The browser fetches each required block with an ordinary HTTP GET request and checks the decompressed bytes against the SHA-256 digest in index.json. Public deployment to GitHub Pages is pending. Providing REST queries during a server outage would require a second running API.",
-    )
+    portable_access(d)
     d.paragraph(
         "Portable enthält RDF-Downloads für ausgewählte Beispiele. Aus dem entpackten Paket lassen sich für jede Originalkennung lokal beide Graphdateien erzeugen. Die Anleitung zu Linked Data führt die Befehle am Beispiel der Hupfeld-Notenrolle vor.",
         "Portable bundles RDF downloads for selected examples. The extracted package can generate both graph files locally for every original identifier. The linked data guide demonstrates the commands on the Hupfeld piano roll.",

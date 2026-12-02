@@ -9,11 +9,13 @@ openMusiXplora provides access to the Leipzig musiXplora research data in German
 | Edition 1 coverage | 221,004 original identifiers, source evidence, vocabulary and verified Navigator links | The same identifiers, evidence, vocabulary and Navigator links. Complete native JSON is available for every record. |
 | Setup | [Run the server](SERVER.md) | [Stage and serve Portable](GITHUB_PAGES.md) |
 
-## Start from a reviewed local copy
+[Live catalogue](https://musixplora.modavis.org/) · [Portable on GitHub Pages](https://modavis-project.github.io/open-musixplora/) · [Data Edition 1 on Zenodo](https://doi.org/10.5281/zenodo.24567547)
+
+## Local installation
 
 Run these commands from the repository root with Python 3.11 or later. Each setup uses a fresh destination on a volume with sufficient space. For the server, supply a directory containing the reviewed files under their Zenodo filenames. For Portable, the final Pages ZIP is sufficient.
 
-The release owner can populate that input directory directly from the current draft. With `ZENODO_API_KEY` set in the local environment, run `python3 ops/edition_download.py cache-inputs portable --draft --output-dir /path/to/edition-files` or substitute `server`. This read-only command verifies the inventory and the downloaded files and can resume an interrupted batch. Public installations and the GitHub workflow use anonymous access after publication.
+Download the required files from Zenodo with `python3 ops/edition_download.py cache-inputs portable --output-dir /path/to/edition-files`, or substitute `server`. The command runs without credentials, verifies the files against the edition inventory and resumes an interrupted download.
 
 **Portable**
 
@@ -36,17 +38,17 @@ Open [the English record](http://127.0.0.1:5487/version/1/en/id/b3875) or [its A
 
 ## Versioned files on Zenodo
 
-The official release date of Edition 1 is **1 December 2026**. The cutoff for the original Leipzig musiXplora data is **13 July 2026**. Subsequent data editions are expected annually. Its reserved version DOI is `10.5281/zenodo.24567547`, record `24567547`. Public archive access can be enabled once Zenodo publishes this version and the verification commands succeed. While the record is a draft, use the local setup above. An individual record can already be cited using its numbered openMusiXplora address. [Kinoorgel, Edition 1](https://musixplora.modavis.org/version/1/id/4013925)
+The official release date of Edition 1 is **1 December 2026**. The cutoff for the original Leipzig musiXplora data is **13 July 2026**. Subsequent data editions are expected annually. Cite the complete edition using version DOI `10.5281/zenodo.24567547`. For an individual record, include its original identifier and numbered openMusiXplora address. [Kinoorgel, Edition 1](https://musixplora.modavis.org/version/1/id/4013925)
 
 ```sh
 python3 ops/edition_download.py list
 python3 ops/edition_download.py describe catalogue.sqlite.gz
-# After publication, check public access and download a verified distribution.
+# Check the public archive and download the record locator.
 python3 ops/edition_download.py check-public
 python3 ops/edition_download.py get record-locations.jsonl.gz --output-dir edition-files
 ```
 
-Start with the [bilingual deposit guide](edition/1/START-HERE.md) and the [HDM root descriptor](edition/1/ro-crate-metadata.json). The HDM Collection Index locates 221,004 native JSON records by exact identifier across 31 ZIPs. The [file inventory](edition/1/files.json) gives the checksums of the distributions. The two top-level descriptors are [pinned separately](edition/1/descriptor-pins.json). The [archive access guide](edition/1/README.md) shows how to derive individual URLs and reproduce the lookup offline. The server and Portable setup guides explain how to enable verified archive links. If the draft files change before publication, requalify the new inventory and both distributions before changing the pins in this repository.
+Start with the [bilingual deposit guide](edition/1/START-HERE.md) and the [HDM root descriptor](edition/1/ro-crate-metadata.json). The HDM Collection Index locates 221,004 native JSON records by exact identifier across 31 ZIPs. The [file inventory](edition/1/files.json) gives the checksums of the distributions. The two top-level descriptors are [pinned separately](edition/1/descriptor-pins.json). The [archive access guide](edition/1/README.md) shows how to derive individual URLs and reproduce the lookup offline. The server and Portable setup guides explain how to enable verified archive links.
 
 ## Working with the data
 

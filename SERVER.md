@@ -6,15 +6,15 @@ The server provides bilingual HTML, paginated API responses, combined database s
 
 Use Python 3.11 or later with SQLite FTS5 on Linux or macOS. The container uses Python 3.13. Choose a new directory on a volume with enough space for the compressed distributions, the 2.44 GB decoded SQLite catalogue and the generated search and visualization indexes. The verified Edition 1 installation occupies 5.38 GB. Preparation also needs temporary space for its indexes. With the default reserve of 8 GiB, the installer requires about 14.8 GiB free before the bulk transfer. For a small production VPS, build on a separate machine and transfer the completed `server-data` directory to the host before starting the container.
 
-While the Zenodo record is private, use a flat directory of verified Edition 1 deposit files supplied by the release owner. Run from the repository root.
+To install from a local mirror, put the verified Edition 1 deposit files in one directory and run the following command from the repository root.
 
 ```sh
 python3 ops/prepare_server.py /path/to/server-data --from-dir /path/to/edition-1-files
 ```
 
-Once the record is published, omit `--from-dir` to retrieve the inputs anonymously from Zenodo record `24567547`. The installer pins the record inventory, verifies the size and SHA-256 of every input, and checks the uncompressed SQLite database against its own digest. Its edition descriptor and aggregate privacy indicator must agree with the released edition. The base manifest identifies the downloadable catalogue distributions. The installer also retrieves the numbered edition descriptor, place snapshot and vocabulary, plus the Navigator supplement manifest and its gzip JSON. An offline input directory may contain all 67 deposited files. The server requires only this subset. [Edition 1 inventory](edition/1/files.json)
+For a direct installation from Zenodo record `24567547`, omit `--from-dir`. The installer pins the record inventory, verifies the size and SHA-256 of every input, and checks the uncompressed SQLite database against its own digest. Its edition descriptor and aggregate privacy indicator must agree with the released edition. The base manifest identifies the downloadable catalogue distributions. The installer also retrieves the numbered edition descriptor, place snapshot and vocabulary, plus the Navigator supplement manifest and its gzip JSON. An offline input directory may contain all 70 deposited files. The server requires only this subset. [Edition 1 inventory](edition/1/files.json)
 
-The installer reconstructs the numbered edition register, restores all Navigator assignments, and builds the full-text, relationship, event, structured-search and sound-coverage indexes. It prepares the output beside the destination and renames it into place after verification. An existing installation remains intact on retry. For the public archive binding, use the verification step below after publication.
+The installer reconstructs the numbered edition register, restores all Navigator assignments, and builds the full-text, relationship, event, structured-search and sound-coverage indexes. It prepares the output beside the destination and renames it into place after verification. An existing installation remains intact on retry. For the public archive binding, use the verification step below.
 
 ## Start a single host
 
@@ -44,7 +44,7 @@ For example, `/version/1/en/id/b3875` opens the Bédos de Celles record in the f
 
 ## Bind the published Zenodo DOI
 
-When the record is public, verify the release from the host where the prepared archive is writable, then restart or allow the edition register to refresh. This command makes public HTTP reads and updates the **local** register. `bind-zenodo` checks the version DOI, public index, complete archive and edition identity before enabling the citation binding.
+Verify the release from the host where the prepared archive is writable, then restart or allow the edition register to refresh. This command makes public HTTP reads and updates the **local** register. `bind-zenodo` checks the version DOI, public index, complete archive and edition identity before enabling the citation binding.
 
 ```sh
 python3 ops/publication.py bind-zenodo "$OPENMXP_DATA_DIR/editions" ed-3d4263b7e07af35d2133 \
@@ -58,4 +58,4 @@ Then enable verified individual JSON downloads and graph copies for the existing
 python3 ops/bind_server_members.py "$OPENMXP_DATA_DIR/editions/ed-3d4263b7e07af35d2133"
 ```
 
-A new installation after publication can perform both checks during preparation by adding `--bind-zenodo`. This option requires public network access, including when `--from-dir` supplies the main input files. The numbered openMusiXplora URLs work before this step. [Archive verification and member URLs](ops/ZENODO_DIRECT_ACCESS_HANDOVER.md)
+A new installation can perform both checks during preparation by adding `--bind-zenodo`. This option requires public network access, including when `--from-dir` supplies the main input files. The numbered openMusiXplora URLs work before this step. [Archive verification and member URLs](ops/ZENODO_DIRECT_ACCESS_HANDOVER.md)

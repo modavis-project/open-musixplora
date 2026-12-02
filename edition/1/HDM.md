@@ -12,7 +12,7 @@ The file inventory records the same values in `edition.issued`, `source_data_cut
 
 ## Start with the descriptor
 
-1. Obtain the descriptor for the exact version. After publication its file endpoint is `https://zenodo.org/api/records/24567547/files/ro-crate-metadata.json/content`. Check its SHA-256 against a trusted copy of `descriptor-pins.json`. Before publication an authorized operator can verify the same bytes from the draft.
+1. Obtain the descriptor for the exact version. Its public file endpoint is `https://zenodo.org/api/records/24567547/files/ro-crate-metadata.json/content`. Check its SHA-256 against a trusted copy of `descriptor-pins.json`.
 2. In `@graph`, find `./`. Its `hasPart` lists every top-level file except the descriptor. Its `mainEntity` leads to the native JSON representation. The other representations have type `hdm:Representation`, a subject in `about`, and a deposited entry file in `mainEntity`.
 3. Follow the native representation to `hdm-collection-index.jsonl.gz`. Check its **stored** byte length and SHA-256 against the `File` node before decompressing. The index node's `about` lists the 31 permitted ZIPs. Its `conformsTo` identifies Collection Index 1.0.0. A native ZIP has `hdm:inventory` set to `opaque` because the secondary index enumerates its members.
 4. Read the UTF-8 NDJSON in order, keyed by `(namespace, id)`. The namespace is `https://musixplora.modavis.org/id/`. It identifies the original musiXplora naming scheme. Match the ID literally. Decode the gzip once. Verify the complete carrier against its descriptor hash, extract the member under its exact decoded name, then verify the **uncompressed** length and SHA-256 against the row. This works offline using normal gzip, ZIP and SHA-256 implementations.
@@ -32,7 +32,7 @@ The native locator retains the source class in `type`, for example `Object`. The
 }
 ```
 
-The edition-specific HTML and API use the same source ID. To cite an archived file, give the version DOI, identifier, representation and member path. Direct Zenodo member links can supplement the full-ZIP workflow once anonymous downloads of that exact published version have passed integrity checks. Encode the carrier as one URL segment and each literal member-path segment separately. [Kinoorgel edition page](https://musixplora.modavis.org/version/1/en/id/4013925) · [Edition API](https://musixplora.modavis.org/version/1/api/v1/entities/4013925)
+The edition-specific HTML and API use the same source ID. To cite an archived file, give the version DOI, identifier, representation and member path. The published native JSON can also be downloaded directly from Zenodo using the archive name and member path recorded for that ID. The [archive guide](README.md#retrieve-the-kinoorgel-in-three-formats) gives the checked routes for native JSON and the two deposited RDF examples. Encode the carrier as one URL segment and each literal member-path segment separately. [Kinoorgel edition page](https://musixplora.modavis.org/version/1/en/id/4013925) · [Edition API](https://musixplora.modavis.org/version/1/api/v1/entities/4013925)
 
 ## Linked Data and rights
 
