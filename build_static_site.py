@@ -31,7 +31,7 @@ from release_stream import digest
 from static_editions_reader import MEMBER
 
 SOURCE = Path(__file__).resolve().parent
-UI = ('index.html', 'catalogue.css', 'catalogue.mjs', 'search.mjs', 'record-site.css', 'record-site.mjs', 'navigator-links.mjs', 'record-reader.mjs')
+UI = ('index.html', 'catalogue.css', 'catalogue.mjs', 'search.mjs', 'record-site.css', 'record-site.mjs', 'place-links.mjs', 'navigator-links.mjs', 'record-reader.mjs')
 EXAMPLES = ('4013925', 's4164', '4039020', '1002679', 'a0003', 'B2817', 'b2817', '5419020', '5429020', '3000401')
 DATA = {
     'relationships.nt.gz': ('Relationships (RDF N-Triples)', 'Beziehungen (RDF N-Triples)'),
@@ -224,6 +224,7 @@ def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True,
              visualization_data=None):
     from static_routes import generate
     from edition_dates import public_dates
+    from portable_place_links import write_portable_place_links
     with PortableRecords(downloads / 'portable/index.json', index_sha256=pinned) as reader, new_directory(output) as tmp:
         root = Path(tmp) / 'site'
         edition = reader.index['edition']
@@ -328,6 +329,7 @@ def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True,
             site['navigatorLinks'] = binding
             href = binding['directory'] + binding['file']
             site['downloads'].append(download(dest / href, href, ('MODAVIS Navigator assignments (JSON)', 'Zuordnungen zum MODAVIS Navigator (JSON)')))
+        site['placeLinks'] = write_portable_place_links(dest, pinned)
         write_json(dest / 'site.json', site)
         portable_documentation.export_static(dest, preview=preview)
         generate(root, site["edition"])

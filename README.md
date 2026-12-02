@@ -24,7 +24,7 @@ python3 ops/prepare_pages.py dist/portable --from-dir /path/to/edition-files
 python3 ops/github_pages.py serve dist/portable --project open-musixplora --port 5522
 ```
 
-Open [the Portable preview](http://127.0.0.1:5522/open-musixplora/) or [the Kinoorgel record](http://127.0.0.1:5522/open-musixplora/version/1/record.html?lang=en&id=4013925). A different Pages repository name can be supplied as the project prefix. The Edition 1 ZIP unpacks to about 923 MB before filesystem overhead. Its core record views, search and downloads work without the VPS.
+Open [the Portable preview](http://127.0.0.1:5522/open-musixplora/) or [the Kinoorgel record](http://127.0.0.1:5522/open-musixplora/version/1/record.html?lang=en&id=4013925). A different Pages repository name can be supplied as the project prefix. The Edition 1 ZIP unpacks to about 923 MB. With the current viewer and its place links, the staged site uses about 960 MB before filesystem overhead. Its core record views, search and downloads work without the VPS.
 
 **Server**
 

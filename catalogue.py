@@ -176,17 +176,22 @@ def exact_place_name(value):
     return unicodedata.normalize("NFC", " ".join(value.split()).casefold())
 
 
+def index_master_place_names(places):
+    """Keep ambiguous normalized labels unresolved, even if they occur more than twice."""
+    labels, names = {}, {}
+    for identifier, label in places:
+        labels[identifier] = label
+        if name := exact_place_name(label):
+            names[name] = identifier if name not in names else None
+    return labels, names
+
+
 @lru_cache(maxsize=4)
 def place_name_index(path):
-    labels, names = {}, {}
     with opened(path) as db:
-        for identifier, label in db.execute(
+        return index_master_place_names(db.execute(
             "select id,label from entities where type='Place' and status='master'"
-        ):
-            labels[identifier] = label
-            if name := exact_place_name(label):
-                names[name] = identifier if name not in names else None
-    return labels, names
+        ))
 
 
 class Catalogue:

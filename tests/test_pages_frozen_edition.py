@@ -107,6 +107,24 @@ class FrozenPortableTests(unittest.TestCase):
             self.assertEqual(status["version_doi"], release["version_doi"])
             self.assertTrue(status["hdm_root"].endswith("/ro-crate-metadata.json/content"))
             settings = json.loads((site / "version/1/site.json").read_bytes())
+            place_links = settings["placeLinks"]
+            self.assertEqual(place_links["source_index_sha256"], entries["index.json"]["sha256"])
+            def references(ident):
+                shard = place_links["shards"][hashlib.sha256(ident.encode()).hexdigest()[:2]]
+                data = (site / "version/1" / shard["path"]).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), shard["sha256"])
+                self.assertEqual(len(data), shard["bytes"])
+                return json.loads(data).get(ident, [])
+            busoni = references("b2834")
+            self.assertEqual(len(busoni), 9)
+            self.assertEqual(sum(r[3]["binding"] == "source_attested" for r in busoni), 4)
+            self.assertTrue(any(row[2] == "Empoli" and row[3]["binding"] == "exact_name" for row in busoni))
+            self.assertTrue(any(row[2] == "Leipzig" and row[3]["id"] == "1002679" for row in busoni))
+            self.assertFalse(any(row[2] == "Mons" for row in references("a0003")))
+            self.assertFalse(any(row[2] == "Dresden, Leipzig" for row in references("6003059")))
+            self.assertTrue(any(row[2] == "Erfurt" and row[3]["id"] == "1002683" for row in references("6003060")))
+            self.assertIn('import("./place-links.mjs")', viewer)
+            self.assertTrue((site / "version/1/place-links.mjs").is_file())
             self.assertTrue(result["zenodo_member_links"])
             self.assertEqual(settings["zenodo"]["recordId"], "24567547")
             rdf = status["rdf_examples"]

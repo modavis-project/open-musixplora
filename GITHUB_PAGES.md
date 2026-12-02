@@ -4,7 +4,7 @@ Portable serves Edition 1 from ordinary static files. Both languages, catalogue 
 
 ## Stage the reviewed edition locally
 
-Use Python 3.11 or later. Allow about 850 MB for the transport ZIP and a further 925 MB for the extracted site, plus filesystem overhead. Its public edition metadata, German and English guides and record citations use the official release date of 1 December 2026. The edition description records the source-data cutoff of 13 July 2026 and the expected annual schedule. The edition page links to `edition-description-current.json`, which also distinguishes the creator of openMusiXplora from the editor and contributors of the Leipzig source. The public-link mode also adds publication details. Use a new directory on a volume with enough space. The repository includes the [edition file inventory](edition/1/files.json). The staging command reads its checksums and checks the Navigator revision, edition, Portable index, publication mode and site size.
+Use Python 3.11 or later. Allow about 850 MB for the transport ZIP and a further 960 MB for the staged site, plus filesystem overhead. Its public edition metadata, German and English guides and record citations use the official release date of 1 December 2026. The edition description records the source-data cutoff of 13 July 2026 and the expected annual schedule. The edition page links to `edition-description-current.json`, which also distinguishes the creator of openMusiXplora from the editor and contributors of the Leipzig source. The public-link mode also adds publication details. Use a new directory on a volume with enough space. The repository includes the [edition file inventory](edition/1/files.json). The staging command reads its checksums and checks the Navigator revision, edition, Portable index, publication mode and site size.
 
 ```sh
 python3 ops/prepare_pages.py dist/portable --archive /path/to/openMusiXplora-Portable-GitHub-Pages-Datenausgabe-1-nl-5d29b6614a613e13fed8.zip
@@ -20,6 +20,14 @@ python3 ops/edition_download.py describe openMusiXplora-Portable-GitHub-Pages-Da
 ```
 
 Compare the printed `sha256` with the digest of the local ZIP (`shasum -a 256` on macOS or `sha256sum` on Linux). The staging command performs the same check automatically.
+
+### Place references in the viewer
+
+The local staging command also prepares the links from an entry to its places. For example, on [Busoni’s record](https://modavis-project.github.io/open-musixplora/version/1/record.html?lang=en&id=b2834), “Leipzig” under places of activity opens [place 1002679](https://modavis-project.github.io/open-musixplora/version/1/record.html?lang=en&id=1002679). The viewer uses the place references preserved with the edition. It labels a unique match inferred from a name and leaves ambiguous names as plain text.
+
+In Edition 1, the place lookup covers 73,579 records. It contains 20,414 references supported by the Leipzig place retrieval, 19 supported by an explicit catalogue relationship, and 192,973 matched by a unique place name. These counts distinguish references by record, role and original wording. The lookup occupies about 36.3 MB across 256 files. A viewer needs at most one such file per record.
+
+To reproduce this navigation offline, stage the published ZIP with `ops/prepare_pages.py --archive` as shown above. Extracting the ZIP directly opens the viewer preserved at the time of deposit. Staging adds navigation to the displayed records. Native JSON downloads retain their deposited bytes and checksums.
 
 ## Public archive links
 

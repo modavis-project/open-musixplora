@@ -24,6 +24,7 @@ from ops import edition_download, zenodo_binding
 from ops.github_pages import FILE_LIMIT, SITE_LIMIT, check
 from ops.verify_native_deposit import check_archive, exact_file, remote_files
 from static_editions_reader import StaticEdition
+from portable_place_links import write_portable_place_links
 
 INVENTORY = ROOT / "edition/1/files.json"
 DEPOSIT_SNAPSHOT = INVENTORY.with_name("edition-snapshot.json")
@@ -87,6 +88,27 @@ def prepare_record_footer(version):
         <a href="guides/de/offline-data.html" lang="de">Anleitung zur Offline-Nutzung</a>.
         For access without JavaScript, see the <a href="guides/en/offline-data.html" lang="en">offline data guide</a>.</noscript>"""
     record.write_text(html[:start] + note + html[end:], encoding="utf-8")
+
+
+def prepare_place_links(version, index_hash):
+    """Update only the deployed record viewer and its derived place-navigation files."""
+    settings_path = version / "site.json"
+    settings = json.loads(settings_path.read_bytes())
+    if settings["indexSha256"] != index_hash:
+        raise ValueError("Portable place references require the edition's pinned index")
+    settings["placeLinks"] = write_portable_place_links(version, index_hash)
+    shutil.copyfile(ROOT / "static-site/place-links.mjs", version / "place-links.mjs")
+    viewer = version / "record.html"
+    html = viewer.read_text(encoding="utf-8")
+    template = (ROOT / "web/portable-record.html").read_text(encoding="utf-8")
+    start, end = "      async function openRecord() {", "      setup();"
+    for text in (html, template):
+        if text.count(start) != 1 or text.count(end) != 1:
+            raise ValueError("Unrecognised record viewer")
+    a, b = html.index(start), html.index(end, html.index(start))
+    current = template[template.index(start):template.index(end, template.index(start))]
+    viewer.write_text(html[:a] + current + html[b:], encoding="utf-8")
+    settings_path.write_text(json.dumps(settings, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def presentation_description(version, release, *, published):
@@ -334,7 +356,9 @@ def stage(output, archive=None, *, from_dir=None, public_links=False):
         tree.mkdir()
         with source.open("rb") as stream:
             extract(stream, tree, files[name])
-        prepare_record_footer(tree / "version" / str(release["edition"]["number"]))
+        version = tree / "version" / str(release["edition"]["number"])
+        prepare_record_footer(version)
+        prepare_place_links(version, files["index.json"]["sha256"])
         if public_links:
             attach_public_links(tree, release, files)
         else:

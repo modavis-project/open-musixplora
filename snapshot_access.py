@@ -127,22 +127,30 @@ def record(cat, ident, version=None):
     return doc
 
 
-def link_references(cat, ident, rows, *, relationships=None):
-    """Add navigational matches to displayed statements without changing source assertions."""
+def place_query(row):
+    """Identify a place-bearing assertion by its original wording and source role."""
+    if row.get("type") == "event_statement":
+        kind, role, wording = "event", "", row.get("place_label")
+    elif row.get("category") == "place" or (not row.get("type") and "role" in row and "label" in row):
+        kind, role, wording = "place", (row.get("controlled_term") or {}).get("code") or "", row.get("label")
+    else:
+        return None
+    return (kind, role, wording) if isinstance(wording, str) and wording.strip() else None
+
+
+def link_references(cat, ident, rows, *, relationships=None, place_index=None, place_attestations=None):
+    """Add navigational matches from either the server indexes or the same archived inputs."""
     biographic, event_sites = None, None
     linked = []
     for row in rows:
-        term = row.get("controlled_term") or {}
-        event = row.get("type") == "event_statement"
-        place_role = row.get("category") == "place" or (
-            not row.get("type") and "role" in row and "label" in row
-        )
-        wording = row.get("place_label" if event else "label")
-        if not (event or place_role) or not isinstance(wording, str) or not (name := exact_place_name(wording)):
+        query = place_query(row)
+        if query is None:
             linked.append(row)
             continue
-        labels, names = place_name_index(cat.db)
-        if event:
+        kind, role, wording = query
+        name = exact_place_name(wording)
+        labels, names = place_index if place_index is not None else place_name_index(cat.db)
+        if kind == "event":
             if event_sites is None:
                 event_sites = defaultdict(lambda: defaultdict(list))
 
@@ -165,12 +173,12 @@ def link_references(cat, ident, rows, *, relationships=None):
         else:
             if biographic is None:
                 biographic = defaultdict(lambda: defaultdict(list))
-                for item in attestations(ident):
+                for item in (attestations(ident) if place_attestations is None else place_attestations):
                     place_id = item["place_id"]
                     if place_id in labels:
                         key = exact_place_name(item["place_label"]), item["role"]["source_code"]
                         biographic[key][place_id].append(item["place_url"])
-            candidates = biographic.get((name, term.get("code")), {})
+            candidates = biographic.get((name, role), {})
             binding = "source_attested"
         if len(candidates) == 1:
             place_id, evidence = next(iter(candidates.items()))

@@ -885,11 +885,21 @@
         try {
           const [index, result] = await Promise.all([reader.index(), reader.read(kind.value, key)]);
           if (blobURL) URL.revokeObjectURL(blobURL);
-          show(result, kind.value, key, index);
+          let obj = result.obj;
+          let placeLinksUnavailable = false;
+          if (siteMode && kind.value === "id") {
+            try {
+              const {presentedRecord} = await import("./place-links.mjs");
+              obj = await presentedRecord(obj, PIN);
+            } catch {
+              placeLinksUnavailable = true;
+            }
+          }
+          show({...result, obj}, kind.value, key, index);
           if (extension) {
             const api = await extension;
             await shellReady;
-            await api.enhance({obj: result.obj, kind: kind.value, key, lang, index, list, sourceLink, local, t, word, renderFields, placeValue,
+            await api.enhance({obj, kind: kind.value, key, lang, index, list, sourceLink, local, t, word, renderFields, placeValue,
               loadRecord: async id => (await reader.read("id", id)).obj});
           }
           const kb = new Intl.NumberFormat(lang, {
@@ -900,6 +910,8 @@
             " · " +
             kb +
             " KiB";
+          if (placeLinksUnavailable)
+            msg.textContent += t(" · Additional place links could not be verified.", " · Zusätzliche Ortsverknüpfungen konnten nicht geprüft werden.");
           if (result.rangeUnseen)
             msg.textContent += t(
               ". The browser could not read the server’s range header. The byte lengths and the archive block’s SHA-256 checksum match the edition index.",
