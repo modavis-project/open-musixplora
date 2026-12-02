@@ -3,11 +3,13 @@ import argparse
 from contextlib import closing
 import gzip
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):
@@ -26,7 +28,7 @@ def verify_member(record_id, archive, member, size, digest):
         raise ValueError(f"Published member differs from the release: {archive}/{member}")
 
 
-def build_index(database, locator, manifest, snapshot, deposit, files):
+def build_index(database, locator, manifest, snapshot, deposit, files, *, rdf_from_bundle=True):
     """Inputs have been checked against the pinned inventory. Qualify actual remote bytes."""
     edition = snapshot["edition"]["id"]
     index_sha = files["index.json"]["sha256"]
@@ -67,20 +69,38 @@ def build_index(database, locator, manifest, snapshot, deposit, files):
         archive = bundle["path"]
         if any(bundle[k] != files[archive][k] for k in ("bytes", "sha256")):
             raise ValueError("Component bundle differs from release inventory")
-        check_archive_bytes(record, archive, files[archive])
+        if rdf_from_bundle:
+            # This small bundle carries both individual RDF files and their context.
+            payload = zenodo.small(zenodo.content_url(record, archive), bundle["bytes"])
+            if len(payload) != bundle["bytes"] or hashlib.sha256(payload).hexdigest() != bundle["sha256"]:
+                raise ValueError("Published component archive differs from the release inventory")
+            db.execute("""CREATE TABLE graph_copies(id TEXT COLLATE BINARY, representation TEXT,
+                          archive TEXT, member TEXT, bytes INTEGER, sha256 TEXT, content BLOB,
+                          PRIMARY KEY(id, representation)) WITHOUT ROWID""")
+        else:
+            check_archive_bytes(record, archive, files[archive])
         for kind, suffix in (("cidoc-crm", "ttl"), ("modon", "jsonld")):
             identifier = "4013925"
             path = f"data/{kind}/{identifier}.{suffix}"
             item = snapshot["components"][path]
-            verify_member(record, archive, path, item["bytes"], item["sha256"])
-            db.execute("INSERT INTO members VALUES (?, ?, ?, ?, ?, ?)",
-                       (identifier, kind, archive, path, item["bytes"], item["sha256"]))
+            values = (identifier, kind, archive, path, item["bytes"], item["sha256"])
+            if rdf_from_bundle:
+                with ZipFile(BytesIO(payload)) as zipped:
+                    if zipped.getinfo(path).file_size != item["bytes"]:
+                        raise ValueError("Incorrect archived graph size: " + path)
+                    body = zipped.read(path)
+                if hashlib.sha256(body).hexdigest() != item["sha256"]:
+                    raise ValueError("Incorrect archived graph checksum: " + path)
+                db.execute("INSERT INTO graph_copies VALUES (?, ?, ?, ?, ?, ?, ?)", (*values, body))
+            else:
+                verify_member(record, archive, path, item["bytes"], item["sha256"])
+                db.execute("INSERT INTO members VALUES (?, ?, ?, ?, ?, ?)", values)
         db.execute("INSERT INTO binding VALUES (?, ?, ?, ?, ?)",
                    (SCHEMA_VERSION, edition, record, deposit["version_doi"], index_sha))
     return count
 
 
-def install(edition_dir):
+def install(edition_dir, *, rdf_from_bundle=True):
     release_doc = json.loads(release.INVENTORY_FILE.read_bytes())
     files = release.inventory()
     edition = release_doc["edition"]["id"]
@@ -98,7 +118,7 @@ def install(edition_dir):
             raise ValueError("Unexpected edition in the deposited component inventory")
         locator = release.fetch("record-locations.jsonl.gz", work)
         candidate = work / DATABASE
-        count = build_index(candidate, locator, manifest, snapshot, deposit, files)
+        count = build_index(candidate, locator, manifest, snapshot, deposit, files, rdf_from_bundle=rdf_from_bundle)
         candidate.chmod(0o644)
         candidate.replace(edition_dir / DATABASE)
     return count
@@ -107,8 +127,10 @@ def install(edition_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("edition_directory", type=Path, help="Numbered server edition directory under editions/")
+    parser.add_argument("--direct-rdf-members", action="store_true",
+                        help="Require working Zenodo member links for RDF instead of serving verified ZIP contents locally")
     args = parser.parse_args()
     try:
-        print(f"Installed verified Zenodo member links for {install(args.edition_directory)} records")
+        print(f"Installed verified Zenodo member links for {install(args.edition_directory, rdf_from_bundle=not args.direct_rdf_members)} records")
     except (OSError, sqlite3.Error, ValueError, KeyError) as error:
         parser.exit(1, str(error) + "\n")

@@ -11,8 +11,10 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import sys
 import tempfile
+from urllib.error import HTTPError
 from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from zipfile import BadZipFile, ZipFile
@@ -269,9 +271,13 @@ def _zip_member(path, member, size):
     try:
         with ZipFile(path) as archive:
             item = archive.getinfo(member)
+            if (sum(entry.filename == member for entry in archive.infolist()) != 1
+                    or item.is_dir() or stat.S_ISLNK(item.external_attr >> 16) or item.flag_bits & 1):
+                raise ValueError("Expected one regular, unencrypted ZIP member at the specified path")
             if item.file_size != size:
                 raise ValueError("ZIP member length does not match its inventory")
-            return archive.read(item)
+            with archive.open(item) as source:
+                return source.read(size + 1)
     except (BadZipFile, zlib.error) as error:
         raise ValueError("Invalid ZIP archive") from error
 
@@ -329,6 +335,31 @@ def _component_bundle(snapshot):
     return name
 
 
+def _zenodo_component(number, snapshot, member, size):
+    name = _component_bundle(snapshot)
+    try:
+        return _zenodo_member(number, name, member, size)
+    except HTTPError as error:
+        if error.code not in (404, 405, 410, 500, 501, 502, 503, 504):
+            raise
+        error.close()
+
+    bundle = snapshot["componentBundle"]
+    expected_size = bundle.get("bytes")
+    if type(expected_size) is not int or not 0 < expected_size <= FILE_LIMIT:
+        raise ValueError("Whole component ZIP retrieval requires a known size of at most 32 MiB")
+    pin = bundle.get("sha256")
+    if not isinstance(pin, str) or name != f"edition-components-{pin}.zip":
+        raise ValueError("Component ZIP filename and snapshot SHA-256 disagree")
+    with open_zenodo_file(number, name) as source:
+        _identity(source)
+        raw = source.read(expected_size + 1)
+    if len(raw) != expected_size:
+        raise ValueError("Downloaded component ZIP length does not match the snapshot")
+    _verify_bytes(raw, pin, "Downloaded component ZIP differs from its SHA-256")
+    return _zip_member(io.BytesIO(raw), member, size)
+
+
 def _component(args, client=None):
     if args.zenodo_record and not args.sha256:
         raise ValueError("Supply an independently recorded snapshot SHA-256 for Zenodo member retrieval")
@@ -341,7 +372,7 @@ def _component(args, client=None):
             or not isinstance(pin, str) or not re.fullmatch(r"[a-f0-9]{64}", pin)):
         raise ValueError("Invalid component path, length or SHA-256 in the snapshot")
     if args.zenodo_record:
-        raw = _zenodo_member(args.zenodo_record, _component_bundle(snapshot), args.path, size)
+        raw = _zenodo_component(args.zenodo_record, snapshot, args.path, size)
     elif args.archive:
         raw = _zip_member(args.archive, args.path, size)
     elif remote(args.snapshot):

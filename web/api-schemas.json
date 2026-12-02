@@ -408,6 +408,9 @@
             "format": {"enum": ["native-json", "cidoc-crm", "modon"]},
             "media_type": {"type": "string"},
             "url": {"type": "string", "format": "uri"},
+            "delivery": {"enum": ["zenodo-member", "edition-copy"], "description": "Individual Zenodo member or a byte-identical copy served by openMusiXplora."},
+            "archive_url": {"type": "string", "format": "uri", "description": "Complete source ZIP in the versioned Zenodo deposit."},
+            "member_path": {"type": "string", "description": "Exact path of the file inside that ZIP."},
             "bytes": {"type": "integer", "minimum": 1},
             "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
           }

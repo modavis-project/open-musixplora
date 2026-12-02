@@ -46,7 +46,9 @@ openmxp-cli archive component /path/to/edition-snapshot.json data/cidoc-crm/4013
 openmxp-cli archive zenodo-files --draft
 ```
 
-For Edition 1, the Kinoorgel's original ID is `4013925`. Its locator identifies `records-0011.zip` and member `records/e1/4013925.json`. The CLI verifies the uncompressed bytes against the locator. Obtain the expected locator, snapshot and Portable index SHA-256 values from the corresponding verified edition receipt. A remote index requires an independently known digest. Portable supports HTTP range reads or companion static blocks via `--detached`. Whole ZIP fallback requires an explicit byte budget. See the [archive formats and Zenodo handover](ops/ZENODO_DIRECT_ACCESS_HANDOVER.md).
+For Edition 1, the Kinoorgel's original ID is `4013925`. Its locator identifies `records-0011.zip` and member `records/e1/4013925.json`. The CLI verifies the uncompressed bytes against the locator. Obtain the expected locator, snapshot and Portable index SHA-256 values from the corresponding verified edition receipt. A remote index requires an independently known digest. Portable supports HTTP range reads or companion static blocks via `--detached`. For Portable range archives, use `--full-download-limit BYTES` to allow a complete ZIP download. See the [archive formats and Zenodo handover](ops/ZENODO_DIRECT_ACCESS_HANDOVER.md).
+
+For a deposited graph, add `--zenodo-record 24567547` to the `archive component` command above. If Zenodo cannot serve the individual member, the CLI retrieves the snapshot’s named component ZIP (285,055 bytes in Edition 1). This fallback accepts a ZIP of at most 32 MiB and checks its length and SHA-256 before opening it. The CLI then verifies the exact member path, decoded length and SHA-256 before writing the output.
 
 Edition 1 has Zenodo draft record `24567547` and reserved version DOI `10.5281/zenodo.24567547`. Anonymous Zenodo member access depends on publication and verification against that version's final archive names and manifest. Local and Portable archive access can be used before then.
 

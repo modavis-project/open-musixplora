@@ -52,7 +52,7 @@ python3 ops/publication.py bind-zenodo "$OPENMXP_DATA_DIR/editions" ed-3d4263b7e
   --index-sha256 5d7a352d0e4f387febc55802e4ab87fab92fbda9fe62a7fbe99d3fb9eba5d4cd
 ```
 
-Then enable verified individual JSON and graph downloads for the existing installation.
+Then enable verified individual JSON downloads and graph copies for the existing installation. The binder tests a native JSON member in each of the 31 archives. It retrieves both Kinoorgel graphs from the complete Zenodo component ZIP and verifies their decoded lengths and SHA-256 values. The numbered server RDF URLs serve these archived bytes. The record page and API also give the source ZIP and exact member path. Direct Zenodo RDF member delivery can be tested explicitly with `--direct-rdf-members`.
 
 ```sh
 python3 ops/bind_server_members.py "$OPENMXP_DATA_DIR/editions/ed-3d4263b7e07af35d2133"

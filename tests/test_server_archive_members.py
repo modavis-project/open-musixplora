@@ -70,9 +70,10 @@ class ServerArchiveMemberTests(unittest.TestCase):
                          "componentBundle": {"path": self.graph_archive, **self.files[self.graph_archive]},
                          "components": {p: descriptor(data) for p, data in graphs.items()}}
 
-    def build(self):
+    def build(self, **options):
+        options.setdefault("rdf_from_bundle", False)
         with patch.object(zenodo, "get", side_effect=lambda url: BytesIO(self.payloads[url])):
-            return binding.build_index(self.db, self.locator, self.manifest, self.snapshot, self.deposit, self.files)
+            return binding.build_index(self.db, self.locator, self.manifest, self.snapshot, self.deposit, self.files, **options)
 
     def test_exact_lookup_and_bilingual_http(self):
         self.assertEqual(self.build(), 5)
@@ -108,6 +109,36 @@ class ServerArchiveMemberTests(unittest.TestCase):
                 doc = {"id": "4013925"}
                 archived_members.attach(doc, stale)
                 self.assertNotIn("archived_representations", doc)
+
+    def test_archived_graph_copies_serve_exact_zip_bytes(self):
+        for kind, ext in (("cidoc-crm", "ttl"), ("modon", "jsonld")):
+            del self.payloads[zenodo.member_url("24567547", self.graph_archive, f"data/{kind}/4013925.{ext}")]
+        self.assertEqual(self.build(rdf_from_bundle=True), 5)
+        item = replace(self.edition, deposit=self.deposit)
+        self.registry.active = self.registry.editions[item.id] = item
+        with running(self.cat, self.registry) as get:
+            doc = json.loads(get("/version/1/api/v1/entities/4013925")[2])
+            native, *graphs = doc["archived_representations"]
+            self.assertEqual(native["delivery"], "zenodo-member")
+            for graph in graphs:
+                self.assertEqual(graph["delivery"], "edition-copy")
+                self.assertEqual(graph["archive_url"], zenodo.content_url("24567547", self.graph_archive))
+                self.assertEqual(graph["url"], "https://musixplora.modavis.org/version/1/" + graph["member_path"])
+                raw = get("/version/1/" + graph["member_path"])[2]
+                self.assertEqual(descriptor(raw), {k:graph[k] for k in ("bytes", "sha256")})
+                for language in ("de", "en"):
+                    html = get(f"/version/1/{language}/id/4013925", accept="text/html")[2]
+                    self.assertIn(graph["member_path"].encode(), html)
+                    self.assertIn(graph["archive_url"].encode(), html)
+                    self.assertNotIn((self.graph_archive + "/container/").encode(), html)
+
+    def test_component_zip_hash_mismatch_blocks_archived_graph_copies(self):
+        self.payloads[zenodo.content_url("24567547", self.graph_archive)] += b"!"
+        with self.assertRaises((ValueError, OSError)):
+            self.build(rdf_from_bundle=True)
+        doc = {"id":"4013925"}
+        archived_members.attach(doc, replace(self.edition, deposit=self.deposit))
+        self.assertNotIn("archived_representations", doc)
 
     def test_corrupt_remote_graph_does_not_create_a_binding(self):
         self.payloads[zenodo.member_url("24567547", self.graph_archive, "data/cidoc-crm/4013925.ttl")] = b"wrong"

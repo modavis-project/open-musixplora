@@ -1120,6 +1120,7 @@ def record_formats(lang, ident, archived=()):
         (api, t("API record summary (JSON)", "Eintragsprofil der API (JSON)")),
         (api + ".jsonld", t("Record description in JSON-LD (Schema.org)", "Eintragsbeschreibung in JSON-LD (Schema.org)")),
     ]
+    copies = {item["format"]: item for item in archived if item.get("delivery") == "edition-copy"}
     edition = current()
     if edition and edition.number:
         formats.extend(
@@ -1128,7 +1129,7 @@ def record_formats(lang, ident, archived=()):
                 ("modon", t("Exchange graph using MODAVIS-ON and OMARO (JSON-LD)",
                             "Austauschgraph mit MODAVIS-ON und OMARO (JSON-LD)")),
                 ("cidoc-crm", t("CIDOC CRM graph (Turtle)", "CIDOC-CRM-Graph (Turtle)")),
-            )
+            ) if kind not in copies
         )
     if archived:
         labels = {
@@ -1137,11 +1138,18 @@ def record_formats(lang, ident, archived=()):
             "modon": t("Archived MODAVIS-ON / OMARO graph on Zenodo (JSON-LD)",
                        "Archivierter MODAVIS-ON-/OMARO-Graph auf Zenodo (JSON-LD)"),
         }
-        formats.extend((item["url"], labels[item["format"]]) for item in archived)
+        formats.extend((item["url"], labels[item["format"]]) for item in archived if item["format"] not in copies)
+    local_links = []
+    for kind, item in copies.items():
+        name = "CIDOC CRM (Turtle)" if kind == "cidoc-crm" else "MODAVIS-ON / OMARO (JSON-LD)"
+        label = name + t(" · copy from the data edition", " · Kopie aus der Datenausgabe")
+        local_links.append("<li>" + link(item["url"], label) + " · "
+                           + link(item["archive_url"], t("Zenodo ZIP", "ZIP-Datei auf Zenodo"))
+                           + " · <code>" + esc(item["member_path"]) + "</code></li>")
     return (
         '<details class="record-formats"><summary>' + t("Data formats", "Datenformate") + "</summary><ul>"
         + "".join("<li>" + link(url, label) + "</li>" for url, label in formats)
-        + "</ul></details>"
+        + "".join(local_links) + "</ul></details>"
     )
 
 

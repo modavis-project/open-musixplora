@@ -65,7 +65,14 @@ class PreparePagesTests(unittest.TestCase):
                 (version / name).write_bytes(data)
                 files[Path(name).name] = describe(data)
             graphs = {"data/cidoc-crm/4013925.ttl": describe(b"rdf"), "data/modon/4013925.jsonld": describe(b"rdf")}
-            files["bundle.zip"] = describe(b"zip")
+            bundle = io.BytesIO()
+            with ZipFile(bundle, "w") as archive:
+                for member in graphs:
+                    archive.writestr(member, b"rdf")
+                    target = version / member
+                    target.parent.mkdir(parents=True)
+                    target.write_bytes(b"rdf")
+            files["bundle.zip"] = describe(bundle.getvalue())
             files["record-locations.jsonl.gz"] = describe(b"locators")
             locator = {"path": "record-locations.jsonl.gz", **files["record-locations.jsonl.gz"]}
             snapshot = {"edition": edition, "recordLocations": locator, "components": graphs,
@@ -79,19 +86,28 @@ class PreparePagesTests(unittest.TestCase):
             with (patch("ops.prepare_pages.StaticEdition"), patch("ops.prepare_pages.exact_file"),
                   patch("ops.prepare_pages.DEPOSIT_SNAPSHOT", deposited), patch("ops.prepare_pages.publication_notes"),
                   patch("ops.prepare_pages.preservation_links", return_value=[{"href": n} for n in ("root", "index", "guide")]),
-                  patch("ops.prepare_pages.zenodo_binding.version_metadata", return_value={"files": [{"key":"bundle.zip","size":3}]}),
-                  patch("ops.prepare_pages.zenodo_binding.small", return_value=b"bad") as member):
-                with self.assertRaisesRegex(ValueError, "Published graph member"):
+                  patch("ops.prepare_pages.zenodo_binding.version_metadata", return_value={"files": [{"key":"bundle.zip","size":len(bundle.getvalue())}]}),
+                  patch("ops.prepare_pages.zenodo_binding.small", return_value=b"bad") as get_bundle):
+                with self.assertRaisesRegex(ValueError, "Published component archive"):
                     attach_public_links(site, release, files)
                 self.assertEqual(path.read_bytes(), before)
-                member.return_value = b"rdf"
+                get_bundle.return_value = bundle.getvalue()
+                target.write_bytes(b"bad")
+                with self.assertRaisesRegex(ValueError, "Published graph member"):
+                    attach_public_links(site, release, files)
+                target.write_bytes(b"rdf")
                 attach_public_links(site, release, files)
+                get_bundle.assert_called_with("https://zenodo.org/api/records/24567547/files/bundle.zip/content",
+                                              len(bundle.getvalue()))
             result = json.loads(path.read_bytes())
             self.assertEqual((version / "edition-snapshot.json").read_bytes(), local)
             self.assertEqual(result["zenodo"]["archiveLayout"], "native-zip-members")
             self.assertEqual(result["zenodo"]["recordUrl"], "https://zenodo.org/records/24567547")
-            self.assertEqual(result["downloads"][-2]["href"],
-                             "https://zenodo.org/records/24567547/files/bundle.zip/container/data/cidoc-crm/4013925.ttl")
+            self.assertEqual([item["href"] for item in result["downloads"][-2:]], list(graphs))
+            publication = json.loads((version / "publication.json").read_bytes())
+            self.assertEqual(publication["rdf_examples"]["archive"], "bundle.zip")
+            self.assertEqual({row["path"]: row["sha256"] for row in publication["rdf_examples"]["members"]},
+                             {member: info["sha256"] for member, info in graphs.items()})
 
     def test_public_hdm_files_are_read_anonymously_and_compared_with_both_pins(self):
         with TemporaryDirectory() as temp:

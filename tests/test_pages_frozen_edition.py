@@ -23,7 +23,7 @@ class FrozenPortableTests(unittest.TestCase):
         original = prepare_pages.DEPOSIT_SNAPSHOT.read_bytes()
         snapshot = json.loads(original)
         bundle = snapshot["componentBundle"]["path"]
-        counts = {"json": 0, "graph": 0}
+        counts = {"json": 0, "component_zip": 0}
         with TemporaryDirectory() as work, ZipFile(os.environ["OPENMXP_TEST_PORTABLE_ZIP"]) as packaged:
             local = packaged.read("version/1/edition-snapshot.json")
             self.assertNotEqual(hashlib.sha256(local).hexdigest(), entries["edition-snapshot.json"]["sha256"])
@@ -47,26 +47,25 @@ class FrozenPortableTests(unittest.TestCase):
                     return io.BytesIO(json.dumps(metadata).encode())
                 if path.startswith("/api/records/24567547/files/") and path.endswith("/content"):
                     name = path.split("/")[5]
+                    if name == bundle:
+                        counts["component_zip"] += 1
+                        return packaged.open("version/1/" + bundle)
                     if name in catalogue:
                         return io.BytesIO(catalogue[name])
                     return packaged.open("version/1/native/" + name)
                 prefix = "/records/24567547/files/"
                 self.assertTrue(path.startswith(prefix))
                 name, member = path[len(prefix):].split("/container/", 1)
-                if name == bundle:
-                    archive = packaged.read("version/1/" + bundle)
-                    self.assertEqual(hashlib.sha256(archive).hexdigest(), entries[bundle]["sha256"])
-                    counts["graph"] += 1
-                else:
-                    archive = packaged.read("version/1/native/" + name)
-                    counts["json"] += 1
+                self.assertNotEqual(name, bundle, "Zenodo cannot serve this ZIP's individual RDF members")
+                archive = packaged.read("version/1/native/" + name)
+                counts["json"] += 1
                 with ZipFile(io.BytesIO(archive)) as nested:
                     return io.BytesIO(nested.read(member))
 
             site = Path(work) / "site"
             with patch.object(prepare_pages.zenodo_binding, "get", side_effect=serve):
                 result = prepare_pages.stage(site, Path(packaged.filename), public_links=True)
-            self.assertEqual(counts, {"json": 31, "graph": 2})
+            self.assertEqual(counts, {"json": 31, "component_zip": 1})
             self.assertEqual((site / "version/1/edition-snapshot.json").read_bytes(), local)
             current = json.loads((site / "version/1/edition-description-current.json").read_bytes())
             self.assertEqual(current["version_doi"], release["version_doi"])
@@ -100,4 +99,10 @@ class FrozenPortableTests(unittest.TestCase):
             settings = json.loads((site / "version/1/site.json").read_bytes())
             self.assertTrue(result["zenodo_member_links"])
             self.assertEqual(settings["zenodo"]["recordId"], "24567547")
-            self.assertIn(bundle + "/container/data/cidoc-crm/4013925.ttl", settings["downloads"][-2]["href"])
+            rdf = status["rdf_examples"]
+            self.assertEqual(rdf["archive_url"], prepare_pages.zenodo_binding.content_url("24567547", bundle))
+            self.assertEqual([item["href"] for item in settings["downloads"][-2:]],
+                             ["data/cidoc-crm/4013925.ttl", "data/modon/4013925.jsonld"])
+            for component in rdf["members"]:
+                payload = (site / "version/1" / component["href"]).read_bytes()
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), snapshot["components"][component["path"]]["sha256"])

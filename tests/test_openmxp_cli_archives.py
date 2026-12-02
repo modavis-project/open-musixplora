@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 from zipfile import ZipFile
 
 from openmxp_cli import archives
@@ -146,6 +147,53 @@ class ArchiveCliTests(unittest.TestCase):
                              "--output", output)
             self.assertEqual(opener.call_args.args[0].full_url, "https://portable.example/project/version/1/" + member)
         self.assertEqual(output.read_bytes(), rdf)
+
+    def test_published_component_falls_back_to_pinned_complete_zip(self):
+        member = "data/cidoc-crm/4013925.ttl"
+        rdf = b"<urn:object:4013925> a <urn:crm:E22> .\n"
+        stream = BytesIO()
+        with ZipFile(stream, "w") as archive:
+            archive.writestr(member, rdf)
+        zipped = stream.getvalue()
+        pin = sha256(zipped).hexdigest()
+        name = f"edition-components-{pin}.zip"
+        bundle = {"path": name, "bytes": len(zipped), "sha256": pin}
+        entry = {"path": member, "bytes": len(rdf), "sha256": sha256(rdf).hexdigest()}
+        path = self.folder / "edition-snapshot.json"
+        output = self.folder / "component.ttl"
+
+        def run(bundle_metadata, member_metadata, replies):
+            path.write_text(json.dumps({"format": "openMusiXplora-edition-snapshot/1",
+                                        "componentBundle": bundle_metadata, "components": {member: member_metadata}}))
+            with patch.object(archives, "_zenodo_request", side_effect=replies) as request:
+                self.run_archive("component", path, member, "--sha256", sha256(path.read_bytes()).hexdigest(),
+                                 "--zenodo-record", "19", "--output", output)
+            return request
+
+        def unavailable():
+            return HTTPError("https://zenodo.org/", 500, "Member unavailable", {}, None)
+
+        calls = run(bundle, entry, [unavailable(), Response(zipped)]).call_args_list
+        self.assertEqual(calls[0].args[0], f"https://zenodo.org/records/19/files/{name}/container/{member}")
+        self.assertEqual(calls[1].args[0], f"https://zenodo.org/api/records/19/files/{name}/content")
+        self.assertFalse(calls[1].kwargs["draft"])
+        self.assertEqual(output.read_bytes(), rdf)
+        output.unlink()
+
+        checks = [
+            ({**bundle, "bytes": archives.FILE_LIMIT + 1}, entry, [unavailable()], "at most 32 MiB"),
+            ({**bundle, "sha256": "0"*64}, entry, [unavailable()], "filename and snapshot SHA-256"),
+            (bundle, entry, [unavailable(), Response(zipped+b"x")], "ZIP length"),
+            (bundle, entry, [unavailable(), Response(zipped[:-1]+b"x")], "ZIP differs from its SHA-256"),
+            (bundle, {**entry, "bytes": len(rdf)+1}, [unavailable(), Response(zipped)], "member length"),
+            (bundle, {**entry, "sha256": "0"*64}, [unavailable(), Response(zipped)], "component differs"),
+            (bundle, entry, [Response(rdf.upper())], "component differs"),
+        ]
+        for bundle_metadata, member_metadata, replies, message in checks:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    run(bundle_metadata, member_metadata, replies)
+                self.assertFalse(output.exists())
 
     def test_zenodo_public_inventory_does_not_use_environment_credentials(self):
         payload = b'{"entries":[{"key":"index.json","size":42,"links":{"sensitive":"not printed"}}]}'

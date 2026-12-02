@@ -728,6 +728,11 @@ class Handler(BaseHTTPRequestHandler):
         doc = places.record(cat, identifier, query.get("release"))
         self.citation_uri = editions.citation_url("/id/" + part(identifier))
         self.response_version = doc["dataset_version"]
+        archived_members.attach(doc, self.edition)
+        for representation in doc.get("archived_representations", ()):
+            if representation["format"] == kind and representation.get("delivery") == "edition-copy":
+                body = archived_members.graph_copy(self.edition, identifier, kind, representation["sha256"])
+                return self.reply(body, typ=media_type, extra={"Access-Control-Allow-Origin": "*"})
         vocab = editions.vocabulary_module()
         def entire_collection(section):
             result = []

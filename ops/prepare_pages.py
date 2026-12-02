@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
 import shutil
@@ -253,16 +254,31 @@ def attach_public_links(site, release, files):
               "title": {"en": "Zenodo file inventory (JSON)", "de": "Dateiverzeichnis der Zenodo-Datenausgabe (JSON)"}}]
     hdm_links = preservation_links(record, remote, files)
     extra.extend(hdm_links)
-    for path, label in (("data/cidoc-crm/4013925.ttl", "CIDOC CRM · Turtle"),
-                        ("data/modon/4013925.jsonld", "MODAVIS-ON / OMARO · JSON-LD")):
-        url = zenodo_binding.member_url(record, bundle, path)
-        descriptor = snapshot["components"][path]
-        data = zenodo_binding.small(url, descriptor["bytes"])
-        if len(data) != descriptor["bytes"] or hashlib.sha256(data).hexdigest() != descriptor["sha256"]:
-            raise ValueError("Published graph member differs from the edition snapshot: " + path)
-        extra.append({"href": url, "bytes": len(data), "sha256": descriptor["sha256"],
-                      "title": {"en": "Kinoorgel 4013925 on Zenodo · " + label,
-                                "de": "Kinoorgel 4013925 auf Zenodo · " + label}})
+    # Zenodo serves the component ZIP, but its per-member routes can return HTTP 500.
+    # The Portable edition includes both graphs at their original paths.
+    bundle_url = zenodo_binding.content_url(record, bundle)
+    bundle_info = files[bundle]
+    content = zenodo_binding.small(bundle_url, bundle_info["bytes"])
+    if len(content) != bundle_info["bytes"] or hashlib.sha256(content).hexdigest() != bundle_info["sha256"]:
+        raise ValueError("Published component archive differs from the release inventory: " + bundle)
+    extra.append({"href": bundle_url, "bytes": len(content), "sha256": bundle_info["sha256"],
+                  "title": {"en": "Edition component archive on Zenodo (ZIP)",
+                            "de": "Komponentenarchiv der Datenausgabe auf Zenodo (ZIP)"}})
+    graph_members = []
+    with ZipFile(BytesIO(content)) as archive:
+        for path, label in (("data/cidoc-crm/4013925.ttl", "CIDOC CRM · Turtle"),
+                            ("data/modon/4013925.jsonld", "MODAVIS-ON / OMARO · JSON-LD")):
+            descriptor = snapshot["components"][path]
+            if archive.getinfo(path).file_size != descriptor["bytes"]:
+                raise ValueError("Incorrect graph size in the component archive: " + path)
+            data = archive.read(path)
+            if hashlib.sha256(data).hexdigest() != descriptor["sha256"] or (version / path).read_bytes() != data:
+                raise ValueError("Published graph member and Portable file must match the edition snapshot: " + path)
+            graph_members.append({"path": path, "href": path, "bytes": len(data), "sha256": descriptor["sha256"]})
+            extra.append({"href": path, "bytes": len(data), "sha256": descriptor["sha256"],
+                          "title": {"en": "Kinoorgel 4013925 · " + label, "de": "Kinoorgel 4013925 · " + label},
+                          "description": {"en": "Path in the Zenodo component archive: " + path,
+                                          "de": "Pfad im Komponentenarchiv auf Zenodo: " + path}})
     settings["native"].update(mode="zenodo", recordId=record, archiveNames=archives)
     settings["zenodo"] = deposit_status(settings["native"])
     publication_notes(version, release)
@@ -272,6 +288,7 @@ def attach_public_links(site, release, files):
                    "archived_edition_description": "edition-description.json",
                    "file_inventory": extra[0]["href"], "hdm_root": hdm_links[0]["href"],
                    "collection_index": hdm_links[1]["href"], "deposit_guide": hdm_links[2]["href"]}
+    publication["rdf_examples"] = {"archive": bundle, "archive_url": bundle_url, "members": graph_members}
     if publication_date := metadata.get("metadata", {}).get("publication_date"):
         publication["publication_date"] = publication_date
     (version / "publication.json").write_text(json.dumps(publication, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
