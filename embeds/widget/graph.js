@@ -17,12 +17,13 @@ const displayNames = {
   "3000335": ["Musical Instrument Museum", "Musikinstrumenten-Museum"],
 };
 const displayName = node => displayNames[node.id] ? t(...displayNames[node.id]) : node.label;
-const roleBadges = {
-  "/vocab/relationship-role/7~-1": ["Predecessor", "Vorgängerinstrument"],
+const roleLabels = {
+  "/vocab/relationship-role/7~-1": ["Predecessor", "Vorgänger"],
   "/vocab/relationship-role/6~-1": ["Teacher", "Lehrer"],
   "/vocab/relationship-role/1~-1": ["Parent", "Elternteil"],
   "/vocab/relationship-role/6~1": ["Pupil", "Schüler"],
   "/vocab/relationship-role/7~0": ["Colleague", "Kollege"],
+  "/vocab/contribution-role/02.": ["Performer", "Interpret"],
 };
 
 
@@ -71,10 +72,12 @@ function render(graph) {
   const nodes = new Map(graph.nodes.map(node => [node.id, node]));
   const root = nodes.get(graph.root);
   const title = translated(graph.title) || root.label;
-  const edgeLabel = edge => {
-    const label = translated(edge.category || edge.label);
-    return label ? label[0].toLocaleUpperCase(lang) + label.slice(1) : "";
-  };
+  const capitalize = label => label ? label[0].toLocaleUpperCase(lang) + label.slice(1) : "";
+  const categoryLabel = edge => capitalize(translated(edge.category || edge.label));
+  const shortRole = edge => edge?.role && nodes.has(edge.roleEndpoint)
+    ? (roleLabels[edge.roleTermId] ? t(...roleLabels[edge.roleTermId]) : capitalize(translated(edge.role)))
+    : "";
+  const edgeLabel = edge => shortRole(edge) || translated(edge.eventContext?.label) || categoryLabel(edge);
   const diagram = byId("diagram");
   const list = byId("relationship-list");
   const card = byId("preview");
@@ -131,7 +134,7 @@ function render(graph) {
         * Math.max(0, Math.min(y + height, bounds.bottom) - Math.max(y, bounds.top));
       const overlap = occupied.reduce((area, bounds) => area + covered(bounds), 0);
       const distance = Math.abs(x - option.x) + Math.abs(y - option.y);
-      const score = overlap + 4 * covered(rect) + 35 * distance;
+      const score = overlap + 100 * covered(rect) + 35 * distance;
       if (!best || score < best.score) best = { x, y, score };
     }
     const { x, y } = best;
@@ -176,13 +179,18 @@ function render(graph) {
 
     relation.replaceChildren();
     if (edge) {
-      const category = create("span", edgeLabel(edge), "preview-category");
       const source = nodes.get(edge.source).label;
       const target = nodes.get(edge.target).label;
-      relation.append(category, create("span", source + " → " + target, "preview-direction"));
-      if (edge.role && nodes.has(edge.roleEndpoint)) {
+      relation.append(create("span", edgeLabel(edge), "preview-category"),
+        create("span", source + " → " + target, "preview-direction"));
+      if (shortRole(edge)) {
         const role = nodes.get(edge.roleEndpoint).label + " · " + translated(edge.role);
-        relation.append(create("span", role, "preview-role"));
+        relation.append(create("span", role, "preview-role"),
+          create("span", t("Catalogue category · ", "Kategorie im Datenbestand · ") + categoryLabel(edge)));
+      }
+      if (edge.eventContext) {
+        relation.append(create("span", t("Event record supplies the type. The catalogue link has no specified type.",
+          "Der Ereigniseintrag liefert den Typ. Für den Katalogverweis ist kein Typ angegeben."), "preview-role"));
       }
     }
     relation.hidden = !edge;
@@ -191,22 +199,26 @@ function render(graph) {
       if (translated(value)) facts.append(create("dt", translated(label)), create("dd", translated(value)));
     }
     newTabLink(byId("preview-record"), canonical(node.urls[lang]), t("Open catalogue record ", "Eintrag öffnen ") + icon);
-    const evidence = byId("preview-evidence");
-    evidence.hidden = !edge?.evidence?.length;
-    if (!evidence.hidden) {
-      const path = edge.evidence[0];
-      const id = typeof path === "string" ? path.split("/").pop() : path.id;
-      if (id) {
-        newTabLink(evidence, canonical("/version/" + EDITION.number + "/" + lang + "/evidence/" + encodeURIComponent(id)),
-          edge.evidenceCount > 1 ? t("First of " + edge.evidenceCount + " sources ", "Erster von " + edge.evidenceCount + " Nachweisen ") + icon
-            : t("Source evidence ", "Quellennachweis ") + icon);
-      } else {
-        evidence.hidden = true;
-      }
-    }
+    const count = edge?.evidenceCount;
+    const edgeEvidenceLabel = edge?.eventContext ? t("Link evidence ", "Nachweis des Verweises ")
+      : count > 1 ? t("First of " + count + " sources ", "Erster von " + count + " Nachweisen ")
+        : t("Source evidence ", "Quellennachweis ");
+    setEvidence("preview-evidence", edge?.evidence?.[0], edgeEvidenceLabel);
+    setEvidence("preview-event-evidence", edge?.eventContext?.evidence?.[0],
+      t("Event evidence ", "Ereignisnachweis "));
     card.hidden = false;
     positionCard();
     if (pinned) close.focus({ preventScroll: true });
+  }
+
+  function setEvidence(linkId, path, title) {
+    const link = byId(linkId);
+    link.hidden = !path;
+    if (path) {
+      const id = path.split("/").pop();
+      newTabLink(link, canonical("/version/" + EDITION.number + "/" + lang + "/evidence/" + encodeURIComponent(id)),
+        title + icon);
+    }
   }
 
   let sequence = 0;
@@ -217,11 +229,11 @@ function render(graph) {
     newTabLink(link, canonical(node.urls[lang]), node.label);
     link.textContent = displayName(node);
     const kind = formatKind(node);
-    const role = edge?.roleEndpoint === node.id && roleBadges[edge.roleTermId] ? t(...roleBadges[edge.roleTermId]) : "";
+    const role = edge?.roleEndpoint === node.id ? shortRole(edge) : "";
     link.prepend(create("span", role ? kind + " · " + role : kind, "node-type"));
     if (edge) {
       const endpoints = nodes.get(edge.source).label + " → " + nodes.get(edge.target).label;
-      const relation = edgeLabel(edge) + (role ? " · " + role : "");
+      const relation = edgeLabel(edge);
       const description = create("span", endpoints + " · " + relation, "sr");
       description.id = "relationship-" + ++sequence;
       link.setAttribute("aria-describedby", description.id);
@@ -292,13 +304,7 @@ function render(graph) {
     caption.setAttribute("aria-label", t("Inspect relationship: ", "Beziehung ansehen: ") + edgeLabel(edge)
       + " · " + nodes.get(edge.source).label + " → " + nodes.get(edge.target).label);
     caption.addEventListener("click", () => openPreview(other, edge, caption, caption, true, topology.get(edge)));
-    caption.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse" && !active?.pinned) {
-        openPreview(other, edge, caption, caption, false, topology.get(edge));
-      }
-    });
-    caption.addEventListener("pointerleave", deferDismiss);
-    caption.addEventListener("focusout", deferDismiss);
+
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     if (edge.kind === "unspecified") path.classList.add("untyped");
     pathGroup.append(path);

@@ -24,7 +24,7 @@ A separate mirror should keep the widget embeddable over HTTPS and inspect its r
 
 ## Data and maintenance
 
-The shipped graphs are curated selections. Each contains six assertions and the seven corresponding catalogue entities. The browser does not download the full catalogue. The archived subject and object determine edge direction, and the known role is attached to the entity that bears it. Unspecified relationship types remain visible as dashed catalogue links. Preview facts, counts and evidence links come from the verified archival records. [Source documentation](embeds/DATA-SOURCES.md) · [Checksums and exact JSON paths](embeds/widget/source-manifest.json)
+The shipped graphs are curated selections. Each contains six assertions and the seven corresponding catalogue entities. The browser does not download the full catalogue. The archived subject and object determine edge direction. Labels prefer a specific recorded role, then the relationship category or source wording. The illustrated manufacture link uses the classification of the linked event, with separate evidence for that classification and the underlying untyped link. Dashed lines indicate that the source leaves the relationship type unspecified. Preview facts, counts and evidence links come from the verified archival records. [Source documentation](embeds/DATA-SOURCES.md) · [Checksums and exact JSON paths](embeds/widget/source-manifest.json)
 
 Cite the data with version DOI `10.5281/zenodo.24567547`. Add the original identifier when citing one object or person. The software is available under Apache 2.0. The edition inventory identifies the rights and attribution of its components. [Data edition](https://doi.org/10.5281/zenodo.24567547) · [Rights and citation](RIGHTS.md)
 
