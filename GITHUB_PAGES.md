@@ -29,6 +29,10 @@ In Edition 1, the place lookup covers 73,579 records. It contains 20,414 referen
 
 To reproduce this navigation offline, stage the published ZIP with `ops/prepare_pages.py --archive` as shown above. Extracting the ZIP directly opens the viewer preserved at the time of deposit. Staging adds navigation to the displayed records. Native JSON downloads retain their deposited bytes and checksums.
 
+## Embedded relationship graphs
+
+The Portable staging command adds the graph builder, widget and bilingual embedding guide at the project-relative `embeds/` path. Its presets use selected Data Edition 1 assertions and source references. The staged graph files are served from the Pages origin. The archived Portable ZIP preserves the data edition as deposited on Zenodo. [Graph builder](https://modavis-project.github.io/open-musixplora/embeds/) · [Public embedding guide](https://modavis-project.github.io/open-musixplora/embeds/guide.html) · [Technical notes](EMBEDDING.md)
+
 ## Public archive links
 
 Zenodo record `24567547` is published under version DOI `10.5281/zenodo.24567547`. This command downloads the pinned archive anonymously, verifies the record and enables archive links in the deployed copy.

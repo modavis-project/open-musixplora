@@ -16,6 +16,7 @@ import guides
 import ontology_profile
 import navigator_links
 import portable_documentation
+import portable_graph_embeds
 import scholarship
 import place_visualization
 import relationship_graph
@@ -332,6 +333,7 @@ def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True,
         site['placeLinks'] = write_portable_place_links(dest, pinned)
         write_json(dest / 'site.json', site)
         portable_documentation.export_static(dest, preview=preview)
+        portable_graph_embeds.install(root, dest)
         generate(root, site["edition"])
         (root / '.nojekyll').touch()
         (root / '.gitattributes').write_text('* -text\n', encoding='ascii')

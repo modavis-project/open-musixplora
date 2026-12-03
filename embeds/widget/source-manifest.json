@@ -1,0 +1,137 @@
+{
+  "record": 24567547,
+  "version_doi": "10.5281/zenodo.24567547",
+  "locator": {
+    "url": "https://zenodo.org/api/records/24567547/files/record-locations.jsonl.gz/content",
+    "bytes": 11628561,
+    "sha256": "220b97bdd1093b0e8af55387e80e6822f8747337fb5ef9fda59849c18f46f1ba"
+  },
+  "verified_records": [
+    {
+      "id": "1002679",
+      "type": "Place",
+      "archive": "records-0001.zip",
+      "member": "records/a0/1002679.json",
+      "bytes": 626479,
+      "sha256": "421ad4f31ff65dd9016bf93e32a32d6ec1f924169d65745b558e3fb349d39727",
+      "url": "https://zenodo.org/records/24567547/files/records-0001.zip/container/records/a0/1002679.json"
+    },
+    {
+      "id": "3000335",
+      "type": "Organization",
+      "archive": "records-0010.zip",
+      "member": "records/53/3000335.json",
+      "bytes": 23193097,
+      "sha256": "3f442ce646b531dee1a69cc6191d94ec340695396851c0c9f2a2a42a3a251d51",
+      "url": "https://zenodo.org/records/24567547/files/records-0010.zip/container/records/53/3000335.json"
+    },
+    {
+      "id": "3010031",
+      "type": "Organization",
+      "archive": "records-0010.zip",
+      "member": "records/71/3010031.json",
+      "bytes": 16160040,
+      "sha256": "a6cf6964ab4edbbc4ec5694b0758643d640a18a715bfa51a4e293b04584c4c81",
+      "url": "https://zenodo.org/records/24567547/files/records-0010.zip/container/records/71/3010031.json"
+    },
+    {
+      "id": "3080452",
+      "type": "Organization",
+      "archive": "records-0011.zip",
+      "member": "records/e9/3080452.json",
+      "bytes": 83787,
+      "sha256": "e1207c83613b5f445dd581ee607938f8ff6e7a5bfc49778a671b9f24f8d3c749",
+      "url": "https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e9/3080452.json"
+    },
+    {
+      "id": "4013925",
+      "type": "Object",
+      "archive": "records-0011.zip",
+      "member": "records/e1/4013925.json",
+      "bytes": 465842,
+      "sha256": "a286b17d1d48de759d2226769af97750e7f2bf563cbfc81d2a06071cb66e24e8",
+      "url": "https://zenodo.org/records/24567547/files/records-0011.zip/container/records/e1/4013925.json"
+    },
+    {
+      "id": "4110050",
+      "type": "Object",
+      "archive": "records-0012.zip",
+      "member": "records/a8/4110050.json",
+      "bytes": 16612,
+      "sha256": "483cdc3403e72e5a7e16a08b953b242aa26e57988b2afcdb594a7c6a5b2b80ce",
+      "url": "https://zenodo.org/records/24567547/files/records-0012.zip/container/records/a8/4110050.json"
+    },
+    {
+      "id": "5001156",
+      "type": "Resource",
+      "archive": "records-0012.zip",
+      "member": "records/6d/5001156.json",
+      "bytes": 17259,
+      "sha256": "544501a5b742031965a1b85bf8750d756ade1a85f7077ac6d4f868ad247f59a6",
+      "url": "https://zenodo.org/records/24567547/files/records-0012.zip/container/records/6d/5001156.json"
+    },
+    {
+      "id": "6015862",
+      "type": "Event",
+      "archive": "records-0018.zip",
+      "member": "records/2f/6015862.json",
+      "bytes": 4154,
+      "sha256": "c3f3dcca79874217f02e02604bda398d1379bb74068266165a93ca44b9bf651f",
+      "url": "https://zenodo.org/records/24567547/files/records-0018.zip/container/records/2f/6015862.json"
+    },
+    {
+      "id": "6030927",
+      "type": "Event",
+      "archive": "records-0019.zip",
+      "member": "records/cc/6030927.json",
+      "bytes": 7399,
+      "sha256": "cde867d2d8d160aa5521e58c4a7a8753281a2bc5fbad03b525e87c8345ff6ae4",
+      "url": "https://zenodo.org/records/24567547/files/records-0019.zip/container/records/cc/6030927.json"
+    },
+    {
+      "id": "b2834",
+      "type": "Person",
+      "archive": "records-0023.zip",
+      "member": "records/e8/b2834.json",
+      "bytes": 113179,
+      "sha256": "8498056af470f6e61d6498fe61e37f0b3d3b7f5a3dca75bc45602f8acdced14e",
+      "url": "https://zenodo.org/records/24567547/files/records-0023.zip/container/records/e8/b2834.json"
+    },
+    {
+      "id": "b3524",
+      "type": "Person",
+      "archive": "records-0023.zip",
+      "member": "records/63/b3524.json",
+      "bytes": 31254,
+      "sha256": "adc32b16407704f2bc5be923d00a42d474a99bf560922d6d3863c2fb080c7f99",
+      "url": "https://zenodo.org/records/24567547/files/records-0023.zip/container/records/63/b3524.json"
+    },
+    {
+      "id": "r1767",
+      "type": "Person",
+      "archive": "records-0029.zip",
+      "member": "records/06/r1767.json",
+      "bytes": 143126,
+      "sha256": "0c1108d037a0a59926297d7346ab856d627abe4b60d47f7bdf23193d5e43d726",
+      "url": "https://zenodo.org/records/24567547/files/records-0029.zip/container/records/06/r1767.json"
+    },
+    {
+      "id": "s4261",
+      "type": "Person",
+      "archive": "records-0030.zip",
+      "member": "records/59/s4261.json",
+      "bytes": 83791,
+      "sha256": "9b6aa792f833cd65671fa9aa973c3729e9c5aea6a49f7f5721a90eaa3d7b6fb5",
+      "url": "https://zenodo.org/records/24567547/files/records-0030.zip/container/records/59/s4261.json"
+    },
+    {
+      "id": "w1832",
+      "type": "Person",
+      "archive": "records-0031.zip",
+      "member": "records/aa/w1832.json",
+      "bytes": 114028,
+      "sha256": "002c3af57b0ef2107f40e099bc6f721afe61ee9682e05726c26f60bbe173a635",
+      "url": "https://zenodo.org/records/24567547/files/records-0031.zip/container/records/aa/w1832.json"
+    }
+  ]
+}

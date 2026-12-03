@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 from ops import edition_download, prepare_pages
+import portable_graph_embeds
 
 
 @unittest.skipUnless(os.environ.get("OPENMXP_TEST_PORTABLE_ZIP") and os.environ.get("OPENMXP_TEST_HDM_DIR"),
@@ -125,6 +126,13 @@ class FrozenPortableTests(unittest.TestCase):
             self.assertTrue(any(row[2] == "Erfurt" and row[3]["id"] == "1002683" for row in references("6003060")))
             self.assertIn('import("./place-links.mjs")', viewer)
             self.assertTrue((site / "version/1/place-links.mjs").is_file())
+            for embed in portable_graph_embeds.FILES:
+                self.assertEqual((site / "embeds" / embed).read_bytes(),
+                                 (portable_graph_embeds.SOURCE / embed).read_bytes())
+            self.assertIn("Build a graph embed", (site / "version/1/catalogue.mjs").read_text())
+            self.assertIn("embeds/guide.html#de", (site / "version/1/visualizations-de.html").read_text())
+            self.assertIn("embeds/guide.html", (site / "version/1/graph-en.html").read_text())
+            self.assertIn("embeds/guide.html", (site / "version/1/guides/en/index.html").read_text())
             self.assertTrue(result["zenodo_member_links"])
             self.assertEqual(settings["zenodo"]["recordId"], "24567547")
             rdf = status["rdf_examples"]

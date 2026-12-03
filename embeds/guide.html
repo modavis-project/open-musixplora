@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedding guide · openMusiXplora</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="../">openMusiXplora</a>
+      <nav aria-label="Embedding guide">
+        <a href="./">Graph builder</a>
+        <a href="#en" lang="en">English</a>
+        <a href="#de" lang="de">Deutsch</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <article id="en" aria-labelledby="en-title">
+      <header class="intro">
+        <p class="edition">Data Edition 1</p>
+        <h1 id="en-title">Embed a relationship graph</h1>
+        <p>Show a selection of catalogue relationships in an article, exhibition or research page. Readers can inspect related entities and open their numbered records or source evidence.</p>
+        <a class="action" href="./">Open the graph builder <span aria-hidden="true">→</span></a>
+      </header>
+
+      <section aria-labelledby="en-steps">
+        <h2 id="en-steps">Add the graph to your page</h2>
+        <ol class="steps">
+          <li>Choose <strong>Kinoorgel</strong> or <strong>Busoni</strong> in the builder. Set the language and opening view. Use the narrow preview to check how the graph fits your article.</li>
+          <li>Copy the HTML into a custom HTML block or into the page’s source. Paste the accompanying standalone link with it.</li>
+          <li>Preview the published page at a narrow width as well as on a desktop. Check that entity links open in a new tab.</li>
+        </ol>
+        <p>On WordPress, use a <strong>Custom HTML</strong> block where your installation and account allow iframes. WordPress.com documents which plans permit this markup. If your editor removes the iframe, use the copied standalone link as an ordinary link. <a href="https://wordpress.com/support/code/">WordPress.com code restrictions</a></p>
+      </section>
+
+      <section aria-labelledby="en-html">
+        <h2 id="en-html">HTML example</h2>
+        <p>The host page only needs an iframe and the link below it. Use a width of 100% and start with a height of 644 pixels, then check the fit in your page template.</p>
+        <pre tabindex="0"><code>&lt;iframe
+  src="https://modavis-project.github.io/open-musixplora/embeds/widget/graph.html?graph=kinoorgel&amp;amp;lang=en"
+  title="Kinoorgel relationship graph — openMusiXplora Data Edition 1"
+  width="800" height="644" loading="lazy"
+  sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+  referrerpolicy="no-referrer"
+  style="display:block;width:100%;border:0"
+&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://modavis-project.github.io/open-musixplora/embeds/widget/graph.html?graph=kinoorgel&amp;amp;lang=en"&gt;Open the Kinoorgel graph separately&lt;/a&gt;&lt;/p&gt;</code></pre>
+        <dl class="options">
+          <div><dt><code>graph</code></dt><dd><code>kinoorgel</code> or <code>busoni</code>. Each identifies a fixed selection from Edition 1.</dd></div>
+          <div><dt><code>lang</code></dt><dd><code>en</code> or <code>de</code>. This sets the widget interface and destination language. Source names retain their recorded form.</dd></div>
+          <div><dt><code>view</code></dt><dd>Omit it for an adaptive start. Use <code>graph</code> or <code>list</code> to set the starting view. Readers can switch within the widget.</dd></div>
+        </dl>
+        <p>If your site limits inline styles, keep the width and height attributes and move <code>display: block; width: 100%; border: 0</code> into an approved stylesheet applied to the iframe. A restrictive Content Security Policy on the parent page may also need to include <code>https://modavis-project.github.io</code> in its existing <code>frame-src</code> directive. Use the standalone widget URL as the iframe source. The main catalogue viewer restricts framing. <a href="https://www.w3.org/TR/CSP3/#directive-frame-src">CSP framing rules</a></p>
+      </section>
+
+      <section aria-labelledby="en-read">
+        <h2 id="en-read">Read the graph</h2>
+        <p>Line labels give the relationship category. Arrows preserve the stored direction from subject to object. A dashed line labelled <em>Catalogue link</em> marks an unspecified category. A person’s or object’s role appears with the entity it describes when the assertion identifies it.</p>
+        <ul>
+          <li>Hover over a node or focus its link to preview the entity. Activate the entity name to open its Edition 1 record in a new tab.</li>
+          <li>Choose the details button to keep a preview open. With keyboard focus on an entity, press <kbd>↓</kbd> to enter the preview and <kbd>Escape</kbd> to close it. The list offers the same records and evidence at narrow widths.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="en-data">
+        <h2 id="en-data">Source, citation and rights</h2>
+        <p>Each graph shows six selected assertions. The widget includes their recorded direction and source references, with a concise preview from each related entry. The source manifest lists the archived JSON paths and SHA-256 digests for the 14 records. <a href="widget/source-manifest.json">Source manifest</a></p>
+        <p>For a caption, credit <em>openMusiXplora, Data Edition 1</em> and include the version DOI. Add the original identifier when citing one object or person. The software is distributed under Apache 2.0. The edition documents the terms of the data and any works referenced by its entries. <a href="https://doi.org/10.5281/zenodo.24567547">Data edition</a> · <a href="https://github.com/modavis-project/open-musixplora/blob/main/RIGHTS.md">Rights and attribution</a></p>
+        <p>The widget loads its graph and interface from Portable and needs no parent-page script. It includes no analytics or third-party assets. The sandbox permits script execution within the iframe and lets record links open independent tabs. The embed sends no referrer to the widget host and omits the same-origin sandbox permission. Opening a record, evidence page or DOI takes the reader to the named service. <a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element">HTML iframe specification</a></p>
+      </section>
+    </article>
+
+    <article id="de" lang="de" aria-labelledby="de-title">
+      <header class="intro">
+        <p class="edition">Datenausgabe 1</p>
+        <h1 id="de-title">Einen Beziehungs<wbr>graphen einbetten</h1>
+        <p>Zeigen Sie ausgewählte Beziehungen aus dem Katalog in einem Beitrag, einer Ausstellung oder auf einer Forschungsseite. Leserinnen und Leser können die verknüpften Einträge in einer Vorschau ansehen und die Datensätze oder ihre Quellennachweise öffnen.</p>
+        <a class="action" href="./?lang=de">Zum Graphen-Editor <span aria-hidden="true">→</span></a>
+      </header>
+
+      <section aria-labelledby="de-steps">
+        <h2 id="de-steps">Den Graphen in Ihre Seite einfügen</h2>
+        <ol class="steps">
+          <li>Wählen Sie <strong>Kinoorgel</strong> oder <strong>Busoni</strong>. Stellen Sie die Sprache und die anfängliche Ansicht ein. Prüfen Sie die Darstellung mit der Vorschau für schmale Spalten.</li>
+          <li>Kopieren Sie den HTML-Code in einen HTML-Block oder in den Quelltext Ihrer Seite. Übernehmen Sie auch den beigefügten Link zur eigenständigen Ansicht.</li>
+          <li>Prüfen Sie die veröffentlichte Seite am Desktop und bei geringer Breite. Die Links der Einträge sollten sich in einem neuen Tab öffnen.</li>
+        </ol>
+        <p>In WordPress können Sie einen Block <strong>Individuelles HTML</strong> verwenden, sofern Ihre Installation und Ihr Benutzerkonto Iframes zulassen. WordPress.com dokumentiert, in welchen Tarifen diese Einbettung verfügbar ist. Wenn Ihr Editor den Iframe entfernt, fügen Sie den Link zur eigenständigen Ansicht als gewöhnlichen Link ein. <a href="https://wordpress.com/support/code/">Einschränkungen bei WordPress.com</a></p>
+      </section>
+
+      <section aria-labelledby="de-html">
+        <h2 id="de-html">HTML-Beispiel und Einstellungen</h2>
+        <p>Das <a href="#en-html">HTML-Beispiel</a> oben enthält einen Iframe und einen Link zur eigenständigen Ansicht. Verwenden Sie die volle Spaltenbreite und zunächst eine Höhe von 644 Pixeln. Prüfen Sie anschließend die Darstellung in Ihrer Seitenvorlage.</p>
+        <dl class="options">
+          <div><dt><code>graph</code></dt><dd><code>kinoorgel</code> oder <code>busoni</code>. Jeder Wert bezeichnet eine feste Auswahl aus Datenausgabe&nbsp;1.</dd></div>
+          <div><dt><code>lang</code></dt><dd><code>en</code> oder <code>de</code>. Die Einstellung gilt für die Oberfläche und die verlinkten Eintragsseiten. Namen erscheinen in der überlieferten Form.</dd></div>
+          <div><dt><code>view</code></dt><dd>Ohne Parameter richtet sich die anfängliche Ansicht nach der verfügbaren Breite. <code>graph</code> oder <code>list</code> legt die Startansicht fest. Im eingebetteten Graphen kann die Ansicht gewechselt werden.</dd></div>
+        </dl>
+        <p>Falls Ihre Seite Inline-Stile einschränkt, übernehmen Sie die Abmessungen als HTML-Attribute und hinterlegen Sie <code>display: block; width: 100%; border: 0</code> in einem zugelassenen Stylesheet für den Iframe. Bei einer restriktiven Content Security Policy ergänzen Sie gegebenenfalls <code>https://modavis-project.github.io</code> in der vorhandenen Direktive <code>frame-src</code>. Setzen Sie die URL der eigenständigen Ansicht als Iframe-Quelle ein. Für den Hauptkatalog gilt eine restriktive Einbettungsrichtlinie. <a href="https://www.w3.org/TR/CSP3/#directive-frame-src">CSP-Regeln zur Einbettung</a></p>
+      </section>
+
+      <section aria-labelledby="de-read">
+        <h2 id="de-read">Den Graphen lesen</h2>
+        <p>Die Beschriftung jeder Linie nennt die Kategorie der Beziehung. Die Pfeile folgen der gespeicherten Richtung vom Subjekt zum Objekt. Eine gestrichelte Linie mit der Beschriftung <em>Katalogverweis</em> zeigt eine Beziehung ohne angegebene Kategorie. Eine im Datensatz ausgewiesene Rolle erscheint bei der zugehörigen Person oder dem betreffenden Objekt.</p>
+        <ul>
+          <li>Wenn Sie mit dem Mauszeiger auf einen Knoten zeigen oder seinen Link mit der Tastatur fokussieren, erscheint die Vorschau. Über den Namen öffnen Sie den Eintrag aus Datenausgabe&nbsp;1 in einem neuen Tab.</li>
+          <li>Mit der Schaltfläche für Details bleibt die Vorschau geöffnet. Wenn der Eintrag den Tastaturfokus hat, wechseln Sie mit <kbd>↓</kbd> zur Vorschau und schließen diese mit <kbd>Escape</kbd>. Die Listenansicht zeigt dieselben Datensätze und Nachweise auf schmalen Bildschirmen.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="de-data">
+        <h2 id="de-data">Quellen, Zitation und Rechte</h2>
+        <p>Jeder Graph zeigt sechs ausgewählte Beziehungen mit ihrer gespeicherten Richtung und den Quellennachweisen. Zu jedem verknüpften Eintrag gibt es eine kurze Vorschau. Das Quellenverzeichnis enthält die archivierten JSON-Pfade und SHA-256-Prüfsummen für alle 14 Datensätze. <a href="widget/source-manifest.json">Quellenverzeichnis</a></p>
+        <p>Nennen Sie in der Bild- oder Graphenunterschrift <em>openMusiXplora, Datenausgabe&nbsp;1</em> und den Versions-DOI. Bei der Zitation eines einzelnen Eintrags geben Sie auch dessen ursprüngliche Kennung an. Für die Software gilt Apache 2.0. Die Datenausgabe dokumentiert die Rechte an den Daten und den in den Einträgen verzeichneten Werken. <a href="https://doi.org/10.5281/zenodo.24567547">Datenausgabe</a> · <a href="https://github.com/modavis-project/open-musixplora/blob/main/RIGHTS.md">Rechte und Namensnennung</a></p>
+        <p>Oberfläche und Graphendaten kommen aus dem statischen Portal. Die einbettende Seite braucht kein Skript. Der Graph enthält weder Analysedienste noch Ressourcen von Drittanbietern. Die Sandbox erlaubt die Ausführung der Skripte innerhalb des Iframes und das Öffnen der Einträge in eigenen Tabs. Beim Laden des Iframes wird kein Referrer an den Server des Widgets übermittelt. Die Sandbox lässt keinen Zugriff als Same-Origin-Dokument zu. Einträge, Nachweise und DOI-Links führen zum jeweils genannten Dienst. <a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element">HTML-Spezifikation für Iframes</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="shell"><a href="../">openMusiXplora Portable</a><a href="https://doi.org/10.5281/zenodo.24567547">10.5281/zenodo.24567547</a></footer>
+</body>
+</html>

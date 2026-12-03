@@ -55,6 +55,7 @@ Start with the [bilingual deposit guide](edition/1/START-HERE.md) and the [HDM r
 - Use `python3 -m openmxp_cli` for the interactive client, or `python3 -m openmxp_cli --help` for scriptable commands. [CLI guide](OPENMXP_CLI.md)
 - Follow the edition's [Navigator crosswalk guide](ops/reconciliation/EDITION-1-NAVIGATOR.md) to join archived record JSON with the verified person and place links on the exact original musiXplora identifier.
 - See the [representation guide](ops/REPRESENTATIONS.md) for native JSON, CIDOC CRM, MODAVIS-ON/OMARO, SKOS and bulk RDF. Portable includes deposited graph examples and offline exporters for other records.
+- Embed a selected Edition 1 relationship graph in an article or project page. [Graph builder](https://modavis-project.github.io/open-musixplora/embeds/) · [Embedding guide](https://modavis-project.github.io/open-musixplora/embeds/guide.html) · [Technical notes](EMBEDDING.md)
 - Run `python3 -m unittest discover -s tests` for the source tests. Some integration checks require optional software or separately staged data.
 - The [system documentation](https://musixplora.modavis.org/en/documentation) describes the source and research use. Rights and attribution apply per component. Bundled illustrations and recordings have [individual credits and terms](web/MEDIA-CREDITS.md).
 

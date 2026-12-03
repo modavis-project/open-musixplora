@@ -1,0 +1,52 @@
+"""Install the public relationship-graph tools beside the archived Portable edition."""
+
+from pathlib import Path
+import shutil
+
+
+SOURCE = Path(__file__).with_name("embeds")
+FILES = (
+    "index.html", "studio.js", "studio.css", "guide.html", "guide.css", "DATA-SOURCES.md",
+    "widget/graph.html", "widget/graph.css", "widget/graph.js", "widget/data.js",
+    "widget/source-manifest.json",
+)
+HOME_LINK = (
+    '    ["../../embeds/?lang=" + lang, '
+    't("Build a graph embed", "Graphen zum Einbetten erstellen")],\n'
+)
+
+
+def update(page, before, after):
+    source = page.read_text(encoding="utf-8")
+    if source.count(after) == 1:
+        return
+    if source.count(before) != 1 or after in source:
+        raise ValueError(f"Unexpected Portable discovery markup in {page}")
+    page.write_text(source.replace(before, after), encoding="utf-8")
+
+
+def install(root, version):
+    """Copy the maintained widget and add relative links from the new deployment."""
+    for relative in FILES:
+        destination = root / "embeds" / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SOURCE / relative, destination)
+
+    marker = "  const research = [\n"
+    update(version / "catalogue.mjs", marker, marker + HOME_LINK)
+    for lang in ("en", "de"):
+        labels = (("Graph embeds", "Build an embed", "Read the embedding guide") if lang == "en" else
+                  ("Graphen einbetten", "Einbettung erstellen", "Anleitung zum Einbetten lesen"))
+        pages = [
+            (version / f"visualizations-{lang}.html", "../../embeds/"),
+            (version / "guides" / lang / "index.html", "../../../../embeds/"),
+        ]
+        if (graph := version / f"graph-{lang}.html").is_file():
+            pages.append((graph, "../../embeds/"))
+        for page, relative in pages:
+            guide_fragment = "#de" if lang == "de" else ""
+            panel = (f'<section id="graph-embeds" aria-labelledby="graph-embeds-title">'
+                     f'<h2 id="graph-embeds-title">{labels[0]}</h2>'
+                     f'<ul><li><a href="{relative}?lang={lang}">{labels[1]}</a></li>'
+                     f'<li><a href="{relative}guide.html{guide_fragment}">{labels[2]}</a></li></ul></section>\n')
+            update(page, "</main>", panel + "</main>")

@@ -15,6 +15,7 @@ from zipfile import BadZipFile, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import edition_credits
+import portable_graph_embeds
 from documentation import Chapter
 from documentation_access import edition_one_archive_files, portable_access
 from portable_documentation import resolver
@@ -364,6 +365,7 @@ def stage(output, archive=None, *, from_dir=None, public_links=False):
         else:
             local_deposit_metadata(tree / "version" / str(release["edition"]["number"]))
         presentation_description(tree / "version" / str(release["edition"]["number"]), release, published=public_links)
+        portable_graph_embeds.install(tree, version)
         result = check(tree, release["edition"]["id"], files["index.json"]["sha256"], navigator_revision=revision)
         tree.rename(output)
     return {**result, "transport_sha256": files[name]["sha256"], "navigator_revision": revision,

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Configure and embed a relationship graph from openMusiXplora Data Edition 1.">
+  <title>Embed a relationship graph · openMusiXplora</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="../">open<span>MusiXplora</span></a>
+      <nav aria-label="Related pages">
+        <a href="../" data-copy="catalogue">Portable catalogue</a>
+        <a href="guide.html" id="guide-link" data-copy="guide">Embedding guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-heading">
+      <div>
+        <h1 data-copy="heading">Embed a relationship graph</h1>
+        <p data-copy="intro">Bring selected relationships from the Leipzig musiXplora data into an article, exhibit or website.</p>
+      </div>
+      <a class="edition" href="https://doi.org/10.5281/zenodo.24567547" data-copy="edition">Data Edition 1</a>
+    </header>
+
+    <div class="workspace">
+      <section class="panel stage" id="preview" aria-labelledby="preview-title">
+        <header class="panel-header">
+          <h2 id="preview-title" tabindex="-1" data-copy="preview">Live preview</h2>
+          <a class="settings-jump" href="#settings-title" data-copy="settings">Embed settings</a>
+          <div class="width-options" id="width-options" role="group" aria-label="Preview width">
+            <button type="button" class="width-option" data-width="full" aria-pressed="true" aria-controls="graph" data-copy="wide">Wide</button>
+            <button type="button" class="width-option" data-width="narrow" aria-pressed="false" aria-controls="graph" data-copy="narrow">Narrow</button>
+          </div>
+        </header>
+
+        <div class="stage-bed">
+          <iframe
+            id="graph"
+            title="Kinoorgel relationship graph from openMusiXplora"
+            width="900"
+            height="644"
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+
+        <footer class="stage-footer">
+          <a id="record-link" href="https://musixplora.modavis.org/version/1/en/id/4013925" target="_blank" rel="noopener noreferrer">
+            <span data-copy="record">Catalogue record</span><span class="external" aria-hidden="true">↗</span>
+          </a>
+          <a id="graph-link" href="widget/graph.html?graph=kinoorgel&amp;lang=en" target="_blank" rel="noopener noreferrer">
+            <span data-copy="standalone">Open standalone graph</span><span class="external" aria-hidden="true">↗</span>
+          </a>
+        </footer>
+      </section>
+
+      <section class="panel settings" aria-labelledby="settings-title">
+        <header>
+          <h2 id="settings-title" tabindex="-1" data-copy="settings">Embed settings</h2>
+          <p data-copy="settingsIntro">Choose a graph and how it should open.</p>
+        </header>
+
+        <div class="settings-fields">
+          <label for="selection"><span data-copy="graphLabel">Relationship graph</span>
+            <select id="selection" aria-controls="graph">
+              <option value="kinoorgel">Kinoorgel</option>
+              <option value="busoni">Ferruccio Busoni</option>
+            </select>
+          </label>
+          <div class="select-row">
+            <label for="language"><span data-copy="language">Language</span>
+              <select id="language" aria-controls="graph">
+                <option value="en" lang="en">English</option>
+                <option value="de" lang="de">Deutsch</option>
+              </select>
+            </label>
+            <label for="opening-view"><span data-copy="view">Opening view</span>
+              <select id="opening-view" aria-controls="graph">
+                <option value="auto" data-copy="auto">Automatic</option>
+                <option value="graph" data-copy="graph">Graph</option>
+                <option value="list" data-copy="list">List</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="publishing">
+          <h3 data-copy="publish">Add it to your page</h3>
+          <p data-copy="publishIntro">Paste the HTML into a custom HTML block. Use the graph link in editors that filter iframes.</p>
+          <div class="actions">
+            <button type="button" class="primary" id="copy-code" data-copy="copyCode">Copy embed HTML</button>
+            <button type="button" class="secondary" id="copy-link" data-copy="copyLink">Copy graph link</button>
+          </div>
+          <div class="copy-feedback">
+            <span id="copy-status" role="status"></span>
+          </div>
+          <details id="embed-settings">
+            <summary data-copy="showCode">View embed HTML</summary>
+            <label class="sr-only" for="embed-code" data-copy="codeLabel">HTML for the selected graph</label>
+            <textarea id="embed-code" rows="8" readonly spellcheck="false"></textarea>
+          </details>
+          <p class="local-note" id="local-note" hidden data-copy="local">The copied snippet uses this local preview address. Generate it again from the published studio for a public website.</p>
+          <a class="preview-jump" href="#preview-title" data-copy="returnPreview">Back to preview</a>
+          <noscript><p>JavaScript enables the embed code generator. The standalone graph link is available above.</p></noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
