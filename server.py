@@ -17,6 +17,7 @@ from catalogue import ORIGIN, SECTIONS, Catalogue, integer, page_link, part, ope
 import editions
 from negotiation import representation
 import graph
+import graph_board
 import graph_distributions
 import navigator_links
 import archived_members
@@ -197,6 +198,8 @@ def openapi():
                                     param("year_to", type_="integer"), param("date_match"), param("format")]),
         "/api/v1/graph/records": getter("Labels and types for a JSON array of original identifiers", [param("ids")]),
         "/api/v1/graph/roles": getter("Role previews from up to two endpoint projections", [param("groups")]),
+        "/api/v1/graph/board": getter("Bounded direct-neighbor previews for the relationship canvas",
+            [param("id"), param("mode"), param("direction"), param("family"), *paging]),
         API + "/{id}/graph-assertions": getter("Evidence-bearing statements from both endpoint views of two original identifiers",
                                                [param("id", "path"), param("other")]),
         API + "/{id}/object-history": getter("Linked event statements and documented participants and places",
@@ -988,7 +991,7 @@ class Handler(BaseHTTPRequestHandler):
                 "event-cohorts.js", "event-cohorts.css", "research-controls.js", "research-controls.css",
                 "advanced-search.js", "advanced-search.css", "documentation.css", "data-access.css", "geography.css",
                 "selection-coverage.js", "selection-coverage.css", "cohort-overview.css", "cohort-overview.mjs", "field-search.css",
-                *guides.PROFILE_ASSETS,
+                *guides.PROFILE_ASSETS, *graph_board.ASSETS,
             )
         ):
             media_type = None
@@ -1384,6 +1387,15 @@ class Handler(BaseHTTPRequestHandler):
                               section, query=fields,
                               metadata='<link rel="stylesheet" href="/web/relationship-graph.css">'
                                        '<script type="module" src="/web/relationship-graph.mjs"></script>')
+        elif parts == ["visualizations", "graph-board"]:
+            bound = relationship_graph.installed(self.edition.id)
+            if not bound:
+                raise KeyError(path)
+            selector = self.edition.selector
+            descriptor = {**bound[1], "path": editions.edition_path(selector, "/visualizations/" + relationship_graph.TOPOLOGY)}
+            fields = {key: query[key] for key in ("focus", "links", "family", "direction") if key in query}
+            body = views.page(lang, graph_board.title(lang), graph_board.content(lang, descriptor, selector, query=fields),
+                              section, query=fields, metadata=graph_board.head("/web/"))
         elif parts == ["about"]:
             body = resources.about(lang, cat)
         elif parts == ["citation"]:
@@ -1428,6 +1440,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def api(self, parts, p, cat, registry):
         cursor = integer(p, "cursor", 0, 0, 10000000)
+        if parts == ["graph", "board"]:
+            payload = relationship_graph.board(cat, p.get("id", ""), cursor=cursor,
+                limit=integer(p, "limit", relationship_graph.BOARD_LIMIT, 1, relationship_graph.BOARD_LIMIT),
+                mode=p.get("mode", "catalogue"), direction=p.get("direction", "either"), family=p.get("family", ""))
+            return self.js(editions.vocabulary_module().enrich({**payload, "edition": self.edition.id}))
         limit = integer(p, "limit", 25, 1, 100)
         if parts == ["person-matches"]:
             return self.js(person_matching.lookup(cat, self.edition, p), pin=False)

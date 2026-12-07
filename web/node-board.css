@@ -1,0 +1,214 @@
+/* The region, card band and sockets share the entity's type color. */
+:is(.node-region,.board-node,.board-wire,.node-type-key) {
+  --node-color: #3e695a;
+  --node-band: #e6f0eb;
+  --node-border: #b6cfc3;
+  --node-region: #e7f2eb9c;
+}
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Person"] {
+  --node-color: #515987;
+  --node-band: #eeeff8;
+  --node-border: #c1c6df;
+  --node-region: #edebf6a8;
+}
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Resource"] {
+  --node-color: #895b2f;
+  --node-band: #f7eddf;
+  --node-border: #dac3a8;
+  --node-region: #f5ecdda6;
+}
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Organization"] {
+  --node-color: #286d61;
+  --node-band: #e3f0e9;
+  --node-border: #a7c7b9;
+  --node-region: #dfefe6a6;
+}
+
+.viewport {
+  overflow: hidden;
+  background: radial-gradient(circle,#cbd9ce .72px,transparent 1px) 0 0/19px 19px,#f2f6f0;
+}
+#map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#map.is-dragging, #map.is-dragging .board-node { cursor: grabbing; }
+#map text { user-select: none; }
+
+.node-region { pointer-events: none; }
+.node-region-frame {
+  fill: var(--node-region);
+  stroke: var(--node-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.node-region-name, .node-region-count {
+  fill: var(--node-color);
+  letter-spacing: .01em;
+}
+.node-region-name { font-size: 15px; font-weight: 720; }
+.node-region-count { font-size: 11px; font-weight: 620; font-variant-numeric: tabular-nums; }
+
+.board-node { cursor: move; }
+.board-node text, .board-card-band { pointer-events: none; }
+.board-card {
+  fill: #fff;
+  stroke: var(--node-border);
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+.board-card-band { fill: var(--node-band); }
+.board-node-type {
+  fill: var(--node-color);
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: .025em;
+}
+.board-node-label { fill: #20342c; font-size: 14px; font-weight: 680; }
+.board-node-id {
+  fill: #5a6c63;
+  font-size: 10px;
+  font-weight: 510;
+  font-variant-numeric: tabular-nums;
+}
+.board-port {
+  fill: var(--node-color);
+  stroke: #fff;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.board-node.is-anchor .board-card { fill: #224b3f; stroke: #2b6555; }
+.board-node.is-anchor .board-card-band { fill: #306653; }
+.board-node.is-anchor .board-node-label { fill: #fff; font-size: 16px; }
+.board-node.is-anchor .board-node-type, .board-node.is-anchor .board-node-id { fill: #e2eee8; }
+.board-node.is-anchor .board-port { fill: #94d0b1; stroke: #224b3f; }
+.board-node:hover .board-card,
+.board-node.is-selected .board-card,
+.board-node.is-dragging .board-card {
+  stroke: var(--node-color);
+  stroke-width: 2;
+}
+.board-node:focus-visible { outline: none; }
+.board-node:focus-visible .board-card { stroke: #a95522; stroke-width: 2.4; }
+.board-node.is-selected .board-card-band,
+.board-node.is-dragging .board-card-band { fill: var(--node-color); }
+.board-node.is-selected .board-node-type,
+.board-node.is-dragging .board-node-type { fill: #fff; }
+.board-node.is-dragging .board-card { filter: drop-shadow(0 7px 9px #1a30262e); }
+
+.board-wire {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--node-color);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: .46;
+  vector-effect: non-scaling-stroke;
+}
+.board-wire.untyped { stroke-dasharray: 4 4; }
+.board-wire.cross-wire { stroke: #6b638c; opacity: .25; }
+.board-wire.is-highlighted { stroke-width: 2; opacity: .96; }
+#arrow path, #back-arrow path { fill: #376858; }
+
+.node-type-key {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: #40564c;
+}
+.node-type-key[data-type]::before {
+  content: "";
+  width: .56rem;
+  height: .56rem;
+  border-radius: 50%;
+  background: var(--node-color);
+}
+
+@media (forced-colors: active) {
+  .node-region-frame, .board-card { fill: Canvas; stroke: ButtonText; }
+  .board-card-band { fill: Canvas; }
+  #map text { fill: CanvasText; }
+  .board-port { fill: ButtonText; stroke: Canvas; }
+  .board-wire { stroke: ButtonText; }
+  .board-node.is-selected .board-card, .board-node:focus-visible .board-card { stroke: Highlight; }
+}
+
+.board-node, .node-region, .wire-caption { user-select: none; }
+.wire-caption { pointer-events: none; }
+.wire-caption rect { fill: #fcfefb; stroke: #b7cfc0; vector-effect: non-scaling-stroke; }
+.wire-caption text { fill: #325849; font-size: 11px; font-weight: 680; }
+.board-overview {
+  position: absolute; inset: auto .65rem .65rem auto; padding: 3px; border: 1px solid #b2c7b9;
+  width: 137px; aspect-ratio: 132/82; border-radius: .5rem; overflow: hidden;
+  background: #fbfdf8ed; box-shadow: 0 3px 12px #22422d12;
+}
+.board-overview svg { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.board-overview .node-region-frame { stroke-width: .8; fill: var(--node-band); }
+.overview-window { fill: #507a6223; stroke: #376650; stroke-width: 1.25; pointer-events: none; }
+.graph-footer { align-items: center; flex-wrap: wrap; }
+.board-areas { display: flex; flex-wrap: wrap; gap: .16rem .25rem; }
+.board-areas button {
+  min-height: 1.72rem; padding: .12rem .34rem; background: transparent;
+  border: 1px solid transparent; border-radius: .35rem; font-size: inherit; font-weight: 630;
+}
+.board-areas button:hover { border-color: var(--node-border); background: var(--node-band); }
+.graph-bar button:disabled, .board-areas button:disabled { opacity: .6; cursor: default; }
+.graph-bar button:disabled:hover { background: white; border-color: #bdcfc2; }
+#level { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#map.at-distance :is(.board-node-type,.board-node-label,.board-node-id,.board-port,.node-region-name,.node-region-count),
+#map.at-distance .wire-caption { display: none; }
+#map.at-distance .board-card-band { display: none; }
+#map.at-distance .board-card { fill: var(--node-band); stroke: var(--node-border); }
+#map.at-distance .board-node.is-anchor .board-card { fill: #286d61; }
+#map.at-distance .board-node.is-selected .board-card { fill: var(--node-color); }
+@media(max-width:770px) {
+  .board-overview { width: 96px; inset: auto .4rem .4rem auto; }
+  #reset-layout { width: 2.1rem; font-size: 1.13rem; }
+  .reset-layout-text { display: none; }
+}
+
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Place"] {
+  --node-color: #3a7053;
+  --node-band: #e6f0e2;
+  --node-border: #b7cdb5;
+  --node-region: #e7f2e4a6;
+}
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Event"] {
+  --node-color: #865337;
+  --node-band: #f7e9e1;
+  --node-border: #d7bcad;
+  --node-region: #f6e8e2a8;
+}
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Object"] {
+  --node-color: #356182;
+  --node-band: #e7eef6;
+  --node-border: #b5c8dc;
+  --node-region: #e7edf5a8;
+}
+:is(.node-region,.board-node,.board-wire,.node-type-key)[data-type="Sound"] {
+  --node-color: #795477;
+  --node-band: #f2e9f3;
+  --node-border: #d5bad3;
+  --node-region: #f3e8f4a8;
+}
+
+.node-cohort-rule { fill: none; stroke: var(--node-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.node-cohort-heading { fill: var(--node-color); font-size: 12px; font-weight: 680; }
+.board-role { cursor: pointer; pointer-events: all; }
+.board-role rect { fill: #fcfefa; stroke: var(--node-border, #b7cfc0); vector-effect: non-scaling-stroke; }
+.board-role text { fill: var(--node-color, #325849); font-size: 12px; font-weight: 680; pointer-events: none; }
+.board-role:hover rect, .board-role:focus-visible rect { fill: var(--node-band, #e6f0eb); stroke: var(--node-color, #376858); }
+.board-role:focus-visible { outline: none; }
+.board-role:focus-visible rect { stroke: #ad5826; stroke-width: 2; }
+#map.at-distance :is(.node-cohort-rule,.node-cohort-heading,.board-role) { display: none; }
+@media (forced-colors: active) {
+  .board-role rect { fill: Canvas; stroke: ButtonText; }
+  .board-role:focus-visible rect { stroke: Highlight; }
+}

@@ -27,6 +27,11 @@ const pairMatch = (row, a, b) => (
   (row.subject?.id === a && row.object?.id === b) ||
   (row.subject?.id === b && row.object?.id === a)
 );
+const conceptID = term => {
+  const id = term?.id || term?.concept_id;
+  return typeof id === "string" && /^\/vocab\/[a-z][a-z0-9-]*\/(?:[A-Za-z0-9_.~!$&'()*+,;=:@-]|%[A-Fa-f0-9]{2})+$/u.test(id)
+    && !/\/(?:\.|%2e){1,2}$/iu.test(id) ? id : null;
+};
 const node = (tag, text, cls) => {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -79,6 +84,10 @@ function editionAccess({recordPin, selector, edition}) {
   return {
     recordURL: id => portable ? local("id", id) : prefix + "/" + lang + "/id/" + encodeURIComponent(id),
     evidenceURL: id => portable ? local("evidence", id) : prefix + "/" + lang + "/evidence/" + encodeURIComponent(id),
+    vocabularyURL: id => portable ? "index.html?" + new URLSearchParams({lang, view:"vocabulary", concept:id})
+      : prefix + "/" + lang + id,
+    boardURL: scope => (portable ? `graph-board-${lang}.html` : prefix + "/" + lang + "/visualizations/graph-board")
+      + "?" + new URLSearchParams(scope),
     async cards(ids) {
       if (portable) return (await import("./search.mjs")).cardsForIDs(ids);
       const chunks = [];
@@ -470,26 +479,46 @@ function init() {
     const primary = role.labels?.[lang] || (lang === "en" ? row.role : row.source_role || row.role)
       || role.label || term.labels?.[lang] || term.label;
     const source = row.source_role || role.source_label || row.source_term?.label || term.source_label;
-    return [primary, source && source !== primary ? source : null].filter(Boolean);
+    // Free source wording can be narrower than the controlled category.
+    const identifies = candidate => [candidate?.label, candidate?.source_label, ...Object.values(candidate?.labels || {})]
+      .includes(primary);
+    const category = [row.controlled_term, row.source_term].find(candidate => conceptID(candidate) && identifies(candidate));
+    return {primary, source:source && source !== primary ? source : null, id:conceptID(role) || conceptID(category)};
+  }
+
+  function termLink(label, id) {
+    if (!id) return node("span", label);
+    const anchor = link(label, access.vocabularyURL(id));
+    anchor.className = "graph-term-link";
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.title = t("Open vocabulary entry in a new tab", "Vokabulareintrag in einem neuen Tab öffnen");
+    return anchor;
   }
 
   function describe(step, anchor) {
     const group = roleData.groups.find(projection => projection.id === anchor);
     const items = matchingAssertions(group?.items || [], step);
-    const labels = [...new Set(items.map(row => vocabulary(row)[0]).filter(Boolean))];
-    if (labels.length) {
+    const terms = new Map();
+    for (const row of items) {
+      const {primary, id} = vocabulary(row);
+      if (primary) terms.set(JSON.stringify([primary,id]), {label:primary,id});
+    }
+    if (terms.size) {
       const row = items[0];
       const other = step.from === anchor ? step.to : step.from;
       const proven = group.complete && !group.truncated.includes(other) && items.length === 1
         && row.role_term?.code && row.evidence?.[0]?.includes("/api/v1/evidence/");
-      return {label:labels.join(" · "), code:proven ? row.role_term.code : null, anchor};
+      const entries = [...terms.values()];
+      return {label:[...new Set(entries.map(term => term.label))].join(" · "), terms:entries,
+        code:proven ? row.role_term.code : null, anchor};
     }
     if (allKinds(step).every(kind => kind === "catalogue_link")) {
       const event = [step.from, step.to].find(id => cards.get(id)?.type === "Event");
       const context = event && Object.hasOwn(roleData.events, event) && roleData.events[event];
       if (context?.term) {
         const label = context.term.labels?.[lang] || context.term.label;
-        if (label) return {label, context};
+        if (label) return {label, context, terms:[{label,id:conceptID(context.term)}]};
       }
     }
     return {label:pointKinds(step)};
@@ -532,14 +561,15 @@ function init() {
       const context = node("p", undefined, "graph-event-context");
       if (step.description?.context) {
         context.append(t("Linked event classification", "Klassifikation des verknüpften Ereignisses"),
-          " · ", step.description.label);
+          " · ", termLink(step.description.label, conceptID(step.description.context.term)));
         for (const reference of evidenceLinks(step.description.context.evidence || [])) context.append(" · ", reference);
       }
       const list = node("ol", undefined, "graph-statements");
       for (const row of rows) {
         const item = node("li");
-        const [primary, source] = vocabulary(row);
-        const label = node("strong", primary || labelKind(row.type));
+        const {primary, source, id} = vocabulary(row);
+        const label = node("strong");
+        label.append(termLink(primary || labelKind(row.type), id));
         const perspective = row.perspective ?? doc.perspective;
         item.append(recordLink(row.subject.id), " → ", recordLink(row.object.id), node("br"), label);
         if (source) item.append(" · ", source);
@@ -547,9 +577,11 @@ function init() {
           item.append(" · " + t("Role as seen from ", "Rolle aus Sicht von "), recordLink(perspective));
         }
         if (row.other_projection) {
-          const [otherRole, otherSource] = vocabulary(row.other_projection);
-          if (otherRole && (otherRole !== primary || otherSource !== source)) {
-            item.append(node("br"), node("strong", otherRole));
+          const {primary:otherRole, source:otherSource, id:otherID} = vocabulary(row.other_projection);
+          if (otherRole && (otherRole !== primary || otherSource !== source || otherID !== id)) {
+            const otherLabel = node("strong");
+            otherLabel.append(termLink(otherRole, otherID));
+            item.append(node("br"), otherLabel);
             if (otherSource) item.append(" · ", otherSource);
             item.append(" · " + t("Role as seen from ", "Rolle aus Sicht von "), recordLink(row.other_projection.perspective));
           }
@@ -584,9 +616,27 @@ function init() {
 
   function edgeButton(step, short = false, cls = "", fromGroup) {
     const text = step.description?.label || pointKinds(step);
-    const statement = name(step.from) + " " + glyph(step) + " " + (step.group?.name || name(step.to)) + " · " + text;
-    const action = button(short ? glyph(step) + " " + text : statement,
-      () => step.group ? inspectGroup(step.group, action) : inspect(step, action, fromGroup), "graph-edge " + cls);
+    const pair = name(step.from) + " " + glyph(step) + " " + (step.group?.name || name(step.to));
+    const statement = pair + " · " + text;
+    const terms = step.description?.terms || [];
+    const hasVocabulary = terms.some(term => term.id);
+    const action = button(hasVocabulary ? "ⓘ" : short ? glyph(step) + " " + text : statement,
+      () => step.group ? inspectGroup(step.group, action) : inspect(step, action, fromGroup),
+      hasVocabulary ? "graph-edge-evidence" : "graph-edge " + cls);
+    if (hasVocabulary) {
+      const title = t("Relationship evidence", "Beziehungsnachweise") + " · " + statement;
+      action.setAttribute("aria-label", title);
+      action.title = title;
+      const control = node("span", undefined, "graph-edge graph-edge-split " + cls);
+      const labels = node("span", undefined, "graph-edge-text");
+      labels.append(short ? glyph(step) + " " : pair + " · ");
+      for (const [index, term] of terms.entries()) {
+        if (index) labels.append(" · ");
+        labels.append(termLink(term.label, term.id));
+      }
+      control.append(labels, action);
+      return control;
+    }
     action.setAttribute("aria-label", statement);
     action.title = statement;
     return action;
@@ -768,8 +818,8 @@ function init() {
     const graphic = diagram(columns, steps, b ? (columns.length === 3 ? "pair" : "direct") : "fan",
       id => card(id, id === a || id === b, groups.get(id)), edgeButton);
     const legend = node("p", t(
-      "Arrows show the recorded direction. Dashed lines mark references without a specified relationship type.",
-      "Pfeile zeigen die überlieferte Richtung. Gestrichelte Linien kennzeichnen Verweise ohne Beziehungstyp."
+      "Arrows show the recorded direction. Dashed lines mark references without a specified relationship type. Linked terms open the vocabulary. Select ⓘ for evidence.",
+      "Pfeile zeigen die überlieferte Richtung. Gestrichelte Linien kennzeichnen Verweise ohne Beziehungstyp. Verlinkte Begriffe öffnen das Vokabular. Über ⓘ öffnen Sie die Nachweise."
     ), "meta graph-legend");
     const panel = node("div", undefined, "graph-views");
     const controls = node("div", undefined, "graph-view-controls");
@@ -782,6 +832,15 @@ function init() {
     };
     const graphButton = button(t("Graph", "Graph"), () => choose("graph"), "graph-control");
     const listButton = button(t("List", "Liste"), () => choose("list"), "graph-control");
+    if (!b && !embedded) {
+      const scope = {focus:a};
+      if (linkMode.value === "catalogue") scope.links = linkMode.value;
+      if (direction.value !== "either") scope.direction = direction.value;
+      if (family.value) scope.family = family.value;
+      const launch = link(t("Open node canvas", "Knotenansicht öffnen"), access.boardURL(scope));
+      launch.className = "graph-control graph-board-link";
+      controls.append(launch);
+    }
     controls.append(graphButton, listButton);
     currentView = () => {
       const list = view === "list" || (view === "auto" && (preferredWidth.matches || (!b && steps.length > 8)));

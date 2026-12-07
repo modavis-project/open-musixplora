@@ -1,0 +1,91 @@
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="workbench" id="workbench">
+      <header class="work-header">
+        <div>
+          <p class="eyebrow">${edition_label}</p>
+          <p id="board-scope" class="board-scope" role="status" hidden></p>
+          <h2 id="dialog-title">${board_title}</h2>
+        </div>
+        <div class="header-actions">
+          <button id="maximize" class="quiet" type="button" aria-pressed="false" hidden><span aria-hidden="true">⛶</span> <span id="maximize-text">${maximize}</span></button>
+          <button id="close" class="quiet" type="button" aria-label="${close_name}" autofocus><span aria-hidden="true">×</span> ${close}</button>
+        </div>
+      </header>
+      <div id="loading" class="loading" role="status">${loading}</div>
+      <div id="mobile-views" class="mobile-views" role="group" aria-label="${view}" hidden>
+        <button type="button" class="quiet" data-pane="graph" aria-controls="graph-pane" aria-pressed="true">${graph}</button>
+        <button type="button" class="quiet" data-pane="entries" aria-controls="filter-pane" aria-pressed="false">${records}</button>
+        <button type="button" class="quiet" data-pane="evidence" aria-controls="inspector" aria-pressed="false">${evidence}</button>
+      </div>
+      <div id="body" class="work-grid" data-mobile-pane="graph" hidden>
+        <aside id="filter-pane" class="filters" aria-label="${filters}">
+          <div class="filter-head">
+            <label for="query">${search}</label>
+            <input id="query" type="search" autocomplete="off" placeholder="${example}">
+            <div class="selects">
+              <div><label for="type">${type}</label><select id="type"><option value="">${any_type}</option></select></div>
+              <div><label for="direction">${direction}</label><select id="direction"><option value="">${any_direction}</option><option value="outgoing">${outgoing}</option><option value="incoming">${incoming}</option></select></div>
+            </div>
+            <fieldset id="roles"><legend>${roles}</legend></fieldset>
+            <button type="button" id="clear" class="quiet clear">${clear}</button>
+          </div>
+          <div class="results-count">
+            <strong>${records}</strong><span id="count" role="status"></span>
+          </div>
+          <ul id="results" class="results" aria-label="${list_label}"></ul>
+          <p id="no-results" class="empty" hidden>${empty}</p>
+        </aside>
+
+        <section id="graph-pane" class="graph" aria-label="${graphic}">
+          <div class="graph-bar">
+            <div class="zoom" role="group" aria-label="${camera}">
+              <button id="zoom-in" type="button" class="quiet icon" aria-label="${zoom_in}" title="${zoom_in}">+</button>
+              <button id="zoom-out" type="button" class="quiet icon" aria-label="${zoom_out}" title="${zoom_out}">−</button>
+              <button id="reset" type="button" class="quiet" title="${start_title}">${start}</button>
+              <button id="fit" type="button" class="quiet" title="${fit_title}">${fit}</button>
+              <button id="reset-layout" type="button" class="quiet" aria-label="${reset_arrangement}" title="${reset_title}" disabled><span aria-hidden="true">↺</span><span class="reset-layout-text"> ${reset_arrangement}</span></button>
+            </div>
+            <div class="edge-controls" role="group" aria-label="${wires}">
+              <button id="show-edges" type="button" class="quiet" aria-pressed="false" title="${root_wires_title}">${root_wires}</button>
+              <button id="show-cross" type="button" class="quiet" aria-pressed="false" title="${cross_title}">${cross}</button>
+            </div>
+          </div>
+          <div id="viewport" class="viewport" tabindex="0" aria-label="${canvas}">
+            <svg id="map" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${graph}">
+              <defs>
+                <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z"></path></marker>
+                <marker id="back-arrow" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M7 0 L0 3.5 L7 7Z"></path></marker>
+              </defs>
+              <g id="scene">
+                <g id="regions"></g>
+                <g id="edges"></g>
+                <g id="cross-edges"></g>
+                <g id="points"></g>
+                <g id="wire-caption" class="wire-caption" hidden>
+                  <rect height="24" rx="7"></rect>
+                  <text y="16" text-anchor="middle"></text>
+                </g>
+              </g>
+            </svg>
+            <div class="board-overview" aria-hidden="true">
+              <svg id="map-overview" viewBox="0 0 132 82">
+                <g id="overview-regions"></g>
+                <rect id="overview-window" class="overview-window" rx="2"></rect>
+              </svg>
+            </div>
+            <p id="empty-graph" class="graph-empty" hidden>${empty_canvas}</p>
+          </div>
+          <div class="graph-footer">
+            <div class="board-areas" role="group" aria-label="${jump}">
+            </div>
+            <span id="graph-note">${pan_help}</span><span id="level">100 %</span>
+          </div>
+        </section>
+
+        <aside id="inspector" class="inspector" aria-label="${inspector}" aria-live="polite">
+          <p class="eyebrow">${inspector}</p>
+          <div id="detail"></div>
+        </aside>
+      </div>
+    </div>
+  </dialog>

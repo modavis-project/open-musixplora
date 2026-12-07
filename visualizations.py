@@ -3,6 +3,7 @@
 from html import escape
 from urllib.parse import urlencode
 
+import graph_board
 import relationship_graph
 
 
@@ -160,3 +161,15 @@ def export_static(destination, edition, *, preview, descriptor=None, record_pin=
                                  head='<link rel="stylesheet" href="relationship-graph.css">'
                                       '<script type="module" src="relationship-graph.mjs"></script>', graph=True)
             (destination / f"graph-{lang}.html").write_text(page, encoding="utf-8")
+    if descriptor:
+        export_node_board(destination, edition, descriptor, record_pin, preview=preview)
+
+
+def export_node_board(destination, edition, descriptor, record_pin, *, preview=False):
+    for asset in graph_board.ASSETS:
+        (destination / asset).write_bytes((graph_board.WEB / asset).read_bytes())
+    for lang in ("en", "de"):
+        page = portable_page(lang, "graph-board", graph_board.title(lang),
+            graph_board.content(lang, descriptor, edition, record_pin=record_pin),
+            edition, preview=preview, head=graph_board.head(), graph=True)
+        (destination / f"graph-board-{lang}.html").write_text(page, encoding="utf-8")

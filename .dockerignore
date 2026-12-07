@@ -13,6 +13,7 @@
 !/resources.py
 !/editions.py
 !/graph.py
+!/graph_board.py
 !/graph_distributions.py
 !/negotiation.py
 !/vocabulary.py

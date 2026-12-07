@@ -10,11 +10,17 @@ from pathlib import Path
 import re
 from shutil import copyfile
 
-from catalogue import decoded, opened
+from catalogue import FAMILIES, decoded, opened
 
 DEFAULT = Path(__file__).with_name("web") / "visualization-data"
 TOPOLOGY = "relationship-topology.bin.gz"
 DESCRIPTOR = "relationship-topology.json"
+BOARD_LIMIT = 500
+BOARD_SCAN_LIMIT = 2048
+BOARD_TYPED = frozenset(("relationship", "contribution", "property_event_context"))
+BOARD_MODES = {"typed": BOARD_TYPED, "catalogue": BOARD_TYPED | {"catalogue_link"}}
+BOARD_FIELDS = ("type", "subject", "object", "role", "source_role", "role_term",
+                "controlled_term", "source_term", "role_bearer", "source_direction_code", "evidence")
 
 
 @lru_cache(maxsize=16)
@@ -52,17 +58,77 @@ def copy_topology(directory, edition, destination):
     return value
 
 
+def _labels(db, ids):
+    markers = ",".join("?" for _ in ids)
+    return [dict(row) for row in db.execute(
+        f"select id,label,type,status as record_status from entities where id in ({markers})", ids
+    )]
+
+
 def labels(catalogue, raw):
     ids = json.loads(raw)
     if (not isinstance(ids, list) or not 1 <= len(ids) <= 18
             or any(not isinstance(key, str) or not 1 <= len(key) <= 250 for key in ids)):
         raise ValueError("Specify up to 18 original identifiers")
-    markers = ",".join("?" for _ in ids)
     with opened(catalogue.db) as db:
-        rows = db.execute(
-            f"select id,label,type,status as record_status from entities where id in ({markers})", ids
-        )
-        return [dict(row) for row in rows]
+        return _labels(db, ids)
+
+
+def board(catalogue, identifier, *, cursor=0, limit=BOARD_LIMIT, mode="catalogue", direction="either", family=""):
+    """Return one bounded page of the start record's archived projections."""
+    if not isinstance(identifier, str) or not 1 <= len(identifier) <= 250:
+        raise ValueError("Specify one original identifier")
+    if type(cursor) is not int or not 0 <= cursor <= 999_999_999:
+        raise ValueError("Invalid relationship cursor")
+    if type(limit) is not int or not 1 <= limit <= BOARD_LIMIT:
+        raise ValueError(f"Specify a limit between 1 and {BOARD_LIMIT}")
+    if (mode not in BOARD_MODES or direction not in ("either", "forward", "reverse")
+            or family and family not in FAMILIES):
+        raise ValueError("Invalid scope for the node canvas")
+
+    next_cursor = None
+    candidates = []
+    with opened(catalogue.db) as db:
+        focus = _labels(db, (identifier,))
+        if not focus:
+            raise KeyError(identifier)
+        for index, (seq, body) in enumerate(db.execute(
+            """select seq,body from items where entity_id=? and kind='relationships' and seq>=?
+               order by seq limit ?""", (identifier, cursor, BOARD_SCAN_LIMIT + 1)
+        )):
+            if index == BOARD_SCAN_LIMIT:
+                next_cursor = seq
+                break
+            row = decoded(body)
+            if row["type"] not in BOARD_MODES[mode]:
+                continue
+            a, b = row["subject"]["id"], row["object"]["id"]
+            if a == identifier and b != identifier and direction != "reverse":
+                candidates.append((seq, b, "outgoing", row))
+            elif b == identifier and a != identifier and direction != "forward":
+                candidates.append((seq, a, "incoming", row))
+
+        ids = list(dict.fromkeys(peer for _, peer, _, _ in candidates))
+        cards = {
+            entry["id"]: entry
+            for start in range(0, len(ids), BOARD_LIMIT)
+            for entry in _labels(db, ids[start:start + BOARD_LIMIT])
+            if not family or entry["type"] == family
+        }
+
+    records = {}
+    for seq, peer, orientation, row in candidates:
+        if peer not in cards:
+            continue
+        if peer not in records:
+            if len(records) == limit:
+                next_cursor = seq
+                break
+            records[peer] = {**cards[peer], "assertions": []}
+        projection = {field: row[field] for field in BOARD_FIELDS if field in row}
+        records[peer]["assertions"].append({**projection, "direction": orientation})
+    return {"focus": focus[0], "records": list(records.values()), "cursor": cursor,
+            "next_cursor": next_cursor, "complete": cursor == 0 and next_cursor is None}
 
 
 def assertions(catalogue, first, second):

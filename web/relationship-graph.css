@@ -243,6 +243,19 @@
 }
 .graph-edge-label[data-generic] { border-style: dashed; background: #f0f5ee; }
 .graph-edge-label:hover, .graph-edge-label:focus-visible { z-index: 3; background: #e3f0e5; }
+.graph-edge-split { display: inline-flex; align-items: stretch; min-width: 0; padding: 0; }
+.graph-edge-text { min-width: 0; padding: .29rem .4rem; overflow-wrap: anywhere; }
+.graph-term-link { color: #155c49; font-weight: 680; text-decoration-thickness: .075em; }
+.graph-term-link:hover { text-decoration-thickness: .15em; }
+.graph-edge-evidence {
+  display: grid; place-items: center; flex: 0 0 1.65rem; min-width: 1.65rem; min-height: 1.65rem;
+  padding: 0; border: 0; border-inline-start: 1px solid #c8d9cb; border-radius: 0 .28rem .28rem 0;
+  font: inherit; font-size: .86rem; line-height: 1; background: #e9f1e8; color: #214739;
+}
+.graph-edge-evidence:hover, .graph-edge-evidence:focus-visible { background: #d7e8d8; }
+.graph-edge-split.graph-edge-label { max-width: clamp(6.6rem, 14vw, 11rem); max-height: none; overflow: visible; }
+.graph-edge-split.graph-edge-label:focus-within { z-index: 3; }
+.graph-view-controls .graph-board-link { color: #155c49; background: transparent; text-decoration: underline; }
 .graph-connection-list { list-style: none; padding: 0; }
 .graph-connection-list > li { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .8rem; }
 .graph-connection-list .graph-node { flex: 1 1 min(15rem, 100%); max-width: 28rem; }
@@ -276,5 +289,8 @@
   .graph-diagram[data-layout="pair"] .graph-preview-toggle { flex-basis: 1.15rem; }
   .graph-diagram[data-layout="pair"] .graph-node-link { padding-inline: .26rem; font-size: .72rem; }
   .graph-diagram .graph-edge-label { max-width: 4.7rem; font-size: .62rem; }
+  .graph-diagram .graph-edge-split.graph-edge-label { max-width: 6rem; }
+  .graph-diagram .graph-edge-split .graph-edge-text { padding-inline: .22rem; }
+  .graph-diagram .graph-edge-evidence { min-width: 1.35rem; flex-basis: 1.35rem; font-size: .74rem; }
   .graph-legend { display: block; }
 }

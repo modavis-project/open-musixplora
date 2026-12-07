@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import shutil
 
+import visualizations
+
 
 SOURCE = Path(__file__).with_name("embeds")
 GRAPH_ASSETS = {
@@ -47,6 +49,12 @@ def install(root, version):
         settings = json.loads(path.read_bytes())
         settings["relationshipGraph"] = True
         path.write_text(json.dumps(settings, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        topology = version / "relationship-topology.json"
+        if topology.is_file():
+            descriptor = json.loads(topology.read_bytes())
+            if descriptor["edition"] != settings["edition"]["id"]:
+                raise ValueError("The canvas topology does not belong to the staged edition")
+            visualizations.export_node_board(version, settings["edition"]["number"], descriptor, settings["indexSha256"])
     for lang in ("en", "de"):
         labels = (("Graph embeds", "Build an embed", "Read the embedding guide") if lang == "en" else
                   ("Graphen einbetten", "Einbettung erstellen", "Anleitung zum Einbetten lesen"))
