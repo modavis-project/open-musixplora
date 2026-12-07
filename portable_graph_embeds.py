@@ -1,10 +1,15 @@
 """Install the public relationship-graph tools beside the archived Portable edition."""
 
+import json
 from pathlib import Path
 import shutil
 
 
 SOURCE = Path(__file__).with_name("embeds")
+GRAPH_ASSETS = {
+    "web": ("relationship-graph.mjs", "relationship-graph.css"),
+    "static-site": ("record-site.mjs", "record-site.css", "record-reader.mjs"),
+}
 FILES = (
     "index.html", "studio.js", "studio.css", "guide.html", "guide.css", "DATA-SOURCES.md",
     "widget/graph.html", "widget/graph.css", "widget/graph.js", "widget/data.js",
@@ -34,6 +39,14 @@ def install(root, version):
 
     marker = "  const research = [\n"
     update(version / "catalogue.mjs", marker, marker + HOME_LINK)
+    if all((version / f"graph-{lang}.html").is_file() for lang in ("en", "de")):
+        for directory, names in GRAPH_ASSETS.items():
+            for name in names:
+                shutil.copyfile(SOURCE.parent / directory / name, version / name)
+        path = version / "site.json"
+        settings = json.loads(path.read_bytes())
+        settings["relationshipGraph"] = True
+        path.write_text(json.dumps(settings, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     for lang in ("en", "de"):
         labels = (("Graph embeds", "Build an embed", "Read the embedding guide") if lang == "en" else
                   ("Graphen einbetten", "Einbettung erstellen", "Anleitung zum Einbetten lesen"))

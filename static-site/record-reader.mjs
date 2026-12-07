@@ -1,5 +1,6 @@
 // Read exact members from a SHA-256-pinned Portable edition.
-export function createRecordReader({pin, t, url = location.href, archiveMirror = "", siteMode = false}) {
+export function createRecordReader({pin, t, url = location.href, archiveMirror = "", siteMode = false, embedded = false}) {
+  const localFetch = embedded ? {mode: "cors", credentials: "omit"} : {mode: "same-origin"};
   const base = new URL(url);
   const MIB = 1048576;
 
@@ -80,7 +81,7 @@ export function createRecordReader({pin, t, url = location.href, archiveMirror =
           "Öffnen Sie die Seite über HTTPS oder localhost in einem Browser mit Unterstützung für das Format DEFLATE.",
         ),
       );
-    const response = await fetch(new URL("index.json", base), { mode: "same-origin" });
+    const response = await fetch(new URL("index.json", base), localFetch);
     if (!response.ok)
       throw Error(
         t(
@@ -105,7 +106,7 @@ export function createRecordReader({pin, t, url = location.href, archiveMirror =
     const {offset, compressed_bytes: length} = block, end = offset + length - 1;
     if (siteMode) {
       if (!/^(records|evidence)\/[0-9]{6}\.jsonl$/.test(block.member)) throw invalid();
-      const response = await fetch(new URL("blocks/" + block.member + ".deflate", base), {mode: "same-origin"});
+      const response = await fetch(new URL("blocks/" + block.member + ".deflate", base), localFetch);
       if (!response.ok) throw Error(t("Archive file unavailable.", "Die Archivdatei ist nicht erreichbar."));
       const compressed = await bytes(response.body, length);
       if (compressed.length !== length) throw invalid();

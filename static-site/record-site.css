@@ -49,3 +49,12 @@ body > .masthead {border-bottom:1px solid var(--line)}
   #lookup .grow {min-width:0}
 }
 .editorial-reading { border-left: 3px solid var(--teal); padding: .2rem 1rem .8rem; margin-block: 1.4rem; background: var(--wash); }
+
+.record-graph-link { margin: .75rem 0 .9rem; }
+.record-graph-link a {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.55rem;
+  padding: .38rem .8rem; border-radius: .42rem; border: 1px solid #aac3b6;
+  background: #eaf3ed; color: #163f32; font-weight: 650; text-decoration: none;
+}
+.record-graph-link a::after { content: "↗"; font-size: .95em; }
+.record-graph-link a:hover { background: #dcebe1; text-decoration: underline; }

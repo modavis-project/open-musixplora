@@ -196,6 +196,7 @@ def openapi():
                                    [param("action"), param("actor"), param("role"), param("object_q"), param("year_from", type_="integer"),
                                     param("year_to", type_="integer"), param("date_match"), param("format")]),
         "/api/v1/graph/records": getter("Labels and types for a JSON array of original identifiers", [param("ids")]),
+        "/api/v1/graph/roles": getter("Role previews from up to two endpoint projections", [param("groups")]),
         API + "/{id}/graph-assertions": getter("Evidence-bearing statements from both endpoint views of two original identifiers",
                                                [param("id", "path"), param("other")]),
         API + "/{id}/object-history": getter("Linked event statements and documented participants and places",
@@ -1636,6 +1637,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.js({"dataset_version": cat.release, **term}, extra=headers)
         if parts == ["graph", "records"]:
             return self.js({"items": relationship_graph.labels(cat, p.get("ids", "[]")), "edition": self.edition.id})
+        if parts == ["graph", "roles"]:
+            payload = {**relationship_graph.roles(cat, p.get("groups", "[]")), "edition": self.edition.id}
+            return self.js(editions.vocabulary_module().enrich(payload))
         if parts[:1] != ["entities"] or len(parts) > 3:
             raise KeyError(parts)
         if len(parts) == 3 and parts[2] == "graph-assertions":

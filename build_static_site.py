@@ -218,7 +218,8 @@ def research_files(dest, edition_index, search, staged_edition, preview, *, vers
                 panels.setdefault(key, {}).setdefault(lang, []).append(panel)
     return {'product': 'openMusiXplora Portable', 'editorialNotesSha256': digest(inventory),
             'annotationPanels': panels, 'editionDescription': 'edition-description.json', 'historicPublications': guides.HISTORIC_DOIS,
-            'mediaPanels': guides.record_media_panels(edition['number'], static=True)}
+            'mediaPanels': guides.record_media_panels(edition['number'], static=True),
+            'relationshipGraph': visualization_data is not None}
 
 
 def assemble(downloads, discovery, output, pinned, *, zenodo=None, preview=True, previous_edition_directory=None,

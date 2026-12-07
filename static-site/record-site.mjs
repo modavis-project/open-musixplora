@@ -408,6 +408,13 @@ export async function enhance(context) {
     section.append(evidenceInfo);
     return;
   }
+  if (site.relationshipGraph && obj.relationships?.some(row => !["shared_media", "source_redirect"].includes(row.type))) {
+    const graph = link(t("Explore relationships", "Beziehungen erkunden"),
+      "graph-" + lang + ".html?" + new URLSearchParams({focus:key}));
+    const entry = element("p", undefined, "record-graph-link");
+    entry.append(graph);
+    heading.after(entry);
+  }
   await dataFormats(actions, site, key, lang, t);
   if (Object.hasOwn(site.mediaPanels || {}, key)) {
     $("citation").insertAdjacentHTML("afterend", site.mediaPanels[key][lang]);

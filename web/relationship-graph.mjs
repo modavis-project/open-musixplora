@@ -6,6 +6,7 @@ const lang = document.documentElement.lang === "de" ? "de" : "en";
 const t = (en, de) => lang === "de" ? de : en;
 const number = new Intl.NumberFormat(lang);
 const svgNS = "http://www.w3.org/2000/svg";
+const embedded = Boolean(root?.dataset.recordPin) && new URLSearchParams(location.search).get("embed") === "1";
 const families = {
   Person: ["Person", "Person"], Place: ["Place", "Ort"],
   Organization: ["Organisation", "Institution"], Object: ["Object", "Objekt"],
@@ -35,6 +36,10 @@ const node = (tag, text, cls) => {
 function link(text, href) {
   const element = node("a", text);
   element.href = href;
+  if (embedded && href !== "#") {
+    element.target = "_blank";
+    element.rel = "noopener noreferrer";
+  }
   return element;
 }
 function button(text, action, cls) {
@@ -55,10 +60,16 @@ function editionAccess({recordPin, selector, edition}) {
   const api = id => prefix + "/api/v1/entities/" + encodeURIComponent(id);
   const local = (key, id) => "record.html?" + new URLSearchParams({lang, [key]: id});
   let archive, annotations;
+  const records = new Map();
   async function read(id) {
     archive ??= import("./record-reader.mjs").then(({createRecordReader}) =>
-      createRecordReader({pin: recordPin, t, siteMode: true}));
-    return (await (await archive).read("id", id)).obj;
+      createRecordReader({pin: recordPin, t, siteMode: true, embedded}));
+    if (!records.has(id)) {
+      if (records.size >= 24) records.delete(records.keys().next().value);
+      records.set(id, archive.then(reader => reader.read("id", id)).then(result => result.obj)
+        .catch(error => { records.delete(id); throw error; }));
+    }
+    return records.get(id);
   }
   async function editionJSON(url) {
     const value = await json(url);
@@ -73,7 +84,7 @@ function editionAccess({recordPin, selector, edition}) {
       const chunks = [];
       let selected = [];
       for (const id of ids) {
-        if (JSON.stringify([...selected, id]).length > 580 && selected.length) {
+        if (selected.length >= 18 || (JSON.stringify([...selected, id]).length > 580 && selected.length)) {
           chunks.push(selected);
           selected = [];
         }
@@ -91,6 +102,26 @@ function editionAccess({recordPin, selector, edition}) {
       if (!portable) return editionJSON(api(a) + "/graph-assertions?" + new URLSearchParams({other:b}));
       const [first, second] = await Promise.all([read(a), read(b)]);
       return combineProjections(a, b, first, second);
+    },
+    async roles(groups, eventIDs) {
+      if (!groups.length) return {groups:[], events:{}};
+      if (!portable) {
+        const query = new URLSearchParams({groups:JSON.stringify(groups)}).toString();
+        return query.length < 2650 ? editionJSON(prefix + "/api/v1/graph/roles?" + query) : {groups:[], events:{}};
+      }
+      const entries = await Promise.all(groups.map(async ([id, ...neighbors]) => {
+        const set = new Set(neighbors);
+        const rows = (await read(id)).relationships.filter(row =>
+          (row.subject?.id === id && set.has(row.object?.id)) ||
+          (row.object?.id === id && set.has(row.subject?.id)));
+        return {id, items:rows, complete:true, truncated:[]};
+      }));
+      const events = await Promise.all(eventIDs.slice(0, 4).map(async id => {
+        const fact = (await read(id)).profile.facts?.find(item =>
+          item.type === "event_statement" && item.controlled_term);
+        return [id, fact && {term:fact.controlled_term, evidence:fact.evidence}];
+      }));
+      return {groups:entries, events:Object.fromEntries(events)};
     },
     async pairNotes(a, b) {
       if (portable) {
@@ -155,7 +186,7 @@ function svgElement(name, attributes) {
 
 let graphSequence = 0;
 let currentResize;
-function diagram(columns, steps, label, recordLink, inspect) {
+function diagram(columns, steps, layout, card, edgeButton) {
   currentResize?.disconnect();
   const graph = node("div", undefined, "graph-diagram");
   const svg = svgElement("svg", {"aria-hidden":"true"});
@@ -167,13 +198,12 @@ function diagram(columns, steps, label, recordLink, inspect) {
   defs.append(mark);
   svg.append(defs);
   graph.append(svg);
+  graph.dataset.layout = layout;
   const boxes = new Map();
   for (const ids of columns) {
     const column = node("div", undefined, "graph-column");
     for (const id of ids) {
-      const el = recordLink(id, "graph-node");
-      const name = label(id);
-      el.replaceChildren(node("strong", name), node("small", id));
+      const el = card(id);
       boxes.set(id, el);
       column.append(el);
     }
@@ -184,18 +214,19 @@ function diagram(columns, steps, label, recordLink, inspect) {
       + (allKinds(step).every(kind => kind === "catalogue_link") ? " generic" : "")});
     if (step.forward.length) path.setAttribute("marker-end", "url(#" + markerId + ")");
     if (step.reverse.length) path.setAttribute("marker-start", "url(#" + markerId + ")");
-    const hit = svgElement("path", {class:"graph-hit"});
-    hit.addEventListener("click", () => {
+    const control = edgeButton(step, true, "graph-edge-label");
+    if (path.classList.contains("generic")) control.dataset.generic = "";
+    control.addEventListener("click", () => {
       for (const line of svg.querySelectorAll(".graph-connection")) line.classList.remove("selected");
       path.classList.add("selected");
-      inspect(step);
     });
-    svg.append(path, hit);
-    return {step, path, hit};
+    svg.append(path);
+    graph.append(control);
+    return {step, path, control};
   });
   const draw = () => {
     const bounds = graph.getBoundingClientRect();
-    for (const {step, path, hit} of lines) {
+    for (const {step, path, control} of lines) {
       const a = boxes.get(step.from).getBoundingClientRect();
       const b = boxes.get(step.to).getBoundingClientRect();
       const sign = a.x < b.x ? 1 : -1;
@@ -204,9 +235,12 @@ function diagram(columns, steps, label, recordLink, inspect) {
       const y1 = a.top + a.height / 2 - bounds.top;
       const y2 = b.top + b.height / 2 - bounds.top;
       const mid = (start + end) / 2;
-      const curve = `M ${start} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${end} ${y2}`;
+      const lead = (end - start) * .27;
+      const curve = `M ${start} ${y1} H ${start + lead} C ${mid} ${y1}, ${mid} ${y2}, ${end - lead} ${y2} H ${end}`;
       path.setAttribute("d", curve);
-      hit.setAttribute("d", curve);
+      const labelNearStart = layout === "pair" && step.to === columns.at(-1)[0] && columns.length === 3;
+      control.style.left = (start + (end - start) * (labelNearStart ? .26 : .74)) + "px";
+      control.style.top = (labelNearStart ? y1 : y2) + "px";
     }
   };
   currentResize = new ResizeObserver(draw);
@@ -231,6 +265,40 @@ function init() {
   const family = root.querySelector("[name=family]");
   const cards = new Map();
   const descriptor = JSON.parse(root.dataset.topology);
+  const heading = root.previousElementSibling;
+  const intro = root.querySelector(".graph-intro");
+  const hint = root.querySelector("#graph-hint");
+  const filters = root.querySelector(".graph-filters");
+  const toolbar = node("div", undefined, "graph-toolbar");
+  const eyebrow = node("p", t("Relationship graph", "Beziehungsgraph"), "graph-eyebrow");
+  const headingMeta = node("p", undefined, "graph-heading-meta");
+  heading.before(eyebrow);
+  heading.after(headingMeta);
+  root.prepend(toolbar);
+  const switchRecord = button(t("Change record", "Eintrag wechseln"), () => openSearch(0), "graph-control");
+  const compare = button(t("Compare", "Vergleichen"), () => openSearch(1), "graph-control");
+  form.id = "graph-record-selection";
+  for (const action of [switchRecord, compare]) action.setAttribute("aria-controls", form.id);
+  toolbar.append(switchRecord, compare, filters);
+  const visual = node("div", undefined, "graph-visual");
+  const displayBar = node("div", undefined, "graph-display-bar");
+  stats.before(displayBar);
+  displayBar.append(stats);
+  results.before(visual);
+  visual.append(results, inspector);
+  let view = "auto";
+  let currentView;
+  let renderedSelection;
+  const embedActions = embedded ? null : embeddingControls();
+  if (embedActions) toolbar.append(embedActions);
+  function openSearch(index) {
+    form.hidden = index === 0 && !form.hidden;
+    for (const action of [switchRecord, compare]) action.setAttribute("aria-expanded", String(!form.hidden));
+    if (!form.hidden) inputs[index].focus();
+    else switchRecord.focus();
+  }
+  const preferredWidth = matchMedia("(max-width: 46rem)");
+  preferredWidth.addEventListener("change", () => { if (view === "auto") currentView?.(); });
   const name = id => cards.get(id)?.label || id;
   const title = id => name(id) === id ? id : name(id) + " · " + id;
   const recordLink = (id, cls) => {
@@ -239,6 +307,18 @@ function init() {
     return anchor;
   };
   const otherLanguage = document.querySelector(".graph-language, .switch[hreflang]");
+  const paramsAtLoad = new URLSearchParams(location.search);
+  if (embedded) {
+    document.body.classList.add("graph-embedded");
+    if (paramsAtLoad.get("compact") === "1") document.body.classList.add("graph-compact");
+    const footer = node("footer", undefined, "graph-embed-source");
+    const edition = root.dataset.selector;
+    const full = new URL(location.href);
+    for (const key of ["embed", "compact"]) full.searchParams.delete(key);
+    footer.append("openMusiXplora · ", link(t("Data Edition ", "Datenausgabe ") + edition, "index.html?lang=" + lang),
+      " · ", link(t("Open full explorer", "Beziehungsgraph öffnen"), full));
+    root.after(footer);
+  }
   function populateURL() {
     const params = new URLSearchParams(location.search);
     inputs[0].value = params.get("focus") || "";
@@ -246,16 +326,121 @@ function init() {
     linkMode.value = params.get("links") === "catalogue" ? "catalogue" : "typed";
     direction.value = ["forward", "reverse"].includes(params.get("direction")) ? params.get("direction") : "either";
     family.value = TOPOLOGY_FAMILIES.includes(params.get("family")) ? params.get("family") : "";
+    view = ["graph", "list"].includes(params.get("view")) ? params.get("view") : "auto";
     const offset = params.get("offset") || "0";
     return /^[0-9]{1,7}$/u.test(offset) ? Number(offset) : 0;
   }
+
+  function embeddingControls() {
+    const actions = node("div", undefined, "graph-embed-actions");
+    const feedback = node("span", "", "graph-copy-status");
+    feedback.setAttribute("role", "status");
+    const dialog = node("dialog", undefined, "graph-embed-dialog");
+    const caption = node("h2", t("Embed this graph", "Diesen Graphen einbetten"));
+    caption.id = "graph-embed-title";
+    dialog.setAttribute("aria-labelledby", caption.id);
+    const fields = node("div", undefined, "graph-embed-fields");
+    const field = (label, input) => {
+      const wrapper = node("label", label);
+      wrapper.append(input);
+      fields.append(wrapper);
+      return input;
+    };
+    const select = (label, entries) => {
+      const input = field(label, node("select"));
+      for (const [value, text] of entries) input.add(new Option(text, value));
+      return input;
+    };
+    const language = select(t("Language", "Sprache"), [["en","English"], ["de","Deutsch"]]);
+    const startView = select(t("Starting view", "Startansicht"),
+      [["auto", t("Adapt to width", "An Breite anpassen")], ["graph", t("Graph", "Graph")], ["list", t("List", "Liste")]]);
+    const height = field(t("Height in pixels", "Höhe in Pixeln"), node("input"));
+    Object.assign(height, {type:"number", min:"320", max:"1600", step:"1", value:"620"});
+    const density = select(t("Spacing", "Abstände"),
+      [["standard", t("Standard", "Standard")], ["compact", t("Compact", "Kompakt")]]);
+    const code = node("textarea");
+    code.id = "graph-embed-code";
+    code.readOnly = true;
+    code.rows = 6;
+    const codeLabel = node("label", "HTML");
+    codeLabel.htmlFor = code.id;
+    const feedbackInDialog = node("p", "", "graph-copy-status");
+    feedbackInDialog.setAttribute("role", "status");
+    const dialogButtons = node("div", undefined, "graph-dialog-buttons");
+    const escapeHTML = value => String(value).replace(/[&<>"']/gu, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;",
+    })[char]);
+    function markup(langCode, layout, pixels, spacing) {
+      const {a, b, offset} = renderedSelection;
+      const base = root.dataset.recordPin ? location.href :
+        "https://modavis-project.github.io/open-musixplora/version/" + encodeURIComponent(root.dataset.selector) + "/";
+      const page = new URL("graph-" + langCode + ".html", base);
+      const params = new URLSearchParams({focus:a});
+      if (b) params.set("target", b);
+      for (const [key, value, fallback] of [["links",linkMode.value,"typed"],
+        ["direction",direction.value,"either"], ["family",family.value,""], ["view",layout,"auto"]]) {
+        if (value !== fallback) params.set(key, value);
+      }
+      if (offset) params.set("offset", offset);
+      page.search = params.toString();
+      const standalone = escapeHTML(page.href);
+      page.searchParams.set("embed", "1");
+      if (spacing === "compact") page.searchParams.set("compact", "1");
+      const label = (langCode === "de" ? "Beziehungsgraph: " : "Relationship graph: ") + name(a) + (b ? " / " + name(b) : "");
+      return '<iframe src="' + escapeHTML(page.href) + '" title="' + escapeHTML(label)
+        + '" width="100%" height="' + pixels + '" loading="lazy" referrerpolicy="no-referrer"'
+        + ' sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="border:0"></iframe>\n'
+        + '<p><a href="' + standalone + '">' + (langCode === "de" ? "Beziehungsgraph öffnen" : "Open relationship graph") + '</a></p>';
+    }
+    function refresh() {
+      if (!renderedSelection) return;
+      const pixels = Math.min(1600, Math.max(320, Math.round(height.valueAsNumber || 620)));
+      code.value = markup(language.value, startView.value, pixels, density.value);
+    }
+    function open() {
+      language.value = lang;
+      startView.value = view;
+      height.value = "620";
+      density.value = "standard";
+      feedbackInDialog.textContent = "";
+      refresh();
+      dialog.showModal();
+    }
+    async function copy(value, message, fail) {
+      try {
+        await navigator.clipboard.writeText(value);
+        message.textContent = t("Iframe copied.", "Iframe-Code kopiert.");
+      } catch {
+        fail();
+        feedbackInDialog.textContent = t("Clipboard unavailable. Select and copy the HTML.", "Kopieren Sie den markierten HTML-Code.");
+        code.focus();
+        code.select();
+      }
+    }
+    const settings = button(t("Embed settings", "Einbettung anpassen"), open, "graph-control");
+    settings.setAttribute("aria-haspopup", "dialog");
+    const quickCopy = button(t("Copy iframe", "Iframe kopieren"),
+      () => copy(markup(lang, view, 620, "standard"), feedback, open), "graph-control graph-copy");
+    const copyCode = button(t("Copy HTML", "HTML kopieren"), () => copy(code.value, feedbackInDialog, () => {}), "graph-control graph-copy");
+    dialogButtons.append(copyCode, button(t("Close", "Schließen"), () => dialog.close(), "graph-control"));
+    const guide = root.dataset.recordPin ? "../../embeds/guide.html" :
+      "https://modavis-project.github.io/open-musixplora/embeds/guide.html";
+    dialog.append(caption, fields, codeLabel, code, dialogButtons, feedbackInDialog,
+      link(t("Embedding guide", "Anleitung zum Einbetten"), guide + (lang === "de" ? "#de" : "")));
+    fields.addEventListener("input", refresh);
+    actions.append(quickCopy, settings, feedback, dialog);
+    actions.hidden = true;
+    return actions;
+  }
   function updateURL(a, b, offset, push) {
+    if (embedded) return;
     const params = new URLSearchParams({focus:a});
     if (b) params.set("target", b);
     if (linkMode.value !== "typed") params.set("links", linkMode.value);
     if (direction.value !== "either") params.set("direction", direction.value);
     if (family.value) params.set("family", family.value);
     if (offset) params.set("offset", offset);
+    if (view !== "auto") params.set("view", view);
     const url = new URL(location.href);
     url.search = params.toString();
     if (url.href !== location.href) history[push ? "pushState" : "replaceState"](null, "", url);
@@ -265,6 +450,7 @@ function init() {
   const initialOffset = populateURL();
 
   let topology, generation = 0, selection = 0;
+  let roleData = {groups:[], events:{}};
   async function readTopology() {
     topology ??= loadTopology(descriptor, root.dataset.edition).catch(error => {
       topology = undefined;
@@ -279,29 +465,61 @@ function init() {
   }
 
   function vocabulary(row) {
-    const role = row.role_term || row.controlled_term || row.source_term || {};
-    const primary = role.labels?.[lang] || (lang === "en" ? row.role : row.source_role) || role.label;
-    const source = row.source_role || role.source_label || (row.source_term?.label);
+    const role = row.role_term || {};
+    const term = row.controlled_term || row.source_term || {};
+    const primary = role.labels?.[lang] || (lang === "en" ? row.role : row.source_role || row.role)
+      || role.label || term.labels?.[lang] || term.label;
+    const source = row.source_role || role.source_label || row.source_term?.label || term.source_label;
     return [primary, source && source !== primary ? source : null].filter(Boolean);
   }
 
-  function inspect(step, focusControl) {
+  function describe(step, anchor) {
+    const group = roleData.groups.find(projection => projection.id === anchor);
+    const items = matchingAssertions(group?.items || [], step);
+    const labels = [...new Set(items.map(row => vocabulary(row)[0]).filter(Boolean))];
+    if (labels.length) {
+      const row = items[0];
+      const other = step.from === anchor ? step.to : step.from;
+      const proven = group.complete && !group.truncated.includes(other) && items.length === 1
+        && row.role_term?.code && row.evidence?.[0]?.includes("/api/v1/evidence/");
+      return {label:labels.join(" · "), code:proven ? row.role_term.code : null, anchor};
+    }
+    if (allKinds(step).every(kind => kind === "catalogue_link")) {
+      const event = [step.from, step.to].find(id => cards.get(id)?.type === "Event");
+      const context = event && Object.hasOwn(roleData.events, event) && roleData.events[event];
+      if (context?.term) {
+        const label = context.term.labels?.[lang] || context.term.label;
+        if (label) return {label, context};
+      }
+    }
+    return {label:pointKinds(step)};
+  }
+
+  function pairProjections(a, b, display) {
+    return [a, b].filter(Boolean).map(id => [id, ...new Set(display.connections
+      .filter(step => step.from === id || step.to === id)
+      .map(step => step.from === id ? step.to : step.from))]).filter(group => group.length > 1);
+  }
+
+  function setFocus(id, anchor) {
+    inputs[0].value = id;
+    inputs[1].value = "";
+    render(0, true, true);
+    anchor?.blur();
+  }
+
+  function inspect(step, focusControl, fromGroup) {
     const serial = ++selection;
     const heading = node("h2", t("Relationship evidence", "Beziehungsnachweise"));
     const content = node("div", t("Loading statements…", "Quellenaussagen werden geladen …"));
     content.setAttribute("aria-live", "polite");
-    const pivot = button(t("Explore from this record", "Von diesem Eintrag aus erkunden"), () => {
-      inputs[0].value = step.to;
-      inputs[1].value = "";
-      render(0, false, true);
-      inputs[0].focus();
-    });
-    const close = button(t("Close evidence", "Nachweise schließen"), () => {
+    const close = button(fromGroup ? t("Back to group", "Zurück zur Gruppe") : t("Close evidence", "Nachweise schließen"), () => {
       ++selection;
+      if (fromGroup) { inspectGroup(...fromGroup); return; }
       inspector.hidden = true;
       (focusControl || results.querySelector("button"))?.focus();
-    });
-    inspector.replaceChildren(heading, content, pivot, close);
+    }, "graph-control");
+    inspector.replaceChildren(heading, content, close);
     inspector.hidden = false;
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
@@ -311,6 +529,12 @@ function init() {
       const rows = matchingAssertions(doc.items, step);
       const summary = node("p");
       summary.append(recordLink(step.from), " " + glyph(step) + " ", recordLink(step.to));
+      const context = node("p", undefined, "graph-event-context");
+      if (step.description?.context) {
+        context.append(t("Linked event classification", "Klassifikation des verknüpften Ereignisses"),
+          " · ", step.description.label);
+        for (const reference of evidenceLinks(step.description.context.evidence || [])) context.append(" · ", reference);
+      }
       const list = node("ol", undefined, "graph-statements");
       for (const row of rows) {
         const item = node("li");
@@ -334,18 +558,15 @@ function init() {
           item.append(" · " + t("Editorial contribution", "Redaktioneller Beitrag"));
         }
         const evidence = node("ul");
-        for (const href of new Set([...(row.evidence ?? []), ...(row.other_projection?.evidence ?? [])])) {
-          const match = String(href).match(/\/api\/v1\/evidence\/([^/#?]+)$/u);
-          if (!match) continue;
+        for (const anchor of evidenceLinks([...(row.evidence ?? []), ...(row.other_projection?.evidence ?? [])])) {
           const reference = node("li");
-          reference.append(link(t("Source reference", "Quellennachweis") + " · " + match[1],
-            access.evidenceURL(decodeURIComponent(match[1]))));
+          reference.append(anchor);
           evidence.append(reference);
         }
         if (evidence.childElementCount) item.append(evidence);
         list.append(item);
       }
-      content.replaceChildren(summary, rows.length ? list : node("p", t(
+      content.replaceChildren(summary, ...(context.hasChildNodes() ? [context] : []), rows.length ? list : node("p", t(
         "No statement details were returned for this connection.",
         "Zu dieser Verbindung konnten keine Quellenaussagen geladen werden.")));
     }).catch(() => {
@@ -353,13 +574,90 @@ function init() {
     });
   }
 
-  function edgeButton(step, short = false) {
-    const text = short ? glyph(step) + " " + pointKinds(step)
-      : name(step.from) + " " + glyph(step) + " " + name(step.to) + " · " + pointKinds(step);
-    const action = button(text, () => inspect(step, action), "graph-edge");
-    if (short) action.setAttribute("aria-label", name(step.from) + " " + glyph(step) + " "
-       + name(step.to) + " · " + pointKinds(step));
+  function evidenceLinks(sources) {
+    return [...new Set(sources)].flatMap(source => {
+      const match = String(source).match(/\/api\/v1\/evidence\/([^/#?]+)$/u);
+      return match ? [link(t("Source reference", "Quellennachweis") + " · " + match[1],
+        access.evidenceURL(decodeURIComponent(match[1])))] : [];
+    });
+  }
+
+  function edgeButton(step, short = false, cls = "", fromGroup) {
+    const text = step.description?.label || pointKinds(step);
+    const statement = name(step.from) + " " + glyph(step) + " " + (step.group?.name || name(step.to)) + " · " + text;
+    const action = button(short ? glyph(step) + " " + text : statement,
+      () => step.group ? inspectGroup(step.group, action) : inspect(step, action, fromGroup), "graph-edge " + cls);
+    action.setAttribute("aria-label", statement);
+    action.title = statement;
     return action;
+  }
+
+  function inspectGroup(group, action) {
+    ++selection;
+    const heading = node("h2", group.name);
+    const list = node("ol", undefined, "graph-edge-list");
+    for (const step of group.members) {
+      const row = node("li");
+      row.append(recordLink(step.to), edgeButton(step, true, "", [group, action]));
+      list.append(row);
+    }
+    const close = button(t("Close group", "Gruppe schließen"), () => {
+      inspector.hidden = true;
+      action.focus();
+    }, "graph-control");
+    inspector.replaceChildren(heading, list, close);
+    inspector.hidden = false;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    inspector.scrollIntoView({block:"nearest"});
+  }
+
+  function card(id, endpoint, group) {
+    const data = cards.get(id);
+    const box = node("div", undefined, "graph-node");
+    box.dataset.type = group?.type || data?.type || "Entity";
+    if (endpoint) box.dataset.endpoint = "";
+    const description = node("span", group ? t("Related records", "Verknüpfte Einträge") : labelFamily(data?.type), "graph-node-type");
+    if (group) {
+      const action = button(group.name, () => inspectGroup(group, action), "graph-node-link");
+      action.prepend(description);
+      box.append(action);
+      return box;
+    }
+    const anchor = recordLink(id, "graph-node-link");
+    anchor.replaceChildren(description, node("strong", name(id)));
+    const preview = node("div", undefined, "graph-node-preview");
+    preview.hidden = true;
+    const toggle = button("ⓘ", () => show(!preview.hidden), "graph-preview-toggle");
+    toggle.setAttribute("aria-label", t("Record preview", "Eintragsvorschau") + " · " + name(id));
+    toggle.setAttribute("aria-expanded", "false");
+    function show(value) {
+      preview.hidden = !value;
+      toggle.setAttribute("aria-expanded", String(value));
+    }
+    const detail = node("span", t("Original ID ", "Originalkennung ") + id);
+    if (data?.record_status === "reference_only") {
+      detail.append(node("br"), t("Documented by reference", "Durch Verweis belegt"));
+    }
+    const open = link(t("Open record", "Eintrag öffnen"), access.recordURL(id));
+    preview.append(detail, open);
+    if (!embedded && !endpoint) {
+      preview.append(button(t("Explore from here", "Von hier aus erkunden"), () => setFocus(id, anchor), "graph-control"));
+    }
+    box.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") show(true); });
+    box.addEventListener("pointerleave", () => { if (!box.contains(document.activeElement)) show(false); });
+    anchor.addEventListener("focus", () => show(true));
+    box.addEventListener("focusout", event => { if (!box.contains(event.relatedTarget)) show(false); });
+    box.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !preview.hidden) { anchor.focus(); show(false); }
+      if (event.key === "ArrowDown" && document.activeElement === anchor) {
+        event.preventDefault();
+        show(true);
+        open.focus();
+      }
+    });
+    box.append(anchor, toggle, preview);
+    return box;
   }
 
   function compareMatrix(paths, a, b) {
@@ -394,11 +692,46 @@ function init() {
     return matrix;
   }
 
+  function groupNeighbors(steps) {
+    const sets = new Map();
+    const keys = new Map();
+    for (const step of steps) {
+      const type = cards.get(step.to)?.type;
+      const label = name(step.to);
+      const code = step.description.code;
+      if (!code || !type || label === step.to || allKinds(step).length !== 1) continue;
+      const key = JSON.stringify([type, label, code, step.forward, step.reverse]);
+      if (!sets.has(key)) sets.set(key, []);
+      sets.get(key).push(step);
+      keys.set(step, key);
+    }
+    const visible = [];
+    const consumed = new Set();
+    for (const step of steps) {
+      const key = keys.get(step);
+      const members = sets.get(key);
+      if (!members || members.length < 3) { visible.push(step); continue; }
+      if (consumed.has(key)) continue;
+      consumed.add(key);
+      const label = name(step.to);
+      const count = number.format(members.length);
+      const nameOfGroup = label === "Metallplatte"
+        ? count + " " + t("metal discs", "Metallplatten")
+        : label + " × " + count;
+      visible.push({...step, to:Symbol(), group:{members, name:nameOfGroup, type:cards.get(step.to).type}});
+    }
+    return visible;
+  }
+
   function showConnections(a, b, data, offset, pageSize) {
-    const pair = Boolean(b);
+    const rows = node("ol", undefined, "graph-edge-list graph-connection-list");
     let steps, columns;
-    const rows = node("ol", undefined, "graph-edge-list");
-    if (pair) {
+    if (b) {
+      for (const step of data.direct) step.description = describe(step, a);
+      for (const path of data.via) {
+        path.steps[0].description = describe(path.steps[0], a);
+        path.steps[1].description = describe(path.steps[1], b);
+      }
       for (const edge of data.direct) {
         const row = node("li");
         row.append(node("strong", t("Direct connection", "Direkte Verbindung")), edgeButton(edge));
@@ -412,33 +745,62 @@ function init() {
         rows.append(row);
       }
       steps = data.via.length ? data.via.flatMap(path => path.steps) : data.direct;
-      columns = [[a], data.via.map(path => path.id), [b]];
+      columns = data.via.length ? [[a], data.via.map(path => path.id), [b]] : [[a], [b]];
     } else {
-      steps = data.neighbors.map(row => ({...row, from:a, to:row.id}));
-      const incoming = steps.filter(edge => !edge.forward.length).map(edge => edge.to);
-      const outgoing = steps.filter(edge => edge.forward.length).map(edge => edge.to);
-      columns = [incoming, [a], outgoing];
+      steps = groupNeighbors(data.neighbors.map(row => {
+        const step = {...row, from:a, to:row.id};
+        return {...step, description:describe(step, a)};
+      }));
+      columns = [[a], steps.map(edge => edge.to)];
       for (const edge of steps) {
         const row = node("li");
-        row.append(recordLink(edge.to), edgeButton(edge, true));
+        if (edge.group) {
+          const label = button(edge.group.name, () => inspectGroup(edge.group, label), "graph-control");
+          row.append(label);
+        } else {
+          row.append(card(edge.to, false));
+        }
+        row.append(edgeButton(edge, true));
         rows.append(row);
       }
     }
-    const list = node("details", undefined, "graph-text");
-    list.append(node("summary", t("Connections and evidence", "Verbindungen und Nachweise")), rows);
-    list.open = matchMedia("(max-width: 42rem)").matches;
+    const groups = new Map(steps.filter(step => step.group).map(step => [step.to, step.group]));
+    const graphic = diagram(columns, steps, b ? (columns.length === 3 ? "pair" : "direct") : "fan",
+      id => card(id, id === a || id === b, groups.get(id)), edgeButton);
     const legend = node("p", t(
-      "Arrows show the documented direction. Dashed lines mark generic references. Select a connection for its evidence.",
-      "Pfeile zeigen die überlieferte Richtung. Gestrichelte Linien kennzeichnen allgemeine Verweise. Wählen Sie eine Verbindung für die zugehörigen Nachweise."
+      "Arrows show the recorded direction. Dashed lines mark references without a specified relationship type.",
+      "Pfeile zeigen die überlieferte Richtung. Gestrichelte Linien kennzeichnen Verweise ohne Beziehungstyp."
     ), "meta graph-legend");
-    results.append(diagram(columns, steps, name, recordLink, inspect), legend);
-    if (pair && data.direct.length && data.via.length) {
+    const panel = node("div", undefined, "graph-views");
+    const controls = node("div", undefined, "graph-view-controls");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", t("Display", "Ansicht"));
+    const choose = next => {
+      view = next;
+      currentView();
+      updateURL(a, b, offset, false);
+    };
+    const graphButton = button(t("Graph", "Graph"), () => choose("graph"), "graph-control");
+    const listButton = button(t("List", "Liste"), () => choose("list"), "graph-control");
+    controls.append(graphButton, listButton);
+    currentView = () => {
+      const list = view === "list" || (view === "auto" && (preferredWidth.matches || (!b && steps.length > 8)));
+      graphic.hidden = list;
+      legend.hidden = list;
+      rows.hidden = !list;
+      graphButton.setAttribute("aria-pressed", String(!list));
+      listButton.setAttribute("aria-pressed", String(list));
+    };
+    panel.append(graphic, legend, rows);
+    if (b && data.direct.length && data.via.length) {
       const direct = node("p", t("Direct connection", "Direkte Verbindung") + " ");
       direct.append(edgeButton(data.direct[0], true));
-      results.append(direct);
+      panel.append(direct);
     }
-    results.append(list);
-    if (pair && data.via.length) results.append(compareMatrix(data.via, a, b));
+    currentView();
+    if (b && data.via.length && !embedded) panel.append(compareMatrix(data.via, a, b));
+    output.querySelector(".graph-display-bar").append(controls);
+    results.append(panel);
     if (offset || data.more) {
       const pager = node("div", undefined, "graph-pager");
       if (offset) pager.append(button(t("Previous connections", "Vorherige Verbindungen"), () => render(Math.max(0, offset - pageSize), true, true)));
@@ -480,18 +842,33 @@ function init() {
     ++selection;
     clearHints.forEach(clear => clear());
     currentResize?.disconnect();
+    currentView = undefined;
+    renderedSelection = undefined;
+    if (embedActions) embedActions.hidden = true;
+    output.querySelector(".graph-view-controls")?.remove();
     results.replaceChildren();
     interpretations.replaceChildren();
     inspector.hidden = true;
     const [a, b] = inputs.map(input => input.value);
-    if (!a) { output.hidden = true; return; }
+    form.hidden = Boolean(a);
+    for (const action of [switchRecord, compare]) action.setAttribute("aria-expanded", String(!form.hidden));
+    heading.textContent = a || t("Relationship graph", "Beziehungsgraph");
+    headingMeta.textContent = b ? a + " · " + b : a;
+    eyebrow.hidden = !a;
+    if (!a) {
+      toolbar.hidden = true;
+      intro.hidden = hint.hidden = false;
+      output.hidden = true;
+      return;
+    }
+    toolbar.hidden = embedded;
+    intro.hidden = hint.hidden = true;
     updateURL(a, b, offset, push);
     if (a === b) {
       status(t("Choose a different comparison record.", "Wählen Sie einen anderen Vergleichseintrag."));
       return;
     }
     status(t("Loading the relationship graph…", "Der Beziehungsgraph wird geladen …"));
-    const pageSize = b ? 6 : 10;
     try {
       const graph = await readTopology();
       if (serial !== generation) return;
@@ -500,8 +877,13 @@ function init() {
         status(t("Original ID outside the base graph: ", "Originalkennung außerhalb des Grundexports: ") + missing.join(", "));
         return;
       }
+      let pageSize = b ? 6 : 10;
       const scope = {mode:linkMode.value, direction:direction.value, families:family.value ? [family.value] : [], offset, limit:pageSize};
-      const data = b ? graph.paths(a, b, scope) : graph.neighbors(a, scope);
+      let data = b ? graph.paths(a, b, scope) : graph.neighbors(a, scope);
+      if (!b && data.total > pageSize && data.total <= 24) {
+        pageSize = scope.limit = 24;
+        data = graph.neighbors(a, scope);
+      }
       if (offset && offset >= (b ? data.viaTotal : data.total)) {
         render(0, moveFocus);
         return;
@@ -510,6 +892,12 @@ function init() {
       const pending = [...new Set([a, b, ...added].filter(Boolean))].filter(id => !cards.has(id));
       for (const item of await access.cards(pending)) cards.set(item.id, item);
       if (serial !== generation) return;
+      heading.textContent = b ? name(a) + " / " + name(b) : name(a);
+      headingMeta.textContent = b ? a + " · " + b : labelFamily(cards.get(a)?.type) + " · " + a;
+      if (embedActions && /^\d+$/u.test(root.dataset.selector)) {
+        renderedSelection = {a, b, offset};
+        embedActions.hidden = false;
+      }
       if (!data.total) {
         status(b ? t("No direct or two-step connection under these filters.", "Unter diesen Filtern gibt es keine direkte Verbindung und keinen Pfad über einen Zwischeneintrag.")
           : t("No direct neighbors under these filters.", "Unter diesen Filtern gibt es keine direkten Nachbareinträge."));
@@ -518,16 +906,22 @@ function init() {
         if (b) selected.append(" · ", recordLink(b));
         results.append(selected);
       } else {
+        const displayed = displayedGraph(a, b, data);
+        const groups = pairProjections(a, b, displayed);
+        const eventIDs = displayed.nodes.filter(id => cards.get(id)?.type === "Event");
+        const loaded = await access.roles(groups, eventIDs).catch(() => ({groups:[], events:{}}));
+        if (serial !== generation) return;
+        roleData = loaded;
         const count = number.format(data.total);
         const shown = number.format(added.length + (b ? data.direct.length : 0));
         status(b ? t(`${count} connections · ${shown} shown`, `${count} Verbindungen · ${shown} angezeigt`)
           : t(`${count} direct neighbors · ${shown} shown`, `${count} direkte Nachbareinträge · ${shown} angezeigt`));
         showConnections(a, b, data, offset, pageSize);
         const selected = {focus:a, target:b, links:scope.mode, direction:scope.direction, family:scope.families[0] || "", offset, limit:pageSize};
-        appendExport(selected, data, displayedGraph(a, b, data), serial);
+        if (!embedded) appendExport(selected, data, displayed, serial);
       }
       if (moveFocus) results.querySelector("button, a")?.focus();
-      if (b) {
+      if (b && !embedded) {
         access.pairNotes(a, b).then(notes => {
           if (serial !== generation || !notes.length) return;
           const box = node("details");
@@ -549,7 +943,7 @@ function init() {
   form.addEventListener("submit", event => { event.preventDefault(); render(0, false, true); });
   window.addEventListener("popstate", () => render(populateURL()));
   for (const control of [linkMode, direction, family]) control.addEventListener("change", () => render());
-  if (inputs[0].value) render(initialOffset);
+  render(initialOffset);
 }
 
 if (root) init();

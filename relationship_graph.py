@@ -95,6 +95,54 @@ def assertions(catalogue, first, second):
     return {"perspective": preferred if collections[preferred] or not items else other, "items": items}
 
 
+def roles(catalogue, raw):
+    """Read the selected pairs from at most two endpoint projections."""
+    groups = json.loads(raw)
+    if (not isinstance(groups, list) or not 1 <= len(groups) <= 2
+            or any(not isinstance(group, list) or not 2 <= len(group) <= 25
+                   or any(not isinstance(key, str) or not 1 <= len(key) <= 250 for key in group)
+                   for group in groups)):
+        raise ValueError("Supply up to two endpoint selections of up to 24 neighbors each")
+    result = []
+    event_terms = {}
+    with opened(catalogue.db) as db:
+        for key, *neighbors in groups:
+            targets = set(neighbors) - {key}
+            statements = []
+            counts = defaultdict(int)
+            complete = True
+            for index, entry in enumerate(db.execute(
+                """select body from items where entity_id=? and kind='relationships'
+                   order by seq limit 4097""", (key,)
+            )):
+                if index == 4096:
+                    complete = False
+                    break
+                row = decoded(entry[0])
+                a, b = row["subject"]["id"], row["object"]["id"]
+                other = b if a == key else a if b == key else None
+                if other not in targets:
+                    continue
+                counts[other] += 1
+                if counts[other] <= 6:
+                    statements.append({field: row[field] for field in (
+                        "type", "subject", "object", "role", "source_role", "controlled_term",
+                        "source_term", "role_term", "evidence",
+                    ) if field in row})
+            result.append({"id": key, "items": statements, "complete": complete,
+                           "truncated": [other for other, count in counts.items() if count > 6]})
+        ids = sorted({identifier for group in groups for identifier in group})
+        markers = ",".join("?" for _ in ids)
+        for key, profile in db.execute(
+            f"select id,profile from entities where type='Event' and id in ({markers})", ids
+        ):
+            for fact in decoded(profile).get("facts", ()):
+                if fact.get("type") == "event_statement" and fact.get("controlled_term"):
+                    event_terms[key] = {"term": fact["controlled_term"], "evidence": fact.get("evidence", [])}
+                    break
+    return {"groups": result, "events": event_terms}
+
+
 def source_assertion(row):
     # Public projection places its source-row reference before supporting vocabulary lookups.
     evidence = row.get("evidence") or ()

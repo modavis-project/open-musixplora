@@ -1226,6 +1226,12 @@ def record(lang, d, relations=None, categories=None, *, graph_enabled=False, res
         + " · musiXplora "
         + esc(ident)
         + "</div>"
+        + (
+            '<p class="record-graph-link">' + link(
+                page_link("/" + lang + "/visualizations/graph", {"focus": ident}),
+                t("Explore relationships", "Beziehungen erkunden"),
+            ) + "</p>" if graph_enabled and relations else ""
+        )
         + record_citation(lang, d)
         + "</div>"
         + history_notice(lang, d)
@@ -1347,11 +1353,6 @@ def record(lang, d, relations=None, categories=None, *, graph_enabled=False, res
                 t("All relationships", "Alle Beziehungen"),
             )
         )
-    if graph_enabled and relations:
-        body += '<p class="record-graph-link">' + link(
-            page_link("/" + lang + "/visualizations/graph", {"focus": ident}),
-            t("Explore in the relationship graph", "Beziehungen im Graphen erkunden"),
-        ) + "</p>"
     if research:
         body += '<div class="record-research">' + research + "</div>"
     body += "</article>"
