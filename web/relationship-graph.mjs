@@ -307,7 +307,8 @@ function init() {
     else switchRecord.focus();
   }
   const preferredWidth = matchMedia("(max-width: 46rem)");
-  preferredWidth.addEventListener("change", () => { if (view === "auto") currentView?.(); });
+  const adaptiveView = Boolean(root.dataset.recordPin);
+  if (adaptiveView) preferredWidth.addEventListener("change", () => { if (view === "auto") currentView?.(); });
   const name = id => cards.get(id)?.label || id;
   const title = id => name(id) === id ? id : name(id) + " · " + id;
   const recordLink = (id, cls) => {
@@ -843,7 +844,8 @@ function init() {
     }
     controls.append(graphButton, listButton);
     currentView = () => {
-      const list = view === "list" || (view === "auto" && (preferredWidth.matches || (!b && steps.length > 8)));
+      const list = view === "list" ||
+        (adaptiveView && view === "auto" && (preferredWidth.matches || (!b && steps.length > 8)));
       graphic.hidden = list;
       legend.hidden = list;
       rows.hidden = !list;
